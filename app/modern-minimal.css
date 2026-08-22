@@ -4100,18 +4100,18 @@ html, body {
 .tourism-destination-map>header span { color:#b5122b; font:750 8px var(--font-mono); text-transform:uppercase; }
 .tourism-destination-map>header h2 { margin:7px 0 0; font-size:clamp(28px,4vw,48px); letter-spacing:-.05em; }
 .tourism-destination-map>header p { max-width:430px; margin:0; color:#777; font-size:9px; line-height:1.7; }
-.tourism-map-shell { height:590px; overflow:hidden; border:1px solid #deded9; border-radius:16px; background:#fff; }
+.tourism-map-shell { height:840px; overflow:hidden; border:1px solid #deded9; border-radius:16px; background:#fff; }
 .tourism-map-shell .province-3d-map-container { height:100%; min-height:0; }
 .tourism-map-shell .map-3d-stage { min-height:0; height:calc(100% - 116px); }
 
 @media(max-width:900px){
  .department-workspace{grid-template-columns:1fr}.department-filter-sidebar{position:static}.department-filter-sidebar nav{display:grid;grid-template-columns:repeat(2,1fr)}
- .knowledge-resource-grid{grid-template-columns:1fr}.tourism-map-shell{height:500px}
+ .knowledge-resource-grid{grid-template-columns:1fr}.tourism-map-shell{height:740px}
 }
 @media(max-width:600px){
  .municipal-history-summary{align-items:flex-start;flex-direction:column}.municipal-history-timeline li{flex-basis:84vw}.municipal-history-timeline button{min-height:280px}
  .department-filter-sidebar nav{grid-template-columns:1fr}.office-charter-body dl>div,.charter-requirements>div{grid-template-columns:1fr}
- .knowledge-hub,.tourism-destination-map{width:calc(100% - 28px)}.knowledge-hub-intro{grid-template-columns:1fr;padding:24px}.knowledge-search{grid-template-columns:20px 1fr}.knowledge-search b{grid-column:2}.knowledge-collection>summary{grid-template-columns:34px 1fr}.knowledge-collection>summary>b{grid-column:2}.knowledge-collection-body{padding:14px}.tourism-destination-map>header{align-items:flex-start;flex-direction:column}.tourism-map-shell{height:440px}
+ .knowledge-hub,.tourism-destination-map{width:calc(100% - 28px)}.knowledge-hub-intro{grid-template-columns:1fr;padding:24px}.knowledge-search{grid-template-columns:20px 1fr}.knowledge-search b{grid-column:2}.knowledge-collection>summary{grid-template-columns:34px 1fr}.knowledge-collection>summary>b{grid-column:2}.knowledge-collection-body{padding:14px}.tourism-destination-map>header{align-items:flex-start;flex-direction:column}.tourism-map-shell{height:660px}
 }
 
 /* Cursor-following municipality label replaces the large hover information card. */

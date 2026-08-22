@@ -344,6 +344,8 @@ export function Province3DMap({
                 const isHovered = highlightedSlug === town.slug;
                 const isMatched = isMatchedByFilter(town);
                 const [cx, cy] = center;
+                const labelOffsetY =
+                  town.slug === "aringay" ? 14 : town.slug === "san-gabriel" ? 16 : 0;
                 const displayName =
                   town.name === "San Fernando City"
                     ? "San Fernando"
@@ -354,7 +356,7 @@ export function Province3DMap({
                 return (
                   <g
                     key={`lbl-${town.slug}`}
-                    transform={`translate(${cx}, ${cy})`}
+                    transform={`translate(${cx}, ${cy + labelOffsetY})`}
                     className={`map-town-label-wrap ${isHovered ? "label-active" : ""} ${
                       !isMatched ? "label-dimmed" : ""
                     }`}
