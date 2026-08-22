@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -12,6 +13,8 @@ import {
   Download01Icon,
   CheckmarkBadge01Icon,
   ChartBarLineIcon,
+  Search01Icon,
+  Folder01Icon,
 } from "@hugeicons/core-free-icons";
 import { BrandMark } from "./BrandMark";
 import { MegaNav } from "./MegaNav";
@@ -20,6 +23,8 @@ import { SuggestionModal } from "./SuggestionModal";
 import { serviceCategories, type PortalSection, type PortalLink } from "@/data/public-portal";
 import { latestProvincialNews, officialDepartmentSectors, provincialOfficials, provincialSeal, representatives, spIdentity } from "@/data/provincial-content";
 import { municipalityFeatures } from "@/data/municipalities";
+import { KnowledgeResourcesHub } from "./KnowledgeResourcesHub";
+import { Province3DMap } from "./Province3DMap";
 
 export function PublicPortalPage({
   section,
@@ -78,6 +83,7 @@ export function PublicPortalPage({
           </section>
 
           {section.slug === "tourism" && <TourismPlacesGallery />}
+          {section.slug === "transparency" && <KnowledgeResourcesHub />}
 
           <section className="portal-directory-container">
             <div className="portal-directory-toolbar">
@@ -162,6 +168,7 @@ export function PublicPortalPage({
 }
 
 function TourismPlacesGallery(){
+  const router=useRouter();
   const featured=[
     {slug:"san-juan",place:"Urbiztondo Surfing Coast"},
     {slug:"san-gabriel",place:"Tangadan Falls"},
@@ -171,7 +178,12 @@ function TourismPlacesGallery(){
     {slug:"san-fernando-city",place:"Poro Point & Ma-Cho Temple"},
   ].map(item=>({...item,town:municipalityFeatures.find(town=>town.slug===item.slug)})).filter(item=>item.town);
 
-  return <section className="tourism-places-gallery">
+  return <>
+  <section className="tourism-destination-map">
+    <header><div><span>Interactive Destination Map</span><h2>Find places across La Union</h2></div><p>Point to a municipality to identify it, then select the boundary to open its local destinations, history, services, and map.</p></header>
+    <div className="tourism-map-shell"><Province3DMap className="tourism-map-free" onSelectTown={(slug)=>router.push(`/map?municipality=${slug}`)}/></div>
+  </section>
+  <section className="tourism-places-gallery">
     <header><div><span>Explore Places</span><h2>Famous places across La Union</h2></div><p>Choose a destination to open its municipality profile, local map, history, services, weather, and nearby attractions.</p></header>
     <div>{featured.map(({slug,place,town},index)=><Link href={`/map?municipality=${slug}`} className="tourism-place-card" key={slug}>
       <img src={town!.image} alt={`${place}, ${town!.name}`} />
@@ -180,13 +192,20 @@ function TourismPlacesGallery(){
       <p>{town!.description}</p>
       <b>Explore place <HugeiconsIcon icon={ArrowRight01Icon}/></b>
     </Link>)}</div>
-  </section>;
+  </section></>;
 }
 
 function GovernmentOrgChart() {
+  const [departmentQuery,setDepartmentQuery]=useState("");
+  const [activeDepartmentSector,setActiveDepartmentSector]=useState("all");
   const governor = provincialOfficials.find((person) => person.slug === "mario-eduardo-ortega") || provincialOfficials[0];
   const viceGovernor = provincialOfficials.find((person) => person.slug === "eric-sibuma") || provincialOfficials[1];
   const legislators = provincialOfficials.filter((person) => person.group !== "Executive");
+  const normalizedDepartmentQuery=departmentQuery.trim().toLowerCase();
+  const visibleDepartmentSectors=officialDepartmentSectors.map((sector)=>({
+    ...sector,
+    offices:sector.offices.filter((office)=>(activeDepartmentSector==="all"||activeDepartmentSector===sector.name)&&(!normalizedDepartmentQuery||`${office.name} ${office.mandate} ${office.services?.join(" ")}`.toLowerCase().includes(normalizedDepartmentQuery)))
+  })).filter((sector)=>sector.offices.length);
 
   return (
     <section className="government-org-chart-minimal">
@@ -320,8 +339,17 @@ function GovernmentOrgChart() {
       <div className="org-section-title">
         <span>Provincial Operating Sectors</span>
       </div>
-      <div className="department-directory-detailed" id="departments">
-        {officialDepartmentSectors.map((sector)=><details className="department-sector" key={sector.name}>
+      <div className="department-workspace" id="departments">
+        <aside className="department-filter-sidebar">
+          <div><span>Department finder</span><h3>Browse offices</h3><p>Filter the complete provincial operating structure by sector or office name.</p></div>
+          <label><HugeiconsIcon icon={Search01Icon}/><input value={departmentQuery} onChange={(event)=>setDepartmentQuery(event.target.value)} placeholder="Search departments…"/></label>
+          <nav aria-label="Department sectors">
+            <button className={activeDepartmentSector==="all"?"active":""} type="button" onClick={()=>setActiveDepartmentSector("all")}><HugeiconsIcon icon={Folder01Icon}/><span>All departments</span><b>{officialDepartmentSectors.reduce((total,sector)=>total+sector.offices.length,0)}</b></button>
+            {officialDepartmentSectors.map((sector)=><button className={activeDepartmentSector===sector.name?"active":""} type="button" onClick={()=>setActiveDepartmentSector(sector.name)} key={sector.name}><HugeiconsIcon icon={Folder01Icon}/><span>{sector.name}</span><b>{sector.offices.length}</b></button>)}
+          </nav>
+        </aside>
+        <div className="department-directory-detailed">
+        {visibleDepartmentSectors.map((sector)=><details className="department-sector" key={`${sector.name}-${activeDepartmentSector}-${departmentQuery}`} open={activeDepartmentSector!=="all"||Boolean(normalizedDepartmentQuery)}>
           <summary><span>Official Operating Sector</span><h3>{sector.name}</h3><b>{sector.offices.length} offices <i aria-hidden="true">+</i></b></summary>
           <div className="department-office-grid">
             {sector.offices.map((office)=><article className={`department-office-card${office.name === "Office of the Provincial Agriculturist" ? " department-office-card-featured" : ""}`} key={`${sector.name}-${office.name}`}>
@@ -333,11 +361,29 @@ function GovernmentOrgChart() {
               <div className="department-service-list"><small>Core services &amp; activities</small><ul>{office.services?.map((service)=><li key={service}>{service}</li>)}</ul></div>
               <div className="department-office-summary"><small>Organizational structure</small><p>{office.organization}</p></div>
               <div className="department-office-summary"><small>Citizens Charter</small><p>{office.citizensCharter}</p></div>
+              <details className="office-charter-record">
+                <summary>Citizen’s Charter · {office.charter.service}<i>+</i></summary>
+                <div className="office-charter-body">
+                  <dl>
+                    <div><dt>Office or division</dt><dd>{office.charter.office}</dd></div>
+                    <div><dt>Classification</dt><dd>{office.charter.classification}</dd></div>
+                    <div><dt>Type of transaction</dt><dd>{office.charter.transaction}</dd></div>
+                    <div><dt>Who may avail</dt><dd>{office.charter.eligible}</dd></div>
+                  </dl>
+                  <h5>Checklist of requirements</h5>
+                  <div className="charter-requirements">{office.charter.requirements.map((requirement)=><div key={requirement.item}><span>{requirement.item}</span><small>{requirement.source}</small></div>)}</div>
+                  <h5>Client steps &amp; agency action</h5>
+                  <div className="charter-table-wrap"><table><thead><tr><th>Client step</th><th>Agency action</th><th>Fees</th><th>Processing time</th><th>Person responsible</th></tr></thead><tbody>{office.charter.steps.map((step,index)=><tr key={`${step.client}-${index}`}><td>{step.client}</td><td>{step.agency}</td><td>{step.fees}</td><td>{step.time}</td><td>{step.responsible}</td></tr>)}</tbody></table></div>
+                  {office.charter.note&&<p className="charter-note">{office.charter.note}</p>}
+                </div>
+              </details>
               <address>{office.address}</address>
               <div className="department-office-source-note"><HugeiconsIcon icon={CheckmarkBadge01Icon}/><span>Complete office information is displayed directly on this page</span></div>
             </article>)}
           </div>
         </details>)}
+        {!visibleDepartmentSectors.length&&<div className="department-empty"><b>No matching department</b><p>Clear the search or choose another operating sector.</p></div>}
+        </div>
       </div>
 
       <section className="provincial-news-section" id="latest-news">

@@ -4000,6 +4000,120 @@ html, body {
 @media(max-width:760px){.municipal-history-experience{grid-template-columns:1fr;gap:20px;padding:20px}.municipal-history-summary{position:static}.municipal-history-timeline{padding-left:27px}.municipal-history-timeline button{grid-template-columns:36px 1fr}.municipal-history-timeline time{grid-column:2}.municipal-history-timeline button>div{grid-column:1/-1}.municipal-history-note{grid-column:1}.history-page>header nav{display:none}.history-experience>footer{grid-template-columns:1fr}.history-experience>footer span:last-child{text-align:left}}
 @media(prefers-reduced-motion:reduce){.history-spinner{animation:none}.municipal-history-timeline button,.history-timeline button{transition:none}}
 
+/* Horizontal municipal history: chapters read across the landscape instead of down the page. */
+.municipal-history-experience { display:block; overflow:hidden; }
+.municipal-history-summary { position:static; display:flex; align-items:flex-end; justify-content:space-between; gap:24px; padding:0 0 28px; }
+.municipal-history-summary span { flex:0 0 auto; margin:0; }
+.municipal-history-timeline { display:flex; gap:14px; overflow-x:auto; padding:36px 4px 22px; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:#b5122b #ecece8; }
+.municipal-history-timeline::before { top:17px; right:18px; bottom:auto; left:18px; width:auto; height:1px; }
+.municipal-history-timeline li { flex:0 0 min(360px,72vw); margin:0; scroll-snap-align:start; }
+.municipal-history-timeline li::before { top:-24px; left:24px; }
+.municipal-history-timeline button { min-height:245px; grid-template-columns:42px 1fr; grid-template-rows:auto 1fr; }
+.municipal-history-timeline button>div { grid-column:1/-1; }
+.municipal-history-timeline button:hover,.municipal-history-timeline li.active button { transform:translateY(-4px); }
+.municipal-history-note { margin:3px 0 0; }
+
+/* The tourism and emergency headings remain crisp at every scroll position. */
+.municipality-profile-app #places .section-title-line,
+.municipality-profile-app #places .place-card,
+.municipality-profile-app #places .weather-column,
+.municipality-profile-app #contacts .section-title-line,
+.municipality-profile-app #contacts .profile-hotline-card { animation:none!important; filter:none!important; opacity:1!important; transform:none; }
+
+/* Government department finder and structured Citizen's Charter. */
+.department-workspace { display:grid; grid-template-columns:250px minmax(0,1fr); gap:20px; align-items:start; }
+.department-filter-sidebar { position:sticky; top:92px; padding:18px; border:1px solid #deded9; border-radius:14px; background:#fff; }
+.department-filter-sidebar>div>span { color:#b5122b; font:750 7px var(--font-mono); letter-spacing:.08em; text-transform:uppercase; }
+.department-filter-sidebar h3 { margin:7px 0 6px; font-size:20px; }
+.department-filter-sidebar p { margin:0; color:#777; font-size:8px; line-height:1.55; }
+.department-filter-sidebar>label { display:grid; grid-template-columns:17px 1fr; gap:8px; align-items:center; margin:16px 0 12px; padding:10px 11px; border:1px solid #deded9; border-radius:9px; background:#f7f7f4; }
+.department-filter-sidebar>label svg { width:15px; color:#b5122b; }
+.department-filter-sidebar input { min-width:0; border:0; outline:0; background:transparent; color:#111; font:650 8px var(--font-body); }
+.department-filter-sidebar nav { display:flex; flex-direction:column; gap:5px; }
+.department-filter-sidebar nav button { display:grid; grid-template-columns:17px 1fr auto; gap:8px; align-items:center; width:100%; padding:10px; border:0; border-radius:8px; background:transparent; color:#565652; text-align:left; cursor:pointer; }
+.department-filter-sidebar nav button:hover,.department-filter-sidebar nav button.active { background:#111; color:#fff; }
+.department-filter-sidebar nav svg { width:15px; }
+.department-filter-sidebar nav span { font-size:8px; font-weight:700; line-height:1.35; }
+.department-filter-sidebar nav b { font:700 7px var(--font-mono); }
+.office-charter-record { margin-top:12px; border:1px solid #deded9; border-radius:10px; overflow:hidden; }
+.office-charter-record>summary { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; min-height:48px; padding:10px 12px; list-style:none; background:#111; color:#fff; cursor:pointer; font-size:8px; font-weight:750; }
+.office-charter-record>summary::-webkit-details-marker { display:none; }
+.office-charter-record>summary i { font-size:15px; font-style:normal; }
+.office-charter-record[open]>summary { background:#b5122b; }
+.office-charter-record[open]>summary i { transform:rotate(45deg); }
+.office-charter-body { padding:14px; }
+.office-charter-body dl { margin:0; }
+.office-charter-body dl>div { display:grid; grid-template-columns:120px 1fr; gap:10px; padding:8px 0; border-bottom:1px solid #ecece8; }
+.office-charter-body dt { color:#777; font:750 7px var(--font-mono); text-transform:uppercase; }
+.office-charter-body dd { margin:0; font-size:8px; line-height:1.5; }
+.office-charter-body h5 { margin:18px 0 8px; color:#b5122b; font:750 7px var(--font-mono); letter-spacing:.05em; text-transform:uppercase; }
+.charter-requirements>div { display:grid; grid-template-columns:1fr minmax(110px,.55fr); gap:10px; padding:7px 0; border-bottom:1px solid #ecece8; font-size:8px; }
+.charter-requirements small { margin:0; color:#777; text-transform:none; }
+.charter-table-wrap { overflow-x:auto; }
+.charter-table-wrap table { min-width:720px; width:100%; border-collapse:collapse; }
+.charter-table-wrap th,.charter-table-wrap td { padding:8px; border:1px solid #deded9; text-align:left; vertical-align:top; font-size:7px; line-height:1.5; }
+.charter-table-wrap th { background:#f2f2ef; color:#555; font-family:var(--font-mono); text-transform:uppercase; }
+.charter-note { padding:10px!important; border-left:3px solid #b5122b; background:#fff1f3; color:#555!important; }
+.department-empty,.knowledge-empty { padding:40px; border:1px dashed #ccc; border-radius:12px; text-align:center; }
+.department-empty p,.knowledge-empty p { color:#777; font-size:9px; }
+.org-rep-card .rep-verification-row { justify-content:center; }
+
+/* Searchable, on-page official Knowledge Resources Hub. */
+.knowledge-hub { width:min(1160px,calc(100% - 48px)); margin:0 auto 74px; }
+.knowledge-hub-intro { display:grid; grid-template-columns:1fr auto; gap:32px; align-items:end; padding:34px; border-radius:16px; background:#111; color:#fff; }
+.knowledge-hub-intro span { color:#ff6279; font:750 8px var(--font-mono); letter-spacing:.1em; text-transform:uppercase; }
+.knowledge-hub-intro h2 { margin:10px 0 12px; font-size:clamp(30px,4.5vw,56px); line-height:.95; letter-spacing:-.055em; }
+.knowledge-hub-intro p { max-width:790px; margin:0; color:#c7c7c2; font-size:10px; line-height:1.7; }
+.knowledge-hub-count { min-width:150px; padding:18px; border:1px solid #3b3b3b; border-radius:12px; }
+.knowledge-hub-count b,.knowledge-hub-count small { display:block; }
+.knowledge-hub-count b { color:#ff6279; font:800 34px var(--font-mono); }
+.knowledge-hub-count small { margin-top:5px; color:#aaa; font:700 7px var(--font-mono); text-transform:uppercase; }
+.knowledge-search { display:grid; grid-template-columns:22px 1fr auto; gap:12px; align-items:center; margin:16px 0; padding:14px 16px; border:1px solid #d8d8d3; border-radius:12px; background:#fff; box-shadow:0 10px 26px rgba(17,17,17,.04); }
+.knowledge-search>svg { width:19px; color:#b5122b; }
+.knowledge-search input { border:0; outline:0; color:#111; font:650 10px var(--font-body); }
+.knowledge-search b { color:#777; font:700 7px var(--font-mono); text-transform:uppercase; }
+.knowledge-collection-list { display:flex; flex-direction:column; gap:10px; }
+.knowledge-collection { overflow:hidden; border:1px solid #deded9; border-radius:13px; background:#fff; }
+.knowledge-collection>summary { display:grid; grid-template-columns:40px 1fr auto; gap:15px; align-items:center; padding:20px; cursor:pointer; list-style:none; }
+.knowledge-collection>summary::-webkit-details-marker { display:none; }
+.knowledge-collection>summary>span { display:grid; width:34px; height:34px; place-items:center; border-radius:8px; background:#111; color:#fff; font:750 8px var(--font-mono); }
+.knowledge-collection>summary h3 { margin:0 0 5px; font-size:18px; }
+.knowledge-collection>summary p { max-width:780px; margin:0; color:#777; font-size:8px; line-height:1.55; }
+.knowledge-collection>summary>b { display:flex; align-items:center; gap:10px; color:#777; font:700 7px var(--font-mono); text-transform:uppercase; white-space:nowrap; }
+.knowledge-collection>summary i { display:grid; width:27px; height:27px; place-items:center; border-radius:7px; background:#f0f0ed; color:#111; font-size:15px; font-style:normal; }
+.knowledge-collection[open]>summary { border-bottom:1px solid #deded9; }
+.knowledge-collection[open]>summary i { transform:rotate(45deg); background:#b5122b; color:#fff; }
+.knowledge-collection-body { padding:22px; }
+.knowledge-collection-body section+section { margin-top:26px; }
+.knowledge-collection-body h4 { margin:0 0 12px; color:#b5122b; font:750 8px var(--font-mono); text-transform:uppercase; }
+.knowledge-resource-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+.knowledge-resource-grid article { display:grid; grid-template-columns:28px 1fr; gap:11px; padding:15px; border:1px solid #e4e4df; border-radius:10px; background:#fafaf8; }
+.knowledge-resource-grid article>svg { width:20px; color:#b5122b; }
+.knowledge-resource-grid h5 { margin:0 0 6px; font-size:11px; }
+.knowledge-resource-grid p { margin:0; color:#777; font-size:8px; line-height:1.55; }
+.knowledge-resource-grid a { grid-column:2; display:inline-flex; align-items:center; gap:5px; width:max-content; margin-top:3px; color:#b5122b; font-size:8px; font-weight:750; }
+.knowledge-resource-grid a svg { width:12px; }
+
+/* Free local vector destination map embedded directly in Tourism. */
+.tourism-destination-map { width:min(1160px,calc(100% - 48px)); margin:0 auto 54px; }
+.tourism-destination-map>header { display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom:18px; }
+.tourism-destination-map>header span { color:#b5122b; font:750 8px var(--font-mono); text-transform:uppercase; }
+.tourism-destination-map>header h2 { margin:7px 0 0; font-size:clamp(28px,4vw,48px); letter-spacing:-.05em; }
+.tourism-destination-map>header p { max-width:430px; margin:0; color:#777; font-size:9px; line-height:1.7; }
+.tourism-map-shell { height:590px; overflow:hidden; border:1px solid #deded9; border-radius:16px; background:#fff; }
+.tourism-map-shell .province-3d-map-container { height:100%; min-height:0; }
+.tourism-map-shell .map-3d-stage { min-height:0; height:calc(100% - 116px); }
+
+@media(max-width:900px){
+ .department-workspace{grid-template-columns:1fr}.department-filter-sidebar{position:static}.department-filter-sidebar nav{display:grid;grid-template-columns:repeat(2,1fr)}
+ .knowledge-resource-grid{grid-template-columns:1fr}.tourism-map-shell{height:500px}
+}
+@media(max-width:600px){
+ .municipal-history-summary{align-items:flex-start;flex-direction:column}.municipal-history-timeline li{flex-basis:84vw}.municipal-history-timeline button{min-height:280px}
+ .department-filter-sidebar nav{grid-template-columns:1fr}.office-charter-body dl>div,.charter-requirements>div{grid-template-columns:1fr}
+ .knowledge-hub,.tourism-destination-map{width:calc(100% - 28px)}.knowledge-hub-intro{grid-template-columns:1fr;padding:24px}.knowledge-search{grid-template-columns:20px 1fr}.knowledge-search b{grid-column:2}.knowledge-collection>summary{grid-template-columns:34px 1fr}.knowledge-collection>summary>b{grid-column:2}.knowledge-collection-body{padding:14px}.tourism-destination-map>header{align-items:flex-start;flex-direction:column}.tourism-map-shell{height:440px}
+}
+
 /* Cursor-following municipality label replaces the large hover information card. */
 .map-3d-stage { position:relative; }
 .map-cursor-town-label { position:absolute; z-index:20; transform:translate(-50%,calc(-100% - 14px)); padding:7px 10px; border-radius:7px; background:#111; color:#fff; box-shadow:0 9px 24px rgba(0,0,0,.2); font:750 9px var(--font-mono); white-space:nowrap; pointer-events:none; }

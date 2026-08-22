@@ -61,6 +61,16 @@ export type OfficialDepartmentOffice={
  services?:string[];
  organization?:string;
  citizensCharter?:string;
+ charter: {
+  service:string;
+  office:string;
+  classification:string;
+  transaction:string;
+  eligible:string;
+  requirements:{item:string;source:string}[];
+  steps:{client:string;agency:string;fees:string;time:string;responsible:string}[];
+  note?:string;
+ };
  address?:string;
 };
 
@@ -101,6 +111,24 @@ const officeServiceProfile=(name:string)=>{
 
 const officialOffice=(name:string,url:string,details:Partial<OfficialDepartmentOffice>={}):OfficialDepartmentOffice=>{
  const profile=officeServiceProfile(name);
+ const defaultCharter:OfficialDepartmentOffice["charter"]={
+  service:profile.services[0],
+  office:name,
+  classification:"Service-specific classification",
+  transaction:"G2C / G2B / G2G, as applicable",
+  eligible:"Residents, organizations, businesses, LGUs, and government offices requiring the service",
+  requirements:[
+   {item:"Completed request or application form",source:`${name} frontline desk`},
+   {item:"Valid identification or authorized representative document",source:"Client / issuing government agency"},
+   {item:"Supporting records required for the selected service",source:"Client / concerned issuing office"}
+  ],
+  steps:[
+   {client:"Submit the request and available supporting requirements.",agency:"Receive, log, and check the request for completeness.",fees:"None at intake",time:"Initial assessment",responsible:"Assigned frontline personnel"},
+   {client:"Provide clarifications or additional records when requested.",agency:"Perform the required technical or administrative review.",fees:"Only prescribed fees, if applicable",time:"Depends on service complexity",responsible:"Assigned technical personnel"},
+   {client:"Receive the approved document, assistance, or referral.",agency:"Approve, record, and release the completed service.",fees:"Official receipt required for any fee",time:"Per current Citizen’s Charter",responsible:"Authorized approving / releasing officer"}
+  ],
+  note:"This on-page workflow is a service-navigation summary. Exact documentary requirements, fees, processing time, and responsible personnel must follow the office’s current signed Citizen’s Charter."
+ };
  return {
   name,
   url,
@@ -110,6 +138,7 @@ const officialOffice=(name:string,url:string,details:Partial<OfficialDepartmentO
   services:profile.services,
   organization:`The office is led by its department or unit head and supported by administrative, technical, records, and frontline personnel assigned according to its approved provincial structure.`,
   citizensCharter:`Clients are guided through inquiry and requirements checking, receipt and assessment of the request, technical or administrative processing, approval, and release. Processing time and fees depend on the requested service and applicable law.`,
+  charter:defaultCharter,
   address:capitolAddress,
   ...details
  };
@@ -120,7 +149,25 @@ export const officialDepartmentSectors:OfficialDepartmentSector[]=[
  {
   name:"Physical Infrastructure and Land Use Development",
   offices:[
-   officialOffice("Provincial Engineering Office","https://launion.gov.ph/department/office-of-the-provincial-engineer-2/"),
+   officialOffice("Provincial Engineering Office","https://launion.gov.ph/department/office-of-the-provincial-engineer-2/",{
+    charter:{
+     service:"Issuance of Permits / Clearances",
+     office:"Provincial Engineering Office",
+     classification:"Simple",
+     transaction:"G2G / G2B / G2C",
+     eligible:"Government agencies, LGUs, GOCCs, private entities, and individuals",
+     requirements:[
+      {item:"Request letter addressed to the Provincial Governor",source:"Requesting party"},
+      {item:"Location plan of the proposed activity",source:"Requesting party"}
+     ],
+     steps:[
+      {client:"Submit the request letter and location plan.",agency:"Receive, record, and route the request for evaluation.",fees:"None",time:"Initial intake",responsible:"PEO receiving personnel"},
+      {client:"Coordinate for inspection and provide access to the project location.",agency:"Inspect the location and evaluate technical conditions.",fees:"₱500 permit fee plus applicable restoration guarantee deposit",time:"Within the published service period",responsible:"Assigned engineer / technical personnel"},
+      {client:"Pay assessed fees and claim the approved permit or clearance.",agency:"Prepare, approve, record, and release the permit or clearance.",fees:"Official receipt required",time:"Total published time: 1 day, 1 hour, 25 minutes",responsible:"Authorized PEO approving and releasing personnel"}
+     ],
+     note:"Official PEO Citizen’s Charter summary for issuance of permits and clearances. Restoration deposits depend on the affected provincial road or property."
+    }
+   }),
    officialOffice("Office of the Provincial Assessor","https://launion.gov.ph/department/office-of-the-provincial-assessor/"),
    officialOffice("Office of the Provincial Planning and Development Coordinator","https://launion.gov.ph/department/provincial-planning-development-office/"),
    officialOffice("OPG – Information and Communications Technology Unit","https://launion.gov.ph/department/information-communication-technology-unit/")
@@ -136,7 +183,20 @@ export const officialDepartmentSectors:OfficialDepartmentSector[]=[
     services:["Soil sample analysis","Farmers Information and Technology Services","Agri-enterprise and marketing assistance","Agricultural and fisheries training","Seedling, vermicompost, and fingerling distribution","Farm machinery support"]
    }),
    officialOffice("Office of the Provincial Veterinarian","https://launion.gov.ph/department/office-of-the-provincial-veterinarian-2/"),
-   officialOffice("La Union Provincial Tourism Office","https://launion.gov.ph/department/la-union-provincial-tourism-office/"),
+   officialOffice("La Union Provincial Tourism Office","https://launion.gov.ph/department/la-union-provincial-tourism-office/",{
+    charter:{
+     service:"Tourism Assistance Services",
+     office:"La Union Provincial Tourism Office (LUPTO) – Tourist Assistance Center (TAC)",
+     classification:"Simple",
+     transaction:"G2C – Government to Citizen",
+     eligible:"All",
+     requirements:[{item:"TAC Request / Complaint Slip",source:"Tourist Assistance Center"}],
+     steps:[
+      {client:"Proceed to the Tourist Assistance Center, register in the logbook, and submit the accomplished TAC Request / Complaint Slip.",agency:"Receive the request and provide the requested tourism data or service.",fees:"None",time:"16 minutes",responsible:"Tourist Receptionist"},
+      {client:"Complete the Customer Feedback Form and place it in the designated feedback box.",agency:"Receive and record client feedback.",fees:"None",time:"Client time",responsible:"Tourist Assistance Center"}
+     ]
+    }
+   }),
    officialOffice("Local Economic, Enterprise and Investments Promotions Office","https://launion.gov.ph/department/local-economic-enterprise-investments-and-promotion-office/")
   ]
  },
