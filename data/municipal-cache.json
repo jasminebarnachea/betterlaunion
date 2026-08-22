@@ -1,0 +1,2163 @@
+{
+  "san-fernando-city": {
+    "officials": [
+      {
+        "name": "HERMENEGILDO \"DONG\" A. GUALBERTO",
+        "role": "City Mayor",
+        "photo": "/images/officials/san-fernando-city/01.jpg"
+      },
+      {
+        "name": "PABLO C. ORTEGA",
+        "role": "City Vice Mayor",
+        "photo": "/images/officials/san-fernando-city/02.jpg"
+      },
+      {
+        "name": "LILIBETH G. HIPOL",
+        "role": "City Councilor",
+        "photo": "/images/officials/san-fernando-city/03.jpg"
+      },
+      {
+        "name": "KYLE MARIE EUFROSITO Y. NISCE",
+        "role": "City Councilor",
+        "photo": "/images/officials/san-fernando-city/04.jpg"
+      },
+      {
+        "name": "EDWIN H. YUMUL",
+        "role": "City Councilor",
+        "photo": "/images/officials/san-fernando-city/05.jpg"
+      },
+      {
+        "name": "JANWELL E. PACIO",
+        "role": "City Councilor",
+        "photo": "/images/officials/san-fernando-city/06.jpg"
+      },
+      {
+        "name": "LEONARDO R. SORIANO, JR.",
+        "role": "City Councilor",
+        "photo": "/images/officials/san-fernando-city/07.jpg"
+      },
+      {
+        "name": "MARK ANTHONY A. DUCUSIN",
+        "role": "City Councilor",
+        "photo": "/images/officials/san-fernando-city/08.jpg"
+      },
+      {
+        "name": "JOSEPH CLARENCE G. VALERO",
+        "role": "City Councilor",
+        "photo": "/images/officials/san-fernando-city/09.gif"
+      },
+      {
+        "name": "DANIELLE BIANCA G. ORTEGA",
+        "role": "City Councilor",
+        "photo": "/images/officials/san-fernando-city/10.gif"
+      },
+      {
+        "name": "RODOLFO M. ABAT",
+        "role": "City Councilor",
+        "photo": "/images/officials/san-fernando-city/11.jpg"
+      },
+      {
+        "name": "RAMON F. LAUDENCIA",
+        "role": "City Councilor",
+        "photo": "/images/officials/san-fernando-city/12.jpg"
+      },
+      {
+        "name": "ALDRINE R. JUCAR",
+        "role": "City Councilor",
+        "photo": "/images/officials/san-fernando-city/13.gif"
+      },
+      {
+        "name": "NERISSA JOY O. ALMAZAN",
+        "role": "City Councilor",
+        "photo": "/images/officials/san-fernando-city/14.gif"
+      }
+    ],
+    "history": "The City of San Fernando, the heart of La Union and its capital since 1850, is a progressive center that serves as a melting pot of history, culture, and modern development. Founded in 1786 and named after King Ferdinand of Spain, the city traces its roots to a coastal settlement called Pindangan, an Ilocano word meaning “a place for sun-drying fish,” formed when two vulnerable communities moved inland to escape pirate raids and attacks from the mountains. A local priest later suggested renaming the town San Fernando, honoring both the Spanish king and himself, Fr. Fernando Rey. From this beginning rose a community shaped by resilience, having faced anti-Spanish revolts, American occupation, and fierce resistance during World War II. In 1998, San Fernando was granted cityhood through Republic Act 8509, becoming the first city in La Union and the administrative capital of Region I. Today, it stands as a growing destination known for attractions such as the Pindangan Ruins, La Union Botanical Garden, and Ma-Cho Temple.",
+    "profile": "",
+    "quickFacts": {
+      "landArea": "10,688 hectares",
+      "population": "115,494",
+      "barangayCount": "59",
+      "classification": "Class C Component City",
+      "averageAnnualIncome": "Php 253,154,737.43"
+    },
+    "barangays": [
+      "Abut",
+      "Apaleng",
+      "Bacsil",
+      "Bangbangolan",
+      "Bangcusay",
+      "Barangay I",
+      "Barangay II",
+      "Barangay III",
+      "Barangay IV",
+      "Baraoas",
+      "Bato",
+      "Biday",
+      "Birunget",
+      "Bungro",
+      "Cabaroan",
+      "Cabarsican",
+      "Cadaclan",
+      "Calabugao",
+      "Camansi",
+      "Canaoay",
+      "Carlatan",
+      "Catbangen",
+      "Dallangayan Este",
+      "Dallangayan Oeste",
+      "Dalumpinas Este",
+      "Dalumpinas Oeste",
+      "Ilocanos Norte",
+      "Ilocanos Sur",
+      "Langcuas",
+      "Lingsat",
+      "Madayegdeg",
+      "Mameltac",
+      "Masicong",
+      "Nagyubuyuban",
+      "Namtutan",
+      "Narra Este",
+      "Narra Oeste",
+      "Pacpaco",
+      "Pagdalagan",
+      "Pagdaraoan",
+      "Pagudpud",
+      "Pao Norte",
+      "Pao Sur",
+      "Parian",
+      "Pias",
+      "Poro",
+      "Puspus",
+      "Sacyud",
+      "Sagayad",
+      "San Agustin",
+      "San Francisco",
+      "San Vicente",
+      "Santiago Norte",
+      "Santiago Sur",
+      "Saoay",
+      "Sevilla",
+      "Siboan-Otong",
+      "Tanqui",
+      "Tanquigan"
+    ],
+    "source": "https://launion.gov.ph/city-of-san-fernando/",
+    "cachedAt": "2026-08-17T11:39:35.027Z"
+  },
+  "agoo": {
+    "officials": [
+      {
+        "name": "Frank O. Sibuma",
+        "role": "Mayor",
+        "photo": "/images/officials/agoo/01.gif"
+      },
+      {
+        "name": "Antonio A. Eslao",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/agoo/02.gif"
+      },
+      {
+        "name": "Mark Anthony T. Refugia",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/agoo/03.gif"
+      },
+      {
+        "name": "Priscilla B. Komiya",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/agoo/04.gif"
+      },
+      {
+        "name": "Anthony P. Quero",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/agoo/05.jpg"
+      },
+      {
+        "name": "Robert A. Fontanilla",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/agoo/06.jpg"
+      },
+      {
+        "name": "Reynaldo V. Oller",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/agoo/07.gif"
+      },
+      {
+        "name": "Steve Lawrence G. Lomboy",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/agoo/08.gif"
+      },
+      {
+        "name": "Jean C. Boado",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/agoo/09.jpg"
+      },
+      {
+        "name": "Rogelio R. Garabiles",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/agoo/10.jpg"
+      },
+      {
+        "name": "Erwin B. Castro",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/agoo/11.gif"
+      },
+      {
+        "name": "Rosephine Gwyneth A. Cortez",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/agoo/12.gif"
+      }
+    ],
+    "history": "Established in 1578, Agoo is considered the oldest town in La Union and was formerly part of Pangasinan. The town’s name is believed to have come from the pine-like “aroo” trees that once lined its riverbanks. Agoo played a significant role in early evangelization efforts in Northern Luzon, with Franciscan missionaries founding a church dedicated to St. Francis of Assisi. Over time, other religious orders such as the Augustinians contributed to the community’s development by introducing education, religious practices, and construction techniques. One notable religious structure is the church that was later elevated to the status of Basilica Minore of Our Lady of Charity in 1981. Agoo also witnessed conflict during the Japanese occupation in World War II, including tragic events in Barangay Macalva. In the postwar years, the town experienced continued growth and infrastructure development, supported by various civic leaders who helped promote its cultural and historical significance.",
+    "profile": "Like most of the LGUs in the Province located along the National Highway, Agoo, being a picture of sustainable progress and development, has become a town that never sleeps. Buses bound for Baguio City coming from Metro Manila, Western Pangasinan and Olongapo City and vice versa via Aspiras Highway have kept the Agoo Town Center busy 24 hours a day. Adding more economic activities are buses going to Ilocos Sur and Norte from Manila and back along the National Highway. Agoo is around 236 kilometers away from Manila, requiring about four and a half drive by land. Jeepney terminals located at the town proper offer transportation for those going to the interior areas of Tubao, Pugo and Santo Tomas Towns. Its tricycles lined at the main town crossing also offer 24-hour transportation service. While in Agoo, visitors can get a taste of the luscious Dinegdeng which is commonly sold in local eateries. To promote the Iloco delicacy, every 6th of May is designated as Dinengdeng Festival, where more than 100 recipes of the popular Iloco meal are showcased. A fast food chain, Filipino and Chinese restaurants, hotels and a shopping center are conveniently located in the Poblacion area to cater the needs of travelers and guests. For those who want to see more of Agoo, a number of resorts, mostly along the coastal barangays, Museo de Iloco, Eagle of the North, Plaza de la Virgen, Agoo People’s Center and Square, and Plaza Tree House are highly suggested. On top of being the Cleanest and Greenest Municipality of La Union in 2010, Agoo was also a recipient of the 2009 UNESCO Confucius Prize for Literacy Award for its Continuing Education and Lifelong Learning Programme.",
+    "quickFacts": {
+      "landArea": "5,135hectares",
+      "population": "32,060",
+      "barangayCount": "49",
+      "classification": "First Class Municipality",
+      "averageAnnualIncome": "Php 113,002,264.96"
+    },
+    "barangays": [
+      "Ambitacay",
+      "Balawarte",
+      "Capas",
+      "Consolacion",
+      "Macalva Central",
+      "Macalva Norte",
+      "Macalva Sur",
+      "Nazareno",
+      "Purok",
+      "San Agustin East",
+      "San Agustin Norte",
+      "San Agustin Sur",
+      "San Antonino",
+      "San Antonio",
+      "San Francisco",
+      "San Isidro",
+      "San Joaquin Norte",
+      "San Joaquin Sur",
+      "San Jose Norte",
+      "San Jose Sur",
+      "San Juan",
+      "San Julian Central",
+      "San Julian East",
+      "San Julian Norte",
+      "San Julian West",
+      "San Manuel Norte",
+      "San Manuel Sur",
+      "San Marcos",
+      "San Miguel",
+      "San Nicolas Central",
+      "San Nicolas East",
+      "San Nicolas Norte",
+      "San Nicolas Sur",
+      "San Nicolas West",
+      "San Pedro",
+      "San Roque West",
+      "San Roque East",
+      "San Vicente Norte",
+      "San Vicente Sur",
+      "Santa Ana",
+      "Santa Barbara",
+      "Santa Fe",
+      "Santa Maria",
+      "Santa Monica",
+      "Santa Rita (Nalinac)",
+      "Santa Rita East",
+      "Santa Rita Norte",
+      "Santa Rita Sur",
+      "Santa Rita West"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-agoo/",
+    "cachedAt": "2026-08-17T11:39:34.542Z"
+  },
+  "aringay": {
+    "officials": [
+      {
+        "name": "Benjamin O. Sibuma",
+        "role": "Mayor",
+        "photo": "/images/officials/aringay/01.gif"
+      },
+      {
+        "name": "Charito Sibuma-Yu",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/aringay/02.gif"
+      },
+      {
+        "name": "Maria Isabel D. Diaz",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/aringay/03.gif"
+      },
+      {
+        "name": "Ramsey Pascual D. Mangaoang",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/aringay/04.gif"
+      },
+      {
+        "name": "Woodrow P. Araojo, Jr.",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/aringay/05.gif"
+      },
+      {
+        "name": "Rachell Juloya-Martinez",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/aringay/06.gif"
+      },
+      {
+        "name": "Josephine M. Dacanay",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/aringay/07.gif"
+      },
+      {
+        "name": "Karl Adrielle Dave G. Ong",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/aringay/08.gif"
+      },
+      {
+        "name": "Nelda B. Mapile",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/aringay/09.gif"
+      },
+      {
+        "name": "Rolando M. Herrera",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/aringay/10.gif"
+      },
+      {
+        "name": "Lorma L. Sibuma",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/aringay/11.gif"
+      },
+      {
+        "name": "Jackylyn Y. Apurado",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/aringay/12.gif"
+      }
+    ],
+    "history": "Aringay is a coastal municipality in La Union with deep historical and cultural roots. Originally a thriving fishing village situated at the mouth of the Aringay River, it was formally established as a municipality in 1741 under the province of Pangasinan, and later became one of the founding towns of La Union in 1850. According to local lore, the name \"Aringay\" originated from a tale of Aring, a datu’s daughter, who was rescued from drowning as her lover cried out, “Aring, ay!”, a call that later inspired the town’s name. Today, Aringay balances its rich coastal livelihood, marked by extensive milkfish and oyster farming in villages like Dualo, Alaska, and Samara, with fertile upland farms that produce rice, tobacco, and vegetables.",
+    "profile": "The Municipality of Aringay is located along the national highway, north of Agoo and south of Caba. Approximately 244 kilometers from Manila, it requires about five hours of driving to reach this thriving municipality. It also has tricycles stationed in front of the Public Market which are ready any time of the day to serve visitors especially for those going to the coastal barangays where most of the resorts are located.",
+    "quickFacts": {
+      "landArea": "10,950 hectares",
+      "population": "52,057",
+      "barangayCount": "24",
+      "classification": "Second Class Municipality",
+      "averageAnnualIncome": "Php 71,000,000.00"
+    },
+    "barangays": [
+      "Alaska",
+      "Basca",
+      "Dulao",
+      "Gallano",
+      "Macabato",
+      "Manga",
+      "Pangao-aoan East",
+      "Pangao-aoan West",
+      "Poblacion",
+      "Samara",
+      "San Antonio",
+      "San Benito Norte",
+      "San Benito Sur",
+      "San Eugenio",
+      "San Juan East",
+      "San Juan West",
+      "San Simon East",
+      "San Simon West",
+      "Santa Cecilia",
+      "Santa Lucia",
+      "Santa Rita East",
+      "Santa Rita West",
+      "Santo Rosario East",
+      "Santo Rosario West"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-aringay/",
+    "cachedAt": "2026-08-17T11:39:35.047Z"
+  },
+  "bacnotan": {
+    "officials": [
+      {
+        "name": "Divina C. Fontanilla",
+        "role": "Mayor",
+        "photo": "/images/officials/bacnotan/01.jpg"
+      },
+      {
+        "name": "Francisco Angelito L. Fontanilla",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/bacnotan/02.jpg"
+      },
+      {
+        "name": "Sharon A. Fontanilla",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bacnotan/03.jpg"
+      },
+      {
+        "name": "Jane Alminiana-Gonzales",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bacnotan/04.jpg"
+      },
+      {
+        "name": "Michael U. Fontanilla",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bacnotan/05.jpg"
+      },
+      {
+        "name": "Gregorio C. Oreiro",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bacnotan/06.jpg"
+      },
+      {
+        "name": "Tomas Joaquin B. Ortega",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bacnotan/07.jpg"
+      },
+      {
+        "name": "Federico R. Corpuz",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bacnotan/08.jpg"
+      },
+      {
+        "name": "Franklin N. Almodovar",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bacnotan/09.jpg"
+      },
+      {
+        "name": "Christopher F. Panelo",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bacnotan/10.jpg"
+      },
+      {
+        "name": "Marvin B. Cardinez",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bacnotan/11.jpg"
+      },
+      {
+        "name": "Aian Zedrick G. Fontanilla",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bacnotan/12.jpg"
+      }
+    ],
+    "history": "Bacnotan is one of the original twelve towns of La Union, officially joining the province upon its creation in 1850. First founded in 1599 as part of Ilocos Sur, Bacnotan later became part of Pangasinan in 1785 before transitioning to La Union. Local lore suggests its name came from “bakunuttan,” meaning \"to flog\", a term associated with the overthrow of a harsh tribal chieftain. Bacnotan played key roles in resistance efforts during both the Spanish-American War and World War II, notably at Baroro Bridge. Post-war, the town briefly served as the provincial capital and became the site of major developments like the cement industry in Quirino and the founding of Don Mariano Marcos Memorial State University in Sapilang, making Bacnotan a hub of education and industry in northern La Union.",
+    "profile": "Bacnotan is located 284 kilometers away from Manila.it is a major transit area for the Manila-Ilocos Bus Route 24/7. There are also jeeps and tricycles for short trips within the municipality. Home to the National Apiculture Research, Training and Development Institute (NARTDI), it has made Bacnotan a pilot area for support, instruction, research and production on beekeeping. Based at the Don Mariano Marcos Memorial State University (DMMMSU) Main Campus, it came into existence by virtue of RA 9151 which then La Union 1st District Congressman and former Governor Manuel C. Ortega authored. Also located at DMMMSU is the Sericulture Research Development Institute which produces quality silk. In Barangay Carcarmay stands the towering La Union Centennial Tree which was planted way back in 1896 as certified by the Department of Environment and Natural Resources.",
+    "quickFacts": {
+      "landArea": "6,507 hectares",
+      "population": "38,430",
+      "barangayCount": "47",
+      "classification": "First Class Municipality",
+      "averageAnnualIncome": "Php 60,335,000.00"
+    },
+    "barangays": [
+      "Agtipal",
+      "Arosip",
+      "Bacqui",
+      "Bacsil",
+      "Bagutot",
+      "Ballogo",
+      "Baroro",
+      "Bitalag",
+      "Bulala",
+      "Burayoc",
+      "Bussaoit",
+      "Cabaroan",
+      "Cabarsican",
+      "Cabugao",
+      "Calautit",
+      "Carcarmay",
+      "Casiaman",
+      "Galongen",
+      "Guinabang",
+      "Legleg",
+      "Lisqueb",
+      "Mabanengbeng 1st",
+      "Mabanengbeng 2nd",
+      "Maragayap",
+      "Nangalisan",
+      "Nagatiran",
+      "Nagsaraboan",
+      "Nagsimbaanan",
+      "Narra",
+      "Ortega",
+      "Paagan",
+      "Pandan",
+      "Pang-pang",
+      "Poblacion",
+      "Quirino",
+      "Raois",
+      "Salincob",
+      "San Martin",
+      "Santa Cruz",
+      "Santa Rita",
+      "Sapilang",
+      "Sayoan",
+      "Sipulo",
+      "Tammocalao",
+      "Ubbog",
+      "Oya-oy",
+      "Zaragosa"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-bacnotan/",
+    "cachedAt": "2026-08-17T11:39:35.440Z"
+  },
+  "bagulin": {
+    "officials": [
+      {
+        "name": "Virgilio C. Flor",
+        "role": "Mayor",
+        "photo": "/images/officials/bagulin/01.gif"
+      },
+      {
+        "name": "Jaime A. Lictao",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/bagulin/02.gif"
+      },
+      {
+        "name": "Edmund S. Sadac",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bagulin/03.gif"
+      },
+      {
+        "name": "Yumen C. Aludos",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bagulin/04.gif"
+      },
+      {
+        "name": "Jovelyn T. Flor",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bagulin/05.gif"
+      },
+      {
+        "name": "Marquez I. Balisbis",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bagulin/06.gif"
+      },
+      {
+        "name": "David J. Sagapan",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bagulin/07.gif"
+      },
+      {
+        "name": "Lapid D. Sacpa",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bagulin/08.gif"
+      },
+      {
+        "name": "Kenette C. Badbadaoi",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bagulin/09.gif"
+      },
+      {
+        "name": "Jimmy T. Sumahey",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bagulin/10.gif"
+      },
+      {
+        "name": "Ruben L. Camarao",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bagulin/11.gif"
+      },
+      {
+        "name": "Dominador P. Layugan",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bagulin/12.gif"
+      },
+      {
+        "name": "Jicery F. Basiwag",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bagulin/13.gif"
+      }
+    ],
+    "history": "Bagulin is a quiet, mountain municipality in La Union, known for its soft broom (walis tambo) industry, scenic attractions, and thriving indigenous traditions. Once part of Mountain Province, it officially became a municipality of La Union in 1963. Its name comes from a local legend about Bago, a highlander, and Ulin, a lowland maiden, whose love story gave rise to their son Bagulin, the town’s first and most revered chieftain. Today, Bagulin is home to the Kankanaey people and is recognized for cultural and natural treasures such as the burial cave and trekking sites like Loslosi Falls.",
+    "profile": "Bagulin, noted for its quality soft brooms, is a quiet town nestled among meandering mountains and the pristine Bagulin River. It can primarily be reached by taking the Naguilian-Bagulin Provincial Road or, alternatively, by minor roads from San Fernando City, San Juan or Burgos. Befitting this off-the-beaten-path destination, the 4&#215;4 off-the-road challenge is being offered to adventurous visitors wherein they can venture into Bagulin’s untamed interior landscapes. Backpackers will find Bagulin an ideal spot for trekking and camping with such sites as Tagudtud People’s Park, Loslosi Falls and Kedlap Burial Cave in Allabok which, with its cultural significance, was declared a National Cultural Treasure in 1977. Another site of note is Barangay Cardiz, La Union’s highest point where one can find Tili Ti Nuang Falls. Aside from its natural wonders, the municipality is resplendent with indigenous folklore. Bagulin was said to have been named after Bago, a daring highlander, Ulin, a beautiful lass from the lowlands, and their son Bagulin who grew up to become the best chieftain that ever ruled the community. The town used to be a part of Mountain Province, with Kankanaeys still comprising majority of the population today. It celebrates its Patronal Town Fiesta every March 16-19.",
+    "quickFacts": {
+      "landArea": "10,733 hectares",
+      "population": "14,521",
+      "barangayCount": "10",
+      "classification": "Fifth Class Municipality",
+      "averageAnnualIncome": "Php 33,000,000.00"
+    },
+    "barangays": [
+      "Alibangsay",
+      "Baay",
+      "Cambaly",
+      "Cardiz",
+      "Dagup",
+      "Libbo",
+      "Suyo",
+      "Tagudtud",
+      "Tio-angan",
+      "Wallayan"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-bagulin/",
+    "cachedAt": "2026-08-17T11:39:35.044Z"
+  },
+  "balaoan": {
+    "officials": [
+      {
+        "name": "Carlo Castor U. Concepcion",
+        "role": "Mayor",
+        "photo": "/images/officials/balaoan/01.jpg"
+      },
+      {
+        "name": "Aleli U. Concepcion",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/balaoan/02.jpg"
+      },
+      {
+        "name": "Danilo A. Concepcion",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/balaoan/03.jpg"
+      },
+      {
+        "name": "Cesar O. Ostrea",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/balaoan/04.jpg"
+      },
+      {
+        "name": "Cecilia Asuncion C. Detran",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/balaoan/05.jpg"
+      },
+      {
+        "name": "Rogelio O. Concepcion",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/balaoan/06.jpg"
+      },
+      {
+        "name": "Aristedes F. Marron",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/balaoan/07.jpg"
+      },
+      {
+        "name": "Leandro V. Olivar",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/balaoan/08.gif"
+      },
+      {
+        "name": "Ramon M. Ordinario",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/balaoan/09.gif"
+      },
+      {
+        "name": "Rosie M. Isa-Isa",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/balaoan/10.jpg"
+      },
+      {
+        "name": "Amiel John U. Concepcion",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/balaoan/11.jpg"
+      },
+      {
+        "name": "Patricia Maegan B. Suyat",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/balaoan/12.gif"
+      }
+    ],
+    "history": "Balaoan, one of La Union’s oldest towns, was founded in 1704 and was originally part of Ilocos Sur. According to local stories, the name Balaoan came from a misunderstanding during a visit by Spanish soldiers to a small village. As curious locals gathered around, one person asked, “Aoan bala?” (Is there no bullet?). A soldier misheard the question and repeated it as “Bala-aoan,” which later became the name of the town. The town holds a proud legacy of resistance, most famously remembered through the Siete Mártires, seven patriots executed during the revolution against Spain. It is also the birthplace of national leaders like Senate President Camilo Osias. Today, Balaoan remains rooted in tradition, known for its thriving maratangtang (sea urchin) industry in coastal barangays like Paraoir and Almeida, its scenic seaside charm, and festivals that celebrate its enduring heritage.",
+    "profile": "Balaoan is approximately 300 kilometers north of Metro Manila. The town can be reached from Manila using the MacArthur Highway. Having its former name as “Puraw”, Balaoan was founded in 1704 and originally a part of Ilocos Sur. The town’s present name “Bala-aoan” originated during the Spanish colonial era through the answer of a Spanish Soldier when asked if their guns are loaded or not. Balaoan is one of the oldest municipalities in La Union. Balaoan holds its Parochial Fiesta every September 9 &#038; 10 and Panagyaman Festival on December 18-22 of the year. Balaoan is known for its Sea Urchins which are commonly cultivated in Barangays Paraoir and Almeida. Tourists and vacationers can also rent boats for them to actually take a closer look on the harvesting process of the famous “Maratangtang”, a favorite delicacy among the Ilocanos. Tourists may visit the Lourdes Grotto before proceeding to a picnic at Apaleng Park or Coconut Garden.",
+    "quickFacts": {
+      "landArea": "6,450 hectares",
+      "population": "37,592",
+      "barangayCount": "36",
+      "classification": "Fifth Class Municipality",
+      "averageAnnualIncome": "Php 71,936,122.13"
+    },
+    "barangays": [
+      "Almieda",
+      "Antonino",
+      "Apatut",
+      "Ar-arampang",
+      "Baracbac Este",
+      "Baracbac Oeste",
+      "Bet-ang",
+      "Bulbulala",
+      "Bungol",
+      "Butubut Este",
+      "Butubut Norte",
+      "Butubut Oeste",
+      "Butubut Sur",
+      "Cabuaan Oeste",
+      "Calliat",
+      "Calungbuyan",
+      "Camiling",
+      "Dr. Camilo Osias",
+      "Guinaburan",
+      "Masupe",
+      "Nagsabaran Norte",
+      "Nagsabaran Sur",
+      "Nalasin",
+      "Napaset",
+      "Pagbennecan",
+      "Pagleddegan",
+      "Pantar Norte",
+      "Pantar Sur",
+      "Pa-o",
+      "Paraoir",
+      "Patpata",
+      "Sablut",
+      "San Pablo",
+      "Sinapangan Norte",
+      "Sinapangan Sur",
+      "Tallipugo"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-balaoan/",
+    "cachedAt": "2026-08-17T11:39:35.025Z"
+  },
+  "bangar": {
+    "officials": [
+      {
+        "name": "Joy Pinzon-Merin",
+        "role": "Mayor",
+        "photo": "/images/officials/bangar/01.jpg"
+      },
+      {
+        "name": "Virgelio M. Dabalos",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/bangar/02.jpg"
+      },
+      {
+        "name": "Astaire Vance Iedritz P. Pinzon",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bangar/03.gif"
+      },
+      {
+        "name": "Pia Sarina M. Mosuela",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bangar/04.gif"
+      },
+      {
+        "name": "Karl Matthew M. Pinzon",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bangar/05.gif"
+      },
+      {
+        "name": "Anacleto L. Yukee",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bangar/06.gif"
+      },
+      {
+        "name": "Lorenz C. Mosuela",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bangar/07.gif"
+      },
+      {
+        "name": "Emmanuel A. Mantilla, Sr.",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bangar/08.gif"
+      },
+      {
+        "name": "Cedric John S. De Castro",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bangar/09.gif"
+      },
+      {
+        "name": "Faye Maena B. Makiling",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bangar/10.gif"
+      },
+      {
+        "name": "Edilberto N. Villanueva",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bangar/11.gif"
+      },
+      {
+        "name": "Carmela Mariz S. Lauriaga",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bangar/12.gif"
+      }
+    ],
+    "history": "Bangar, founded in 1700s, is a historic northern town of La Union named after the bangar tree, once abundant in the area and valued for its dye-rich fruit used in traditional inabel weaving. Originally part of Ilocos Sur, it joined La Union when the province was established in 1850. Bangar is home to the renowned inabel loom weaving industry, where artisans continue to handcraft textiles using antique wooden looms, a tradition passed down through generations. With rich agricultural and fishing livelihoods, the town also hosts the annual Abel-Panday Festival to celebrate its heritage in weaving and metalcraft. Notably, the Amburayan River, tied to the Ilocano epic Biag ni Lam-ang, runs along its borders, adding myth and legend to its cultural landscape.",
+    "profile": "Originally part of Ilocos, this coastal town of La Union is located north of Balaoan Town and south of the Municipality of Sudipen in the province’s 1st Congressional District. As a major transit area for the Manila-Ilocos Bus Route, Bangar can be reached anytime of the day. Tricycles are available at the Town Plaza for trips to the barrios. Visitors and buyers wishing to buy Inabel products are able to see the actual process of weaving of the Ilocano product. Passed on from generation to generation, most loom weavers still use the manual traditional weaving technique using antique wooden weaving equipment. Buyers may even request for personalized weaving design which include their names. A couple of metal craft shops specializing in bolos and agricultural implement are also located along the national highway for the convenience of customers. Due to the fame brought by the two local products, an Abel-Panday Festival is held every December 26 and 27 which is highlighted by a street-dancing competition. Every July 25, locals celebrate the Feast Day of their Patron, Saint Christopher. The Parish Church is a must to see attraction, other than its intricate ceiling murals, it also takes pride for being one of the few churches in the country with three belfries.",
+    "quickFacts": {
+      "landArea": "3,729.17 hectares",
+      "population": "37,188",
+      "barangayCount": "33",
+      "classification": "Third Class Municipality",
+      "averageAnnualIncome": "Php 47,964,034.42"
+    },
+    "barangays": [
+      "Agdeppa",
+      "Alzate",
+      "Bangaoilan East",
+      "Bangaoilan West",
+      "Barraca",
+      "Cadapli",
+      "Caggao",
+      "Consuegra",
+      "General Prim East",
+      "General Prim West",
+      "General Terrero",
+      "Luzong Norte",
+      "Luzong Sur",
+      "Maria Cristina East",
+      "Maria Cristina West",
+      "Mindoro",
+      "Nagsabaran",
+      "Paratong Norte",
+      "Paratong No. 3",
+      "Paratong No. 4",
+      "Central East No. 1",
+      "Central East No. 2",
+      "Central West No. 1",
+      "Central West No. 2",
+      "Central West No. 3",
+      "Quintarong",
+      "Reyna Regente",
+      "Rissing",
+      "San Blas",
+      "San Cristobal",
+      "Sinapangan Norte",
+      "Sinapangan Sur",
+      "Ubbog"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-bangar/",
+    "cachedAt": "2026-08-17T11:39:34.536Z"
+  },
+  "bauang": {
+    "officials": [
+      {
+        "name": "Ma. Clarissa \"Manang Bong\" T. Lee",
+        "role": "Mayor",
+        "photo": "/images/officials/bauang/01.jpg"
+      },
+      {
+        "name": "Tanya Roberta A. De Guzman",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/bauang/02.jpg"
+      },
+      {
+        "name": "Raymund C. Ganaden",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bauang/03.gif"
+      },
+      {
+        "name": "Ryan Andre M. Estigoy",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bauang/04.gif"
+      },
+      {
+        "name": "Veronica T. Bernardo",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bauang/05.jpg"
+      },
+      {
+        "name": "Donny Ceazar D. Baradi",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bauang/06.jpg"
+      },
+      {
+        "name": "Gabriel A. Sotto",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bauang/07.gif"
+      },
+      {
+        "name": "Bonifacio A. Malinao Jr.",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bauang/08.gif"
+      },
+      {
+        "name": "Felix A. Sanchez",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bauang/09.jpg"
+      },
+      {
+        "name": "Angelo S. Aquino",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bauang/10.jpg"
+      },
+      {
+        "name": "Edgar B. Beninsig",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bauang/11.gif"
+      },
+      {
+        "name": "Rich Carlo A. Barnachea",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/bauang/12.gif"
+      }
+    ],
+    "history": "Bauang is one of the oldest towns in La Union, first established as a settlement in 1590 and officially recognized as a town in 1765. It became one of the twelve original municipalities of La Union when the province was created in 1850. The town’s name is believed to have come from either betel nuts (bua), garlic (bawang), or a river that splits in two. Throughout its history, Bauang experienced Moro raids, colonial occupation, and wartime challenges. Today, it is known for its historical landmarks like the Saints Peter and Paul Parish Church, its grape picking industry, and local festivals that celebrate its heritage.",
+    "profile": "Established as a settlement in 1590, Bauang was recognized as a town in 1765 as part of Pangasinan. When La Union was created in 1850, Bauang was one of the original 12 towns that formed the province. This coastal municipality is about 10 kilometers south of San Fernando City, 50 kilometers west of Baguio City, and 250 kilometers north of Metro Manila. It is bounded on the north by the City of San Fernando, on the East by Naguilian, on the south by Caba, and on the west by South China Sea. Bauang also earned the appellation as “Beach Capital of the Philippines” during the 70’s for its pristine beaches and is still a most sought-after swimming area as shown by the continuous influx of tourists and establishments of new resorts. Bauang beach is accessible to any form of land transportation. Its calm waters, fine sand, and languidly swaying coconut trees along the shoreline from Baccuit Sur to Pagdalagan Sur make it perfect for jet skiing, scuba diving and swimming. Various shell crafts peddled by locals at the beach area and at various shops along the highway are also available for souvenirs. After a splash adventure on the beach, tourists can have a guapple and grapes picking adventure at Barangay Urayong. Famous for its large, thick and crispy with a tangy taste, other Guapple products include pies, jams, candies and grapes. To complete the Bauang experience, the last stop would be a solemn visit at the Grotto of Our Lady of Lourdes in Brgy. Disso-or.",
+    "quickFacts": {
+      "landArea": "7,160 hectares",
+      "population": "69,682",
+      "barangayCount": "39",
+      "classification": "First Class Municipality",
+      "averageAnnualIncome": "Php 47,964,034.42"
+    },
+    "barangays": [
+      "Acao",
+      "Baccuit Norte",
+      "Baccuit Sur",
+      "Bagbag",
+      "Ballay",
+      "Bawanta",
+      "Boy-utan",
+      "Bucayab",
+      "Cabalayangan",
+      "Cabisilan",
+      "Calumbaya",
+      "Carmay",
+      "Casilagan",
+      "Central East",
+      "Central West",
+      "Dili",
+      "Disso-or",
+      "Guerrero",
+      "Nagrebcan",
+      "Pagdalagan Sur",
+      "Palintucang",
+      "Palugsi-Limmansangan",
+      "Parian Oeste",
+      "Parian Este",
+      "Paringao",
+      "Payocpoc Norte Este",
+      "Payocpoc Norte Oeste",
+      "Payocpoc Sur",
+      "Pilar",
+      "Pudoc",
+      "Pottot",
+      "Pugo",
+      "Quinavite",
+      "Lower San Agustin",
+      "Santa Monica",
+      "Santiago",
+      "Taberna",
+      "Upper San Agustin",
+      "Urayong"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-bauang/",
+    "cachedAt": "2026-08-17T11:39:34.529Z"
+  },
+  "burgos": {
+    "officials": [
+      {
+        "name": "Delfin C. Comedis, Jr",
+        "role": "Mayor",
+        "photo": "/images/officials/burgos/01.jpg"
+      },
+      {
+        "name": "Annie A. Patinglag",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/burgos/02.gif"
+      },
+      {
+        "name": "Mario C. Martinez",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/burgos/03.gif"
+      },
+      {
+        "name": "Loreto L. Abansi",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/burgos/04.gif"
+      },
+      {
+        "name": "Dante C. Cabinto",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/burgos/05.gif"
+      },
+      {
+        "name": "Hector Ambot A. Hidalgo",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/burgos/06.gif"
+      },
+      {
+        "name": "Daniel N. Nisperos",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/burgos/07.gif"
+      },
+      {
+        "name": "Edgar L. Sallatic",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/burgos/08.gif"
+      },
+      {
+        "name": "Domingo G. Abansi",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/burgos/09.gif"
+      },
+      {
+        "name": "Marlon C. Gumba",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/burgos/10.gif"
+      },
+      {
+        "name": "Dennis C. Comedis",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/burgos/11.gif"
+      },
+      {
+        "name": "Willy P. Canuto",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/burgos/12.gif"
+      },
+      {
+        "name": "Mary Joyce A. Salay",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/burgos/13.gif"
+      }
+    ],
+    "history": "Burgos, the easternmost town of La Union, is located between the highlands of Benguet and the lowlands of the province, offering a cool climate and lush terrain. Once part of Rancheria Disdis, it became a regular municipality in 1960 and was named after Father Jose Burgos, who is said to have officiated mass in Agpay while evading Spanish forces. Known for its thriving soft broom (boyboy) industry made from tiger grass, Burgos celebrates this local craft during the annual Boyboy Festival. The town is also home to scenic spots like Budahao Falls and Bolikewkew Rice Terraces, and continues to preserve its indigenous roots and lowland Ilocano heritage.",
+    "profile": "Located midway between San Fernando City and Baguio City, Burgos is an hour away from both the brilliant beaches of La Union and the pine forests of the Cordilleras. While it is mainly a transit destination, Burgos has wonders of its own such as the Bolikewkew Rice Terraces, Imelda Lake, and Dalacdac Dam. Travelers will find hiking among Burgos’ lush foliage a refreshing one, as the town has the coolest climate in the province. Tapey (rice wine), binudbudan (a native delicacy), pineapples, bananas, and other fruits are the main offerings in the town’s market. Also on display are bamboo and basket handicrafts. Undoubtedly, the best souvenir to take home is Burgos’ famed colored soft brooms. Colorful arrays of these can easily be spotted on stalls along the Baguio-Bauang Highway where one can witness soft broom making demonstrations. The town’s plain and colored brooms are widely sold in Baguio and even Metro Manila. To rectify the misconception among buyers that the brooms are exclusively made in Baguio, all makers have been required to mark their products with the name of Burgos. The brooms’ prominence in the town’s livelihood is further illustrated during the annual Boyboy Festival held every February 21-23. Burgos was named in honor of the martyr Father Jose Burgos who, while fleeing from the Spaniards, stopped by to officiate a mass in Sitio Domingo, Barangay Agpay.",
+    "quickFacts": {
+      "landArea": "7,082 hectares",
+      "population": "8,261",
+      "barangayCount": "12",
+      "classification": "Fifth Class Municipality",
+      "averageAnnualIncome": "Php 20,000,000.00"
+    },
+    "barangays": [
+      "Agpay",
+      "Bilis",
+      "Caoayan",
+      "Dalacdac",
+      "Delles",
+      "Imelda",
+      "Libtong",
+      "Linuan",
+      "New Poblacion",
+      "Old Poblacion",
+      "Lower Tumapoc",
+      "Upper Tumapoc"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-burgos/",
+    "cachedAt": "2026-08-17T11:39:34.546Z"
+  },
+  "caba": {
+    "officials": [
+      {
+        "name": "Genefer G. Bulao-Madriaga",
+        "role": "Mayor",
+        "photo": "/images/officials/caba/01.jpg"
+      },
+      {
+        "name": "Conrado A. Vito",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/caba/02.jpg"
+      },
+      {
+        "name": "Ronnie P. Mangaser",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/caba/03.jpg"
+      },
+      {
+        "name": "Carl Christian R. Divinagracia",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/caba/04.jpg"
+      },
+      {
+        "name": "Robert P. Nillusguin",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/caba/05.jpg"
+      },
+      {
+        "name": "Joseph R. Maglaya",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/caba/06.jpg"
+      },
+      {
+        "name": "Imelda D. Vallejo",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/caba/07.gif"
+      },
+      {
+        "name": "Tito B. Torres",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/caba/08.gif"
+      },
+      {
+        "name": "Paquito R. Maglaya, Jr.",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/caba/09.gif"
+      },
+      {
+        "name": "Raffy I. Oyando",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/caba/10.gif"
+      },
+      {
+        "name": "Wilson Q. Vergara",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/caba/11.gif"
+      },
+      {
+        "name": "Abbegail B. Ramos",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/caba/12.gif"
+      }
+    ],
+    "history": "Caba, one of the older towns in La Union, takes pride in its rich history and unique name origin. According to local accounts, its name may have come from a mistaken exchange between a local youth and a Spaniard, when asked about the place, the youth, thinking the soldier was asking about his animal, replied “Cava,” which later evolved into Caba. Another version links it to migrants from Barrio Caba in San Carlos, Pangasinan who named their new home after their place of origin. Officially founded as a settlement in 1598 by Augustinian missionaries, Caba became a town in the 18th century and regained its independent municipal status in 1908 after a brief merger with Aringay. Caba is historically significant as the birthplace of Diego Silang, the revolutionary leader of the Ilocos revolt against Spain. Today, the town is known for its bamboo furniture craft, fresh coastal produce like mangoes and padas, and its multiple recognitions in clean and green governance.",
+    "profile": "The proud birthplace of one of the National Heroes, Diego Silang. A monument of the Silang stands at the Town Plaza, reminding Caba’s contribution to the cause of freedom and liberty during the Spanish Era. A monument of President Elpidio Quirino, along past local leaders stands at the crossing of the national highway in Barangay Gana. The first Ilocano President, served as public elementary school teacher in Caba before his entry to politics. A stretch of stalls selling fresh mangoes, Bagoong, Padas, and Alamang, adorn the same area. Its hues of green and yellow never fail to catch the attention of passing motorists. Its local bamboo furniture industry has also become an identity of the Municipality. The products are made by farmers who utilize their time after the rice-planting season.",
+    "quickFacts": {
+      "landArea": "4,862 hectares",
+      "population": "24,650",
+      "barangayCount": "17",
+      "classification": "Fourth Class Municipality",
+      "averageAnnualIncome": "Php 31,888,118.68"
+    },
+    "barangays": [
+      "Bautista",
+      "Gana",
+      "Juan Cartas",
+      "Las-ud",
+      "Liquicia",
+      "Poblacion Norte",
+      "Poblacion Sur",
+      "San Carlos",
+      "San Cornelio",
+      "San Fermin",
+      "San Gregorio",
+      "San Jose",
+      "Santiago Norte",
+      "Santiago Sur",
+      "Sobredillo",
+      "Urayong",
+      "Wenceslao"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-caba/",
+    "cachedAt": "2026-08-17T11:39:38.482Z"
+  },
+  "luna": {
+    "officials": [
+      {
+        "name": "Gary N. Pinzon",
+        "role": "Mayor",
+        "photo": "/images/officials/luna/01.jpg"
+      },
+      {
+        "name": "Romeo T. Resurreccion Jr.",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/luna/02.jpg"
+      },
+      {
+        "name": "Kyle Hannah R. Pinzon",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/luna/03.jpg"
+      },
+      {
+        "name": "Imee V. Villa",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/luna/04.jpg"
+      },
+      {
+        "name": "Oscar B. Reyes",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/luna/05.gif"
+      },
+      {
+        "name": "Alex A. Nuval",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/luna/06.gif"
+      },
+      {
+        "name": "Beverly M. Kim",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/luna/07.gif"
+      },
+      {
+        "name": "Richard N. Flores",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/luna/08.gif"
+      },
+      {
+        "name": "Ernesto A. Nera, Jr.",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/luna/09.gif"
+      },
+      {
+        "name": "Cedric John V. Galvez",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/luna/10.gif"
+      },
+      {
+        "name": "Allyza Mae V. Villa",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/luna/11.gif"
+      },
+      {
+        "name": "Edralin F. Almazan",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/luna/12.gif"
+      }
+    ],
+    "history": "Luna, formerly known as Namacpacan, an Ilocano term meaning “one who feeds”, owes its name to the legendary generosity of locals who welcomed and fed weary travelers journeying along the camino real during the Spanish era. Officially renamed in 1906 to honor the Luna brothers, Antonio, the valiant general, and Juan, the celebrated painter, whose mother, Doña Laureana Novicio Luna, hailed from the town. Devotees flock to the Our Lady of Namacpacan, a miraculous image of the Virgin Mary believed to have chosen to remain in Luna after a storm-tossed galleon from Mexico docked at Darigayos in 1871. Beyond faith, Luna is known for its pebble beaches, stone-picking industry, and the centuries-old Baluarte Watchtower, which once stood guard against pirates. A key site during World War II, Luna’s Darigayos hosted Camp Spencer, the USAFIP-NL’s base during operations against Japanese forces. With a rich heritage, spiritual magnetism, and iconic delicacies like bibingka and tupig, Luna is a proud coastal town steeped in history, devotion, and resilience.",
+    "profile": "Approximately 297 kilometers away from Manila which corresponds to a six and a half hour driving, this coastal town can be reached via the Bacnotan-Luna-Balaoan Provincial Road. Jeepneys located near the San Fernando City Public Market serve commuters as early as six in the morning until seven in the evening. Travelers who are riding buses plying the Manila-Ilocos Route can get off at Balaoan Town Crossing and take tricycles which ply 24 hours a day bound for Luna. For souvenir items, visitors can pick colorful pebbles of different sizes and shapes of their choice along the beach where the Baluarte Tower stands after more than three centuries. Serving as observation post during the Spanish Era against marauding Moro, Chinese and Japanese Pirates, the splitting tower has become a favorite subject of photographers. Visitors can also buy religious items beside the Saint Catherine of Alexandria Church where Our Lady of Namacpacan is enshrined. Visitors can also draw water coming from a well at the side of the church which is believed to be miraculous. A visit to this charming town can never be complete without a taste of its local Bibingka, generously served with egg and cheese. Built in 1915, its Municipal Hall was recently improved and restored to maintain its antique stature. Its grounds also underwent landscaping and massive lighting to jive with the Spanish-inspired Architecture of Luna.",
+    "quickFacts": {
+      "landArea": "7,419.41 hectares",
+      "population": "49,025",
+      "barangayCount": "40",
+      "classification": "Third Class Municipality",
+      "averageAnnualIncome": "Php 86,125,276.88"
+    },
+    "barangays": [
+      "Alcala",
+      "Ayaoan",
+      "Barangobong",
+      "Barrientos",
+      "Bungro",
+      "Buselbusel",
+      "Cabalitocan",
+      "Cantoria No. 1",
+      "Cantoria No. 2",
+      "Cantoria No. 3",
+      "Cantoria No. 4",
+      "Carisquis",
+      "Darigayos",
+      "Magallanes",
+      "Magsiping",
+      "Mamay",
+      "Nagrebcan",
+      "Nalvo Norte",
+      "Nalvo Sur",
+      "Napaset",
+      "Oaqui No. 1",
+      "Oaqui No. 2",
+      "Oaqui No. 3",
+      "Oaqui No. 4",
+      "Pila",
+      "Pitpitac",
+      "Rimos No. 1",
+      "Rimos No. 2",
+      "Rimos No. 3",
+      "Rimos No. 4",
+      "Rimos No. 5",
+      "Rissing",
+      "Salcedo",
+      "Santo Domingo Norte",
+      "Santo Domingo Sur",
+      "Sucoc Norte",
+      "Sucoc Sur",
+      "Suyo",
+      "Tallaoen",
+      "Victoria"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-luna/",
+    "cachedAt": "2026-08-17T11:39:35.042Z"
+  },
+  "naguilian": {
+    "officials": [
+      {
+        "name": "Nieri T. Flores",
+        "role": "Mayor",
+        "photo": "/images/officials/naguilian/01.gif"
+      },
+      {
+        "name": "Reynaldo J. Flores",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/naguilian/02.jpg"
+      },
+      {
+        "name": "Diomedes F. Hipol",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/naguilian/03.jpg"
+      },
+      {
+        "name": "Geraldine S. Garcia",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/naguilian/04.gif"
+      },
+      {
+        "name": "Erick E. Soriano",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/naguilian/05.gif"
+      },
+      {
+        "name": "Rupert Paolo M. Rillera III",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/naguilian/06.jpg"
+      },
+      {
+        "name": "Johnatan P. Molina",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/naguilian/07.jpg"
+      },
+      {
+        "name": "Aurelio F. Flora",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/naguilian/08.gif"
+      },
+      {
+        "name": "Lennie M. Madayag-Mercado",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/naguilian/09.gif"
+      },
+      {
+        "name": "Julio A. Subala",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/naguilian/10.jpg"
+      },
+      {
+        "name": "Jofre F. Hipol",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/naguilian/11.jpg"
+      },
+      {
+        "name": "John Rod B. Estira",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/naguilian/12.gif"
+      }
+    ],
+    "history": "Naguilian, once part of Pangasinan, takes its name from the Iloko phrase “Nag-ili-an”, meaning “the place where people came to settle”, a reflection of its role as a refuge for early migrants drawn to its fertile valleys and rivers. Officially separated from Bauang in 1839 and one of the twelve original towns when La Union became a province in 1850, Naguilian is best known as the birthplace of the original Iloko basi, a sugarcane wine celebrated each May during the lively Basi Festival. With its abundant agricultural resources, the town thrives on sugarcane, rice, and tobacco farming, along with a proud tradition of woodcraft and bamboo craft. Framed by scenic spots like Tuddingan Falls and the San Antonio Mini Rice Terraces, and home to religious landmarks like the 1739 St. Augustine Church and the Mary Consolatrix Monastery, Naguilian integrates nature, heritage, and warm community life in one beautiful town.",
+    "profile": "Endowed with rich natural resources, Naguilian is largely an agricultural town. Its fertile land yields rice, tobacco, root crops, vegetables and sugarcane which produces two of the municipality’s famous products, vinegar and basi. The original Iloco basi, Naguilian’s sugarcane wine is incomparable in its sweet and robust taste. Aside from sampling the wine, visitors may also get a glimpse on how it’s made by visiting the Naguilian Agricultural Complex. Hike and rejuvenate the senses at Tuddingan Falls, Sangbay Falls, and San Antonio Mini Rice Terraces or meditate in the serenity of St. Augustine Church and Mary Consolatrix Monastery. Head over to Barangay Lioac where some of the best silver products are made or head over to the town center at Barangay Ortiz, where woodcrafts, leather products and knitted garments are also sold. Naguilian is easily accessible with buses regularly plying the Naguilian Highway to and from Baguio City and La Union. The town holds its Basi Festival from May 1 to 8, simultaneous with St. Augustine’s Pastoral Fiesta every 5th of May.",
+    "quickFacts": {
+      "landArea": "10,086.85 hectares",
+      "population": "50,000",
+      "barangayCount": "37",
+      "classification": "First Class Municipality",
+      "averageAnnualIncome": "Php 76,533,560.26"
+    },
+    "barangays": [
+      "Aguioas",
+      "Al-alinao Norte",
+      "Al-alinao Sur",
+      "Ambaracao Norte",
+      "Ambaracao Sur",
+      "Angin",
+      "Balecbec",
+      "Bancagan",
+      "Baraoas Norte",
+      "Baraoas Sur",
+      "Bariquir",
+      "Bato",
+      "Bimmotobot",
+      "Cabaritan Norte",
+      "Cabaritan Sur",
+      "Casilagan",
+      "Dal-lipaoen",
+      "Daramuangan",
+      "Guesset",
+      "Gusing Norte",
+      "Gusing Sur",
+      "Imelda",
+      "Lioac Norte",
+      "Lioac Sur",
+      "Mangungunay",
+      "Mamat-ing Norte",
+      "Mamat-ing Sur",
+      "Nagsidorisan",
+      "Natividad",
+      "Ortiz",
+      "Ribsuan",
+      "San Antonio",
+      "San Isidro",
+      "Sili",
+      "Saguidan Norte",
+      "Saguidan Sur",
+      "Tuddingan"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-naguilian/",
+    "cachedAt": "2026-08-17T11:39:35.039Z"
+  },
+  "pugo": {
+    "officials": [
+      {
+        "name": "Geralyn Garcia Bulao",
+        "role": "Mayor",
+        "photo": "/images/officials/pugo/01.jpg"
+      },
+      {
+        "name": "Isidro G. Dacpano",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/pugo/02.jpg"
+      },
+      {
+        "name": "Jose B. Basallo",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/pugo/03.jpg"
+      },
+      {
+        "name": "Betty B. Ramos",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/pugo/04.jpg"
+      },
+      {
+        "name": "Jonnel B. Dacpano",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/pugo/05.jpg"
+      },
+      {
+        "name": "Vivian L. Boado",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/pugo/06.jpg"
+      },
+      {
+        "name": "Modesto D. Laroya",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/pugo/07.gif"
+      },
+      {
+        "name": "Reynaldo M. Boado",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/pugo/08.gif"
+      },
+      {
+        "name": "Jeffrey M. Leprozo",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/pugo/09.gif"
+      },
+      {
+        "name": "Rolando J. Madriaga",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/pugo/10.gif"
+      },
+      {
+        "name": "Bernabe G. Saberola",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/pugo/11.gif"
+      },
+      {
+        "name": "Pamela Sandee Leprozo",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/pugo/12.gif"
+      }
+    ],
+    "history": "Pugo is a serene mountain town whose name comes from the Iloko word for “quail.” This is based on a folk tale where a Spanish official mistook the answer of a local guide pointing out the bird, pugo (quail), during a bird hunt in what was then called Rancheria Tulosa. Once part of the Mountain Province and Benguet, Pugo officially became a municipality of La Union in 1947. Settled primarily by Ilocano migrants from Ilocos Sur, the town is now known for its cool climate, green mountains, and outdoor adventure.",
+    "profile": "With such attractions as Pugo Adventure (Pugad) and Kultura Splashwave, the Municipality of Pugo labels itself as the “Eco-adventure Destination of La Union”. Conveniently located along Marcos Highway, transportation is easily available in the locality with numerous buses coming from Baguio en route to Manila, Pangasinan and La Union, and vice-versa. Pugo Adventure, opened In September 2010, has brought herds of thrill seekers to try out its three ziplines, the longest and highest in Northern Philippines. The highest zipline measures 250 ft. and gives a breathtaking panoramic view of Pugo’s picturesque surroundings. Other facilities include two pools, picnic grounds, an ATV track and a tower for rappelling and wall climbing. Kultura Splashwave, recently completed In November 2010, has similarly drawn tourists by the thousands because of its wavepool. This tastefully designed wonderland features several pools, waterslides, cabanas, snack houses, function halls and a hotel.",
+    "quickFacts": {
+      "landArea": "8,711.75 hectares",
+      "population": "19,898",
+      "barangayCount": "14",
+      "classification": "Fifth Class Municipality",
+      "averageAnnualIncome": "Php 50,435,197.45"
+    },
+    "barangays": [
+      "Ambalite",
+      "Ambangonan",
+      "Cares",
+      "Cuenca",
+      "Duplas",
+      "Maoasoas Norte",
+      "Maoasoas Sur",
+      "Palina",
+      "Poblacion East",
+      "Poblacion West",
+      "San Luis",
+      "Saytan",
+      "Tavora East",
+      "Tavora Proper"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-pugo/",
+    "cachedAt": "2026-08-17T11:35:19.683Z"
+  },
+  "rosario": {
+    "officials": [
+      {
+        "name": "Bellarmin A. Flores II",
+        "role": "Mayor",
+        "photo": "/images/officials/rosario/01.jpg"
+      },
+      {
+        "name": "Bellarmin C. Flores III",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/rosario/02.jpg"
+      },
+      {
+        "name": "Edita C. Meneses",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/rosario/03.jpg"
+      },
+      {
+        "name": "Florante B. Zarate",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/rosario/04.jpg"
+      },
+      {
+        "name": "Allan S. Sabangan",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/rosario/05.jpg"
+      },
+      {
+        "name": "Joseph S. Heruela",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/rosario/06.jpg"
+      },
+      {
+        "name": "Raul C. Flores",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/rosario/07.jpg"
+      },
+      {
+        "name": "Grace Teresita G. Viray",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/rosario/08.jpg"
+      },
+      {
+        "name": "Rose Lily S. Fuentes",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/rosario/09.jpg"
+      },
+      {
+        "name": "Ronald P. Rapada",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/rosario/10.gif"
+      },
+      {
+        "name": "Joel B. Abril",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/rosario/11.jpg"
+      },
+      {
+        "name": "Jean D. Guanso",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/rosario/12.gif"
+      },
+      {
+        "name": "Leonel Joseph D. Guanso",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/rosario/13.jpg"
+      }
+    ],
+    "history": "Rosario, once a barrio of Santo Tomas, became a municipality in 1869 through the efforts of prominent local leaders fluent in Spanish,marking a turning point for a growing settlement of Ilocano migrants. Two folktales attempt to explain the town’s name: one attributes it to the wild roses (“rosas del río”) that once lined the banks of its rivers, while another links it to a mountain range resembling a rosary laid across the horizon. Known today as the “Gateway to Ilocandia,” Rosario sits at a key junction linking the lowlands and the Cordilleras, home to Kennon Road and the terminus of the TPLEX. Home to World War II relics, forest parks, the signature linubian delicacy, and colorful annual festivals, Rosario is the perfect combination of history, nature, and culture.",
+    "profile": "Around 216 kilometers away from Manila, Rosario requires a four-hour drive and serves as a link to the Ilocos and Cordillera Provinces. Kennon Road starts from this town and ends at Baguio City. It is also passed by motorists coming from Baguio City going to Western Pangasinan and Zambales Province. The town shall serve as the terminus of the Tarlac-Pangasinan-La Union Expressway. Its beach resorts, zoo and other attractions such as the Queen of Peace Priory, Tree House, and World War II Vintage Canons located at the Town Plaza are the most visited by tourists. The Rosario Nature Park, a multi-hectare haven of lush green is La Union’s biggest camping site. Because of its wide area and excellent vegetation, it is used by the Boys Scouts and Girls Scouts of the Philippines as a venue for Jamborees. Air Soft Enthusiasts also utilize the area for their War Games. From April 17 to 19, an Agri Trade Fair is held to showcase harvests of the Municipality. It is within these dates that the Linubian Festival is held which is named after a local cassava and banana cake. A street-dancing competition highlights the event. Predominantly Roman Catholic, Rosario’s Parochial Fiesta, the Feast of Immaculate Concepcion, falls every December 8.",
+    "quickFacts": {
+      "landArea": "7,419.41 hectares",
+      "population": "49,025",
+      "barangayCount": "33",
+      "classification": "First Class Municipality",
+      "averageAnnualIncome": "Php 86,125,676.88"
+    },
+    "barangays": [
+      "Alipang",
+      "Ambangonan",
+      "Amlang",
+      "Bacani",
+      "Bangar",
+      "Bani",
+      "Benteng-Sapilang",
+      "Cadumanian",
+      "Camp One",
+      "Carunuan East",
+      "Carunuan West",
+      "Casilagan",
+      "Cataguingtingan",
+      "Concepcion",
+      "Damortis",
+      "Gumot-Nagcolaran",
+      "Inabaan Norte",
+      "Inabaan Sur",
+      "Nagtagaan",
+      "Nangcamotian",
+      "Parasapas",
+      "Poblacion East",
+      "Poblacion West",
+      "Puzon",
+      "Rabon",
+      "San Jose",
+      "Marcos",
+      "Subusub",
+      "Tabtabungao",
+      "Tanglag",
+      "Tay-ac",
+      "Udiao",
+      "Vila"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-rosario/",
+    "cachedAt": "2026-08-17T11:35:17.687Z"
+  },
+  "san-gabriel": {
+    "officials": [
+      {
+        "name": "Lany B. Carbonell",
+        "role": "Mayor",
+        "photo": "/images/officials/san-gabriel/01.jpg"
+      },
+      {
+        "name": "Ramolito A. Guinomma",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/san-gabriel/02.jpg"
+      },
+      {
+        "name": "Isagani L. Dumaoang",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-gabriel/03.gif"
+      },
+      {
+        "name": "Romeo M. Estolas Jr.",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-gabriel/04.gif"
+      },
+      {
+        "name": "Eduardo A. Pasian Jr.",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-gabriel/05.jpg"
+      },
+      {
+        "name": "Benilda D. Bang-Oa",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-gabriel/06.gif"
+      },
+      {
+        "name": "Mauricio P. Canutab",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-gabriel/07.gif"
+      },
+      {
+        "name": "Jonathan C. Obar",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-gabriel/08.gif"
+      },
+      {
+        "name": "Renato C. Laquidan",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-gabriel/09.jpg"
+      },
+      {
+        "name": "Dominador P. Abuan",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-gabriel/10.jpg"
+      },
+      {
+        "name": "Godfrey B. Milan",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-gabriel/11.jpg"
+      },
+      {
+        "name": "Eliseo A. Guinomma, Jr.",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-gabriel/12.jpg"
+      },
+      {
+        "name": "Evelyn Ruth N. David",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-gabriel/13.jpg"
+      }
+    ],
+    "history": "San Gabriel, located on the easternmost frontier of La Union, began as Baka-Burnotan, a sitio named after the traditional “binnornutan” or tug-of-war games played by early Christian settlers and the indigenous Kankanaey tribe. The fertile plains and rivers of this highland valley made it a natural settlement, with intermarriages strengthening its growing community. In 1897, with the arrival of Catholic missionaries, the people embraced Christianity and renamed the place San Gabriel in honor of their new patron saint. Officially recognized as a municipality in 1947, San Gabriel is now home to indigenous tribes, including Kankanaey, Bago, and Itneg. The town is famed for its mountains, thriving tiger grass and banana production, and the famous Tangadan Falls.",
+    "profile": "With the highest percentage of agricultural land in La Union’s District I, San Gabriel is the prime producer of highland vegetables in the province. From this municipality, one can have a taste of fresh upland vegetables such as cucumber, cabbage and carrots as well as fruits such as lanzones and rambutan. The Municipality also has its native delicacy called Imbagkal and Tapey (Rice Wine). San Gabriel can be reached via provincial roads from Bacnotan and San Juan or connecting roads from Santol and Bagulin. The town is famous for its Tangadan Falls which attracts thousands of tourists each year. Visitors may also come to Liang Digo and Liang Labaan Natural Caves with its wooden coffins of unknown origin.",
+    "quickFacts": {
+      "landArea": "17,553 hectares",
+      "population": "17,206",
+      "barangayCount": "15",
+      "classification": "Fourth Class Municipality",
+      "averageAnnualIncome": "Php 40,347,643.81"
+    },
+    "barangays": [
+      "Amontoc",
+      "Apayao",
+      "Balbalayang",
+      "Bayabas",
+      "Bucao",
+      "Bumbuneg",
+      "Lacong",
+      "Lipay Este",
+      "Lipay Norte",
+      "Lipay Proper",
+      "Lipay Sur",
+      "Lon-oy",
+      "Poblacion",
+      "Polipol",
+      "Daking"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-san-gabriel/",
+    "cachedAt": "2026-08-17T11:39:43.393Z"
+  },
+  "san-juan": {
+    "officials": [
+      {
+        "name": "Mariquita P. Ortega",
+        "role": "Mayor",
+        "photo": "/images/officials/san-juan/01.jpg"
+      },
+      {
+        "name": "Arturo P. Valdriz",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/san-juan/02.jpg"
+      },
+      {
+        "name": "Milano Carlitos B. Magsaysay",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-juan/03.jpg"
+      },
+      {
+        "name": "Kyle Lorenz F. Carpio",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-juan/04.jpg"
+      },
+      {
+        "name": "Arnel Christopher A. Peralta",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-juan/05.jpg"
+      },
+      {
+        "name": "Louie V. Fontanilla",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-juan/06.jpg"
+      },
+      {
+        "name": "Norma B. Lim",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-juan/07.jpg"
+      },
+      {
+        "name": "Athena D. Lopez-Nang",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-juan/08.jpg"
+      },
+      {
+        "name": "Eusebio P. Lim II",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-juan/09.jpg"
+      },
+      {
+        "name": "Aldreick G. Carillo",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-juan/10.jpg"
+      },
+      {
+        "name": "Ericson N. Valdriz",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-juan/11.jpg"
+      },
+      {
+        "name": "Jerome A. Valdriz",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/san-juan/12.jpg"
+      }
+    ],
+    "history": "San Juan, originally known as Baratao, has a founding date that’s been debated for centuries, with chroniclers citing dates from 1585 to 1806. What is certain, however, is that San Juan was already an established town when La Union became a province in 1850. Once part of a federated settlement under the Ministerio de Baratao, the area eventually took its name from San Juan Bautista de Baltao. Now famous as the surfing capital of Northern Luzon, San Juan’s beaches, especially in Urbiztondo, have become a global magnet for surf enthusiasts. But beyond the waves, this coastal town is rich in heritage, from its Spanish-era Baluarte and pottery traditions in Barangay Taboc to its resilient spirit.",
+    "profile": "San Juan, with its rolling waves and delightful beach scenes, has become a household name in the surfing and tourism industry. A haven for local and foreign surfers alike, surf lessons are readily available wherein first-timers can be taught the basics in just an hour. The coastline of Urbiztondo Beach is often to be found alive with activities such as skimboarding, Frisbee, and beach volleyball. The La Union Surfing Break, scheduled every end of October, has continually attracted tourists, surfers, college students, beach-lovers, and party-goers, contributing to the rising popularity of this holiday destination. On the other hand, San Juan is also a laid-back town known for its pottery industry. Earthenware of various sizes and designs, all of superb quality, are sold at Brangay Taboc. At the town center are San Juan’s Municipal Hall, town plaza, and St. John the Baptist Church. Nearby on the seaside is the municipality’s historic Baluarte (watchtower ruins) and farther inland is the untouched Candaroma Hidden Spring. In honor of its St. John the Baptist, San Juan holds its patronal fiesta every 24th of June, and celebrates its annual town fiesta every third week of December.",
+    "quickFacts": {
+      "landArea": "5,186 hectares",
+      "population": "38,292",
+      "barangayCount": "41",
+      "classification": "Second Class Municipality",
+      "averageAnnualIncome": "Php 59,612,510.00"
+    },
+    "barangays": [
+      "Allangigan",
+      "Aludaid",
+      "Bacsayan",
+      "Balballosa",
+      "Bambanay",
+      "Bugbugcao",
+      "Caarusipan",
+      "Cabaroan",
+      "Cabugnayan",
+      "Cacapian",
+      "Caculangan",
+      "Calincamasan",
+      "Casilagan",
+      "Catdongan",
+      "Dangdangla",
+      "Dasay",
+      "Dinanum",
+      "Duplas",
+      "Guinguinabang",
+      "Ili Norte",
+      "Ili Sur",
+      "Legleg",
+      "Lubing",
+      "Nadsaag",
+      "Nagsabaran",
+      "Naguirangan",
+      "Naguituban",
+      "Nagyubuyuban",
+      "Oaquing",
+      "Pacpacac",
+      "Pagdildilan",
+      "Panicsican",
+      "Quidem",
+      "San Felipe",
+      "Santa Rosa",
+      "Santo Rosario",
+      "Saracat",
+      "Sinapangan",
+      "Taboc",
+      "Talogtog",
+      "Urbiztondo"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-san-juan/",
+    "cachedAt": "2026-08-17T11:35:17.127Z"
+  },
+  "santol": {
+    "officials": [
+      {
+        "name": "Maria Theresa Lynn Wailan-Senen",
+        "role": "Mayor",
+        "photo": "/images/officials/santol/01.jpg"
+      },
+      {
+        "name": "Jojo O. Ominga",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/santol/02.jpg"
+      },
+      {
+        "name": "Rodel O. Millares",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santol/03.gif"
+      },
+      {
+        "name": "Claudio O. Galos",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santol/04.gif"
+      },
+      {
+        "name": "Roxan M. Dangle-Arquero",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santol/05.jpg"
+      },
+      {
+        "name": "Edward A. Wailan",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santol/06.jpg"
+      },
+      {
+        "name": "Bernard M. Pepe",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santol/07.gif"
+      },
+      {
+        "name": "Ramil A. Sansano",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santol/08.gif"
+      },
+      {
+        "name": "Olympio O. Millares",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santol/09.jpg"
+      },
+      {
+        "name": "Randy A. Balanon",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santol/10.jpg"
+      },
+      {
+        "name": "Mario R. Directo",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santol/11.gif"
+      },
+      {
+        "name": "Jerry B. Pecua",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santol/12.gif"
+      },
+      {
+        "name": "Arj-ay A. Ragmac",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santol/13.jpg"
+      }
+    ],
+    "history": "Santol, located in the eastern highlands of La Union, traces its beginnings as a Balaoan rancheria before becoming a township in 1908 under Mountain Province. Two popular tales explain its name, one credits the abundant santol trees once used for carving religious images, while the other tells of a misunderstanding between a local woman and Spanish soldiers. Through the years, Santol remained a safe refuge, spared from major wartime destruction, and even served as a hub for guerrilla activity and relief efforts during World War II. Now a peaceful municipality accessible via a scenic uphill road, Santol delights nature lovers with its mystical Balay-Anito Falls, Siminublan Falls, and the Amburayan River. Its cultural pride shines through in the Binagkal Festival every February, celebrating the town’s signature rice cake.",
+    "profile": "Located in the eastern mountainous area of La Union is the Municipality of Santol. It can be accessed from Balaoan through a smoothly ascending and meandering road that is ideal for biking and motorcycling enthusiasts, while its verdant and unspoiled surroundings will be a treat for nature-lovers. While in Santol, visitors can stop by the Prayer Mountain for spiritual nourishment. Santol is known for its Balay-Anito Waterfalls which is said to be a dwelling place of spirits with is otherworldly beauty. In addition, located in the town are the Siminublan Waterfalls, Amburayan River, and Maggew Burial Cave. Tourists may also visit the Municipal Tree Park or Santol Pavillion and indulge on local fruits like rambutan, lanzones, mango, watermelon and santol, the fruit from where the municipality was named after.",
+    "quickFacts": {
+      "landArea": "5,186 hectares",
+      "population": "12,470",
+      "barangayCount": "11",
+      "classification": "Fourth Class Municipality",
+      "averageAnnualIncome": "Php 32,000,000.00"
+    },
+    "barangays": [
+      "Corrooy",
+      "Lettac Norte",
+      "Lettac Sur",
+      "Mangaan",
+      "Paagan",
+      "Poblacion",
+      "Puguil",
+      "Ramot",
+      "Sapdaan",
+      "Sasaba",
+      "Tubaday"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-santol/",
+    "cachedAt": "2026-08-17T11:39:35.521Z"
+  },
+  "santo-tomas": {
+    "officials": [
+      {
+        "name": "Severino C. Carbonell",
+        "role": "Mayor",
+        "photo": "/images/officials/santo-tomas/01.jpg"
+      },
+      {
+        "name": "Carlito M. Dela Cruz Jr.",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/santo-tomas/02.jpg"
+      },
+      {
+        "name": "Winnie N. Doctolero",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santo-tomas/03.jpg"
+      },
+      {
+        "name": "Mary Joy A. Agbuya",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santo-tomas/04.jpg"
+      },
+      {
+        "name": "Aldreyn Rey S. Cabico",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santo-tomas/05.jpg"
+      },
+      {
+        "name": "Jan Angelo G. Villanueva",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santo-tomas/06.jpg"
+      },
+      {
+        "name": "Tito A. Ofiaza",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santo-tomas/07.jpg"
+      },
+      {
+        "name": "Michael P. Peralta",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santo-tomas/08.jpg"
+      },
+      {
+        "name": "Julie Ann C. Devadeb",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santo-tomas/09.jpg"
+      },
+      {
+        "name": "Leonor J. Tagubat",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santo-tomas/10.jpg"
+      },
+      {
+        "name": "Reynaldo C. Carbonell",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santo-tomas/11.jpg"
+      },
+      {
+        "name": "Joevilyn N. Doctolero",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/santo-tomas/12.jpg"
+      }
+    ],
+    "history": "Santo Tomas, the southernmost coastal town of La Union, was carved from Mangaldan, Pangasinan and established in 1764 through a Spanish Royal Decree, taking its name from patron saint Santo Tomas de Aquino. Though once merged with Agoo, the town reclaimed its independence in 1785 through the resolve of Don Domingo Carpio. Famed today for its fishing culture and long stretches of shoreline across eleven barangays, Santo Tomas is widely known for its dried fish industry, especially in Barangay Damortis, earning it the title “Daing Capital of La Union.” With deep devotion to Nuestra Señora Virgen del Mar Cautiva, the town celebrates its fishing heritage every April with the Daing Festival. A visit isn’t complete without a stop at its hilltop Municipal Hall overlooking the sea, or a taste of local delicacies like bibingka, nilatekan, and patopat.",
+    "profile": "Unlike other coastal towns in the province which are lined with beach resorts, Sto. Tomas utilizes its coastal area primarily for fishing. Known for their fishing skills, the men would give their catch to their wives who are expert in dried fish processing which explains the long line of daing stalls along the national highway. It also affirms their deep faith to Senora Virgen del Mar Cautiva also known as Virgen of the Sea, the patron saint of fishermen. Her Feast Day is celebrated every 26th of April. Other notable events include the feast of the Holy Guardian Angel which falls on the 2nd of October; Daing Festival held every April 20; and annual town fiesta every April 24 and 25. Located south of Agoo and North of Rosario, it is approximately 230 kilometers or around four-hour drive away from Manila. Tricycles are located at the welcome arch near the national highway which serve as the main form of public transportation within the municipality and are available anytime of the day. When in Sto. Tomas, a visit to the Municipal Hall located on top of a hill never fails to amaze guests with its breath-taking view of the town’s coastal area. Visitors are also welcome to get a taste of local rice cakes which includes Bibingka, Nilatekan, and Patopat.",
+    "quickFacts": {
+      "landArea": "4,805.88 hectares",
+      "population": "33,604",
+      "barangayCount": "24",
+      "classification": "Fourth Class Municipality",
+      "averageAnnualIncome": "Php 43,632,431.84"
+    },
+    "barangays": [
+      "Ambitacay",
+      "Bail",
+      "Balaoc",
+      "Balsaan",
+      "Baybay",
+      "Cabaruan",
+      "Casantaan",
+      "Casilagan",
+      "Cupang",
+      "Damortis",
+      "Fernando",
+      "Linong",
+      "Lomboy",
+      "Malabago",
+      "Namboongan",
+      "Namonitan",
+      "Narvacan",
+      "Patac",
+      "Poblacion",
+      "Pongpong",
+      "Raois",
+      "Tubod",
+      "Tococ",
+      "Ubagan"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-santo-tomas/",
+    "cachedAt": "2026-08-17T11:39:33.652Z"
+  },
+  "sudipen": {
+    "officials": [
+      {
+        "name": "Wendy Joy A. Dengayan",
+        "role": "Mayor",
+        "photo": "/images/officials/sudipen/01.jpg"
+      },
+      {
+        "name": "Ariel L. Adviento",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/sudipen/02.gif"
+      },
+      {
+        "name": "Bery A. Yadao",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/sudipen/03.jpg"
+      },
+      {
+        "name": "Mandy L. Adviento",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/sudipen/04.gif"
+      },
+      {
+        "name": "Hazel Joy Y. Lopez",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/sudipen/05.jpg"
+      },
+      {
+        "name": "Rosemarie M. Belisoa",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/sudipen/06.gif"
+      },
+      {
+        "name": "Yna P. Castro",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/sudipen/07.jpg"
+      },
+      {
+        "name": "Noli C. Cong-o",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/sudipen/08.gif"
+      },
+      {
+        "name": "Jose L. Dingayan",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/sudipen/09.jpg"
+      },
+      {
+        "name": "Clarence Joseph S. Makil",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/sudipen/10.jpg"
+      },
+      {
+        "name": "Richard D. Lopez",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/sudipen/11.jpg"
+      },
+      {
+        "name": "Felix D. Leal",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/sudipen/12.jpg"
+      },
+      {
+        "name": "Maricel M. Depdepen",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/sudipen/13.gif"
+      }
+    ],
+    "history": "Sudipen, the northernmost town of La Union, sits just across the Amburayan River from Ilocos Sur. Its name was born from a charming miscommunication during the Spanish period. When Spanish soldiers asked about the area, a local elder, thinking they were asking what he was doing, replied, “suksukdipan mi toy abong, Apo” (“we are patching the roof, sir”). The word Sukdipan eventually evolved into Sudipen. Once a barrio of Bangar, it became a township in 1906 and was officially recognized as a municipality in 1947. Originally settled by Kankanaey and Bago tribes, Sudipen remains rich in indigenous heritage, though intermarriage has blended traditions through the years. The town’s lifelines, the Amburayan and Chico Rivers, not only sustain agriculture but also power a mini-hydro plant. Visitors can drop by the Sudipen Display Center for local products like tapuey (rice wine), cassava chips, and finely crafted bamboo goods.",
+    "profile": "Sudipen is originally a barrio of Bangar, La Union and became a township of the sub-province of Lepanto, Amburayan in 1906. As embodied in Executive Order No. 72 issued by then President Manuel A. Roxas, Sudipen became a municipal district of the Province of La Union on July 30, 1947. Separated from the Province of Ilocos Sur by the Amburayan River, it is the northernmost town of La Union, which translates to a six-hour drive from Manila. Tricycles are also posted at the main entrance of the public market, providing comfort and ease to commuters going to the barrios. A visit to the Sudipen Display Center which is adjacent to the Municipal Hall, provides a comprehensive view of what Sudipen can offer such as baskets of various sizes and designs, tasty Rice Wine (Tapuey) crispy Cassava Chips, furniture of distinct designs, and Bamboocraft products can be bought at reasonable prices.",
+    "quickFacts": {
+      "landArea": "9,165.59 hectares",
+      "population": "18,614",
+      "barangayCount": "17",
+      "classification": "Fourth Class Municipality",
+      "averageAnnualIncome": "Php 39,289,497.25"
+    },
+    "barangays": [
+      "Bigbiga",
+      "Bulalaan",
+      "Castro",
+      "Duplas",
+      "Ilocano",
+      "Ipet",
+      "Maliclico",
+      "Namaltugan",
+      "Old Central",
+      "Poblacion",
+      "Porporiket",
+      "San Francisco Norte",
+      "San Francisco Sur",
+      "San Jose",
+      "Sengngat",
+      "Turod",
+      "Up-uplas"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-sudipen/",
+    "cachedAt": "2026-08-17T11:36:17.443Z"
+  },
+  "tubao": {
+    "officials": [
+      {
+        "name": "Jonalyn G. Fontanilla-Piayas",
+        "role": "Mayor",
+        "photo": "/images/officials/tubao/01.jpg"
+      },
+      {
+        "name": "Romeo S. Garcia",
+        "role": "Vice Mayor",
+        "photo": "/images/officials/tubao/02.jpg"
+      },
+      {
+        "name": "Judylyn O. Garcia",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/tubao/03.jpg"
+      },
+      {
+        "name": "Gema B. Macandong",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/tubao/04.gif"
+      },
+      {
+        "name": "Deogracio M. Calera",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/tubao/05.gif"
+      },
+      {
+        "name": "Joseph G. Quimqdo",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/tubao/06.jpg"
+      },
+      {
+        "name": "Michael M. Mapalo",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/tubao/07.jpg"
+      },
+      {
+        "name": "Elmer O. Laroya",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/tubao/08.gif"
+      },
+      {
+        "name": "Alberto J. Gayo",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/tubao/09.gif"
+      },
+      {
+        "name": "Almario A. Panelo",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/tubao/10.jpg"
+      },
+      {
+        "name": "Lolita S. Garcia",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/tubao/11.jpg"
+      },
+      {
+        "name": "Hipolito Francisco Saoyao, Jr.",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/tubao/12.gif"
+      },
+      {
+        "name": "Henry Isaac P. Garcia",
+        "role": "Sangguniang Bayan Member",
+        "photo": "/images/officials/tubao/13.gif"
+      }
+    ],
+    "history": "Tubao emerged as a municipality in 1885 after years of petitioning by barrios from Agoo and Aringay. Its creation was formalized through a Spanish royal decree, with San Isidro named as its patron saint. The town’s name is believed to have come from the call of the kalaw bird, “Tuao, Tuao”, misrecorded by the Spanish as “Tubao.” During World War II, Tubao served as a refuge for evacuees and guerrilla fighters, and even hosted national figures like President Manuel Roxas.",
+    "profile": "Formerly a barrio of the municipalities of Agoo and Aringay, Tubao was a “visita” of the Parish of Agoo. The early settlers in this barrio called it San Isidro de Tubao in honor of its Patron Saint Isidore, the farmer whose feast is celebrated every May 14 &#038; 15 of the year. The Parish Church is also a must see attraction for its American-inspired Architecture which resembles the Baguio Cathedral. Tubao became a town on July 20, 1885 by virtue of a Spanish Superior Decreto. Discovering Tubao is approximately five hour drive from Manila. Vacationers may stop over at Rosario, La Union. From Rosario, another 30 minute ride via tricycle or jeepney to Tubao town proper. The Tubao Adventure starts with a sneak peek of Masalip Dam at Brgy. Magsaysay, the Sangbay Falls at Rizal and the Mini Hydro Electric Power Plant at Brgy. Halog East. Known as the “Home of Native Tobacco”, Tubao is famous for its tobacco cigars which local and foreign fellows truly patronize. Aside from tobacco, Green Corn also marks Tubao. Tourists love the taste of the processed green corn, which is Chichacorn and Banana Chips, which are perfect “pasalubong” to relatives and friends.",
+    "quickFacts": {
+      "landArea": "6,031 hectares",
+      "population": "26,390",
+      "barangayCount": "18",
+      "classification": "Fourth Class Municipality",
+      "averageAnnualIncome": "Php 43,803,624.00"
+    },
+    "barangays": [
+      "Amallapay",
+      "Anduyan",
+      "Caoigue",
+      "Francia Sur",
+      "Francia West",
+      "Garcia",
+      "Gonzales",
+      "Halog East",
+      "Halog West",
+      "Leones East",
+      "Leones West",
+      "Linapew",
+      "Magsaysay",
+      "Pideg",
+      "Poblacion",
+      "Rizal",
+      "Santa Teresa",
+      "Lloren"
+    ],
+    "source": "https://launion.gov.ph/municipality-of-tubao/",
+    "cachedAt": "2026-08-17T11:39:34.524Z"
+  }
+}

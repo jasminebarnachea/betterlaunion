@@ -1,0 +1,558 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  ArrowRight01Icon,
+  ArrowLeft01Icon,
+  Building03Icon,
+  ArrowUpRight01Icon,
+  Layers01Icon,
+  Download01Icon,
+  CheckmarkBadge01Icon,
+  ChartBarLineIcon,
+} from "@hugeicons/core-free-icons";
+import { BrandMark } from "./BrandMark";
+import { MegaNav } from "./MegaNav";
+import { ModernSidebar } from "./ModernSidebar";
+import { SuggestionModal } from "./SuggestionModal";
+import { serviceCategories, type PortalSection, type PortalLink } from "@/data/public-portal";
+import { latestProvincialNews, officialDepartmentSectors, provincialOfficials, provincialSeal, representatives, spIdentity } from "@/data/provincial-content";
+import { municipalityFeatures } from "@/data/municipalities";
+
+export function PublicPortalPage({
+  section,
+  category,
+}: {
+  section: PortalSection;
+  category?: string;
+}) {
+  const [selectedResource, setSelectedResource] = useState<PortalLink | null>(null);
+  const [isSuggestionOpen, setIsSuggestionOpen] = useState(false);
+
+  const sourceName = (href: string) =>
+    href.startsWith("/")
+      ? "Better La Union Municipal Dataset"
+      : href.startsWith("tel:")
+      ? "Provincial Government Emergency & Contact Directory"
+      : "Provincial Government of La Union Knowledge Resources Hub";
+
+  const selectedCategory = serviceCategories.find((item) => item.slug === category);
+  const links =
+    section.slug === "services" && selectedCategory
+      ? section.links.filter((item) => item.category === selectedCategory.slug)
+      : section.links;
+
+  useEffect(() => setSelectedResource(null), [section.slug]);
+
+  const selectedItem = selectedResource || undefined;
+
+  return (
+    <main className="public-portal-app">
+      <header className="portal-main-header">
+        <div className="portal-header-container">
+          <BrandMark href="/" />
+          <MegaNav />
+          <Link className="portal-map-link-btn" href="/map">
+            <HugeiconsIcon icon={Layers01Icon} />
+            <span>3D Map →</span>
+          </Link>
+        </div>
+      </header>
+
+      {section.slug === "government" ? (
+        <GovernmentOrgChart />
+      ) : !selectedItem ? (
+        <>
+          <section className="portal-hero-minimal">
+            <div className="portal-hero-inner">
+              <div className="portal-breadcrumb">
+                <Link href="/">Overview</Link>
+                <span>/</span>
+                <span className="current-crumb">{section.eyebrow}</span>
+              </div>
+              <h1 className="portal-title">{selectedCategory?.name || section.title}</h1>
+              <p className="portal-desc">{section.description}</p>
+            </div>
+          </section>
+
+          {section.slug === "tourism" && <TourismPlacesGallery />}
+
+          <section className="portal-directory-container">
+            <div className="portal-directory-toolbar">
+              <span className="directory-count">
+                <b>{String(links.length).padStart(2, "0")}</b> Verified Public Documents &amp; Datasets
+              </span>
+              <div className="toolbar-actions-cluster">
+                <button
+                  type="button"
+                  className="btn-open-suggestion"
+                  onClick={() => setIsSuggestionOpen(true)}
+                >
+                  + Submit Suggestion
+                </button>
+                <span className="directory-hint">Click any card to open complete official data, tables &amp; figures</span>
+              </div>
+            </div>
+
+            <div className="portal-resources-grid">
+              {links.map((item, index) => (
+                <button
+                  className="portal-resource-card-minimal"
+                  type="button"
+                  key={item.title}
+                  onClick={() => setSelectedResource(item)}
+                >
+                  <div className="resource-card-head">
+                    <span className="resource-number">{String(index + 1).padStart(2, "0")}</span>
+                    {item.tag && <span className="resource-tag">{item.tag}</span>}
+                  </div>
+                  <h3 className="resource-title">{item.title}</h3>
+                  <p className="resource-description">{item.description}</p>
+
+                  {/* Summary Metric Preview if available */}
+                  {item.metrics && item.metrics.length > 0 && (
+                    <div className="card-quick-metrics-preview">
+                      {item.metrics.slice(0, 2).map((m) => (
+                        <div key={m.label} className="preview-metric-chip">
+                          <small>{m.label}</small>
+                          <strong>{m.value}</strong>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <span className="resource-action-link">
+                    View Real Data &amp; Tables <HugeiconsIcon icon={ArrowRight01Icon} />
+                  </span>
+                </button>
+              ))}
+            </div>
+          </section>
+        </>
+      ) : (
+        <PortalResourceView
+          section={section}
+          item={selectedItem}
+          sourceName={sourceName}
+          onBack={() => setSelectedResource(null)}
+          onSelectResource={setSelectedResource}
+        />
+      )}
+
+      {/* Citizen Suggestion Dialog Modal */}
+      <SuggestionModal
+        isOpen={isSuggestionOpen}
+        onClose={() => setIsSuggestionOpen(false)}
+        defaultDepartment={section.title}
+        defaultService={selectedCategory?.name || section.eyebrow}
+      />
+
+      <footer className="portal-minimal-footer">
+        <div className="footer-inner">
+          <Link href="/" className="footer-home-link">
+            ← Return to Provincial Home
+          </Link>
+          <span>Better La Union · Open Civic Portal · 2026</span>
+        </div>
+      </footer>
+    </main>
+  );
+}
+
+function TourismPlacesGallery(){
+  const featured=[
+    {slug:"san-juan",place:"Urbiztondo Surfing Coast"},
+    {slug:"san-gabriel",place:"Tangadan Falls"},
+    {slug:"luna",place:"Baluarte Watch Tower & Pebble Beach"},
+    {slug:"agoo",place:"Basilica Minore of Our Lady of Charity"},
+    {slug:"aringay",place:"Centennial Tunnel"},
+    {slug:"san-fernando-city",place:"Poro Point & Ma-Cho Temple"},
+  ].map(item=>({...item,town:municipalityFeatures.find(town=>town.slug===item.slug)})).filter(item=>item.town);
+
+  return <section className="tourism-places-gallery">
+    <header><div><span>Explore Places</span><h2>Famous places across La Union</h2></div><p>Choose a destination to open its municipality profile, local map, history, services, weather, and nearby attractions.</p></header>
+    <div>{featured.map(({slug,place,town},index)=><Link href={`/map?municipality=${slug}`} className="tourism-place-card" key={slug}>
+      <img src={town!.image} alt={`${place}, ${town!.name}`} />
+      <span>{String(index+1).padStart(2,"0")} · {town!.name}</span>
+      <h3>{place}</h3>
+      <p>{town!.description}</p>
+      <b>Explore place <HugeiconsIcon icon={ArrowRight01Icon}/></b>
+    </Link>)}</div>
+  </section>;
+}
+
+function GovernmentOrgChart() {
+  const governor = provincialOfficials.find((person) => person.slug === "mario-eduardo-ortega") || provincialOfficials[0];
+  const viceGovernor = provincialOfficials.find((person) => person.slug === "eric-sibuma") || provincialOfficials[1];
+  const legislators = provincialOfficials.filter((person) => person.group !== "Executive");
+
+  return (
+    <section className="government-org-chart-minimal">
+      <div className="org-header-block">
+        <span className="badge-tag">Provincial Governance</span>
+        <h2>Leadership &amp; Operating Structure</h2>
+        <p>Current provincial executive administration, congressional representatives, Sangguniang Panlalawigan membership, and operating sectors.</p>
+      </div>
+
+      {/* 1. GOVERNOR (MAKE IT BIG - RECTANGULAR PORTRAIT) */}
+      <div className="org-section-title">
+        <span>Head of the Executive Department</span>
+      </div>
+
+      <div className="governor-hero-card-container">
+        <Link href={`/government/${governor.slug}`} className="governor-hero-card">
+          <div className="governor-hero-photo">
+            <img src={governor.image} alt={governor.name} />
+          </div>
+          <div className="governor-hero-content">
+            <div className="governor-badge-row">
+              <span className="executive-badge">Executive Leadership</span>
+              <span className="tenure-badge">2025–2028 Term</span>
+            </div>
+            <h3 className="governor-hero-name">{governor.name}</h3>
+            <span className="governor-hero-role">{governor.role} · Province of La Union</span>
+            <p className="governor-hero-vision">
+              {governor.detail || "Basic service before anything; unity; peace and order; equality and fairness; empowered barangays; agricultural support; resilient communities and empowered sectors; investing in the future; and responsive public service."}
+            </p>
+            <div className="governor-card-footer">
+              <span className="votes-verified">
+                <HugeiconsIcon icon={CheckmarkBadge01Icon} /> {governor.votes?.toLocaleString()} Certified Votes (COMELEC)
+              </span>
+              <span className="view-profile-btn">
+                View Official Executive Profile <HugeiconsIcon icon={ArrowRight01Icon} />
+              </span>
+            </div>
+          </div>
+        </Link>
+      </div>
+
+      {/* 2. VICE GOVERNOR (MAKE IT LITTLE BIG - RECTANGULAR PORTRAIT) */}
+      <div className="org-section-title">
+        <span>Presiding Officer &amp; Legislative Executive</span>
+      </div>
+
+      <div className="vice-governor-card-container">
+        <Link href={`/government/${viceGovernor.slug}`} className="vice-governor-card">
+          <div className="vice-gov-photo">
+            <img src={viceGovernor.image} alt={viceGovernor.name} />
+          </div>
+          <div className="vice-gov-content">
+            <div className="governor-badge-row">
+              <span className="executive-badge">Legislative Head</span>
+              <span className="tenure-badge">2025–2028 Term</span>
+            </div>
+            <h3 className="vice-gov-name">{viceGovernor.name}</h3>
+            <span className="vice-gov-role">{viceGovernor.role} · Presiding Officer, Sangguniang Panlalawigan</span>
+            <p className="vice-gov-vision">{viceGovernor.detail}</p>
+            <div className="governor-card-footer">
+              <span className="votes-verified">
+                <HugeiconsIcon icon={CheckmarkBadge01Icon} /> {viceGovernor.votes?.toLocaleString()} Certified Votes (COMELEC)
+              </span>
+              <span className="view-profile-btn">
+                View Official Profile <HugeiconsIcon icon={ArrowRight01Icon} />
+              </span>
+            </div>
+          </div>
+        </Link>
+      </div>
+
+      {/* 3. 2 CONGRESSIONAL REPRESENTATIVES (RECTANGULAR PORTRAITS) */}
+      <div className="org-section-title">
+        <span>House of Representatives (20th Philippine Congress)</span>
+      </div>
+      <div className="org-reps-grid">
+        {representatives.map((person) => (
+          <Link href={`/government/${person.slug}`} key={person.name} className="org-rep-card">
+            <div className="person-avatar-rect">
+              <img src={person.image} alt={person.name} />
+            </div>
+            <div className="person-info">
+              <span className="person-role">{person.role}</span>
+              <h3 className="person-name">{person.name}</h3>
+              <p className="person-detail-text">{person.detail}</p>
+              <div className="rep-verification-row">
+                <span className="votes-verified"><HugeiconsIcon icon={CheckmarkBadge01Icon} /> {person.votes?.toLocaleString()} Votes</span>
+                <span className="view-profile-btn">Profile <HugeiconsIcon icon={ArrowRight01Icon} /></span>
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
+
+      {/* 4. SANGGUNIANG PANLALAWIGAN BOARD MEMBERS (RECTANGULAR) */}
+      <div className="org-section-title">
+        <span>Sangguniang Panlalawigan (Board Members)</span>
+      </div>
+      <div className="org-legislators-grid">
+        {legislators.map((person) => (
+          <article key={person.name} className="org-member-card">
+            <div className="member-avatar-rect">
+              <img src={person.image} alt={person.name} />
+            </div>
+            <div className="member-info">
+              <h4 className="member-name">{person.name}</h4>
+              <span className="member-role">{person.role}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <section className="sp-identity-panel">
+        <img src={provincialSeal} alt="Official seal of the Province of La Union" />
+        <div className="sp-identity-copy">
+          <span>Legislative Identity</span>
+          <h3>Sangguniang Panlalawigan Mission, Vision &amp; Pledge</h3>
+          <div className="sp-vm-grid">
+            <article><small>Vision</small><p>{spIdentity.vision}</p></article>
+            <article><small>Mission</small><p>{spIdentity.mission}</p></article>
+          </div>
+          <div className="sp-pledge-grid">
+            {spIdentity.pledge.map((item)=><article key={item.code}><b>{item.code}</b><strong>{item.label}</strong><p>{item.detail}</p></article>)}
+          </div>
+          <address>{spIdentity.address} · {spIdentity.phone}</address>
+          <a href={spIdentity.source} target="_blank" rel="noreferrer">Official SP page <HugeiconsIcon icon={ArrowUpRight01Icon}/></a>
+        </div>
+      </section>
+
+      {/* 5. PROVINCIAL DEPARTMENTS */}
+      <div className="org-section-title">
+        <span>Provincial Operating Sectors</span>
+      </div>
+      <div className="department-directory-detailed" id="departments">
+        {officialDepartmentSectors.map((sector)=><details className="department-sector" key={sector.name}>
+          <summary><span>Official Operating Sector</span><h3>{sector.name}</h3><b>{sector.offices.length} offices <i aria-hidden="true">+</i></b></summary>
+          <div className="department-office-grid">
+            {sector.offices.map((office)=><article className={`department-office-card${office.name === "Office of the Provincial Agriculturist" ? " department-office-card-featured" : ""}`} key={`${sector.name}-${office.name}`}>
+              <div className="department-office-icon"><HugeiconsIcon icon={Building03Icon}/></div>
+              <h4>{office.name}</h4>
+              <div className="department-office-summary"><small>Vision</small><p>{office.vision}</p></div>
+              <div className="department-office-summary"><small>Mission</small><p>{office.mission}</p></div>
+              <div className="department-office-summary"><small>Mandate</small><p>{office.mandate}</p></div>
+              <div className="department-service-list"><small>Core services &amp; activities</small><ul>{office.services?.map((service)=><li key={service}>{service}</li>)}</ul></div>
+              <div className="department-office-summary"><small>Organizational structure</small><p>{office.organization}</p></div>
+              <div className="department-office-summary"><small>Citizens Charter</small><p>{office.citizensCharter}</p></div>
+              <address>{office.address}</address>
+              <div className="department-office-source-note"><HugeiconsIcon icon={CheckmarkBadge01Icon}/><span>Complete office information is displayed directly on this page</span></div>
+            </article>)}
+          </div>
+        </details>)}
+      </div>
+
+      <section className="provincial-news-section" id="latest-news">
+        <header>
+          <div><span>Official Provincial Updates</span><h3>Latest News from La Union</h3></div>
+          <a href="https://launion.gov.ph/current-news/" target="_blank" rel="noreferrer">View all news <HugeiconsIcon icon={ArrowUpRight01Icon}/></a>
+        </header>
+        <div className="provincial-news-grid">
+          {latestProvincialNews.map((story,index)=><a className="provincial-news-card" href={story.url} target="_blank" rel="noreferrer" key={story.title}>
+            <div><span>{String(index+1).padStart(2,"0")}</span><time>{story.date}</time></div>
+            <h4>{story.title}</h4>
+            <p>{story.excerpt}</p>
+            <b>Read official story <HugeiconsIcon icon={ArrowUpRight01Icon}/></b>
+          </a>)}
+        </div>
+      </section>
+    </section>
+  );
+}
+
+function PortalResourceView({
+  section,
+  item,
+  sourceName,
+  onBack,
+  onSelectResource,
+}: {
+  section: PortalSection;
+  item: PortalLink;
+  sourceName: (href: string) => string;
+  onBack: () => void;
+  onSelectResource: (item: PortalLink) => void;
+}) {
+  const [isSuggestionOpen, setIsSuggestionOpen] = useState(false);
+  const steps = item.facts || [];
+  const showCitizenRequirements = section.slug === "services" && steps.length > 0;
+
+  return (
+    <section className="portal-resource-view-minimal">
+      {/* 21st.dev Style Sidebar Component */}
+      <ModernSidebar
+        section={section}
+        selectedItem={item}
+        onSelectResource={onSelectResource}
+        onBackToOverview={onBack}
+      />
+
+      <div className="resource-main-content">
+        <nav className="resource-breadcrumbs">
+          <button type="button" onClick={onBack}>
+            {section.eyebrow}
+          </button>
+          <span>/</span>
+          <strong>{item.title}</strong>
+        </nav>
+
+        {/* Header Summary Card */}
+        <article className="resource-header-card">
+          <div className="resource-badges-line">
+            <span className="badge-category">{section.eyebrow}</span>
+            {item.tag && <span className="badge-item-tag">{item.tag}</span>}
+          </div>
+          <h2>{item.title}</h2>
+          <p>{item.description}</p>
+        </article>
+
+        {/* Real Data Metrics Chips Row (if provided) */}
+        {item.metrics && item.metrics.length > 0 && (
+          <div className="resource-metrics-showcase-grid">
+            {item.metrics.map((metric) => (
+              <div key={metric.label} className="metric-showcase-card">
+                <small>{metric.label}</small>
+                <strong>{metric.value}</strong>
+                {metric.sub && <span>{metric.sub}</span>}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Real Government Data Table (if provided) */}
+        {item.table ? (
+          <article className="resource-real-data-card">
+            <header className="data-table-header-row">
+              <div>
+                <span className="table-badge">
+                  <HugeiconsIcon icon={ChartBarLineIcon} /> Official Government Dataset
+                </span>
+                <h3>{item.table.title}</h3>
+              </div>
+              {item.downloadUrl && (
+                <a
+                  href={item.downloadUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="table-download-btn"
+                >
+                  <HugeiconsIcon icon={Download01Icon} />
+                  <span>{item.downloadLabel || "Download Official PDF"}</span>
+                </a>
+              )}
+            </header>
+
+            <div className="data-table-scroll-wrap">
+              <table className="real-dataset-table">
+                <thead>
+                  <tr>
+                    {item.table.columns.map((col) => (
+                      <th
+                        key={col.key}
+                        className={col.align === "right" ? "text-right" : col.align === "center" ? "text-center" : "text-left"}
+                      >
+                        {col.label}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {item.table.rows.map((row, rIdx) => {
+                    const currentTable = item.table!;
+                    return (
+                      <tr key={rIdx}>
+                        {currentTable.columns.map((col) => (
+                          <td
+                            key={col.key}
+                            className={col.align === "right" ? "text-right font-mono" : col.align === "center" ? "text-center" : "text-left"}
+                          >
+                            {row[col.key]}
+                          </td>
+                        ))}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {item.table.sourceNote && (
+              <footer className="data-table-foot">
+                <small>Source: {item.table.sourceNote}</small>
+              </footer>
+            )}
+          </article>
+        ) : null}
+
+        {/* Process & Details Split Grid */}
+        <div className={`resource-details-split ${showCitizenRequirements ? "" : "no-guidelines"}`}>
+          {showCitizenRequirements && <article className="resource-guidelines-card">
+            <div className="guidelines-card-header">
+              <h3>Key Information &amp; Citizen Requirements</h3>
+              <button
+                type="button"
+                className="btn-suggestion-pill"
+                onClick={() => setIsSuggestionOpen(true)}
+              >
+                + Submit Suggestion
+              </button>
+            </div>
+
+            <div className="steps-list">
+              {steps.map((step, index) => (
+                <div key={step} className="step-row">
+                  <span className="step-badge">{String(index + 1).padStart(2, "0")}</span>
+                  <div className="step-body">
+                    <small className="point-label">Point {String(index + 1).padStart(2, "0")}</small>
+                    <p className="point-text">{step}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </article>}
+
+          <aside className="resource-meta-sidebar">
+            <div className="meta-card">
+              <small>Data Verification</small>
+              <h4>Public Citizen Charter</h4>
+              <p>Confirmed from published Provincial Government Citizen Charters and official department mandates.</p>
+            </div>
+
+            <div className="meta-card">
+              <small>Responsible Department</small>
+              <h4>{sourceName(item.href)}</h4>
+              <a
+                href={item.href}
+                target={item.href.startsWith("http") ? "_blank" : undefined}
+                rel="noreferrer"
+                className="btn-open-official"
+              >
+                Official Department Link <HugeiconsIcon icon={ArrowUpRight01Icon} />
+              </a>
+            </div>
+
+            <div className="meta-card suggestion-cta-card">
+              <small>Have an Idea or Inquiry?</small>
+              <h4>Citizen Suggestions</h4>
+              <p>Help improve frontline services and civic transparency in La Union.</p>
+              <button
+                type="button"
+                className="btn-open-suggestion w-full"
+                onClick={() => setIsSuggestionOpen(true)}
+              >
+                + Submit Suggestion / Feedback
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <SuggestionModal
+        isOpen={isSuggestionOpen}
+        onClose={() => setIsSuggestionOpen(false)}
+        defaultDepartment={sourceName(item.href)}
+        defaultService={item.title}
+      />
+    </section>
+  );
+}
+
+export default PublicPortalPage;
