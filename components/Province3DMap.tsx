@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import boundaries from "@/data/la-union-municipalities.json";
+import boundaries from "@/data/la-union-municipalities-simplified.json";
 import { municipalities, type Municipality } from "@/data/municipalities";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {

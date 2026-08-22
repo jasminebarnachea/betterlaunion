@@ -5,7 +5,7 @@ import * as maplibregl from "maplibre-gl";
 import type { Map as MapLibreMap, Marker } from "maplibre-gl";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Layers01Icon, Location01Icon } from "@hugeicons/core-free-icons";
-import boundaries from "@/data/la-union-municipalities.json";
+import boundaries from "@/data/la-union-municipalities-simplified.json";
 import "maplibre-gl/dist/maplibre-gl.css";
 
 type MapPlace = {
@@ -106,6 +106,10 @@ export function ModernPlacesMap({
       canvasContextAttributes: { antialias: true },
     });
     mapRef.current = map;
+
+    // MapLibre otherwise forwards transient tile/network failures to the browser
+    // console. The municipal boundary and directory remain usable without a tile.
+    map.on("error", () => {});
 
     map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "bottom-right");
     map.addControl(new maplibregl.FullscreenControl(), "bottom-right");
@@ -261,7 +265,8 @@ async function loadBarangays(
   try {
     const box = [bounds.getSouth(), bounds.getWest(), bounds.getNorth(), bounds.getEast()].join(",");
     const response = await fetch(
-      `/api/barangay-boundaries?bbox=${encodeURIComponent(box)}&municipality=${encodeURIComponent(municipality)}`
+      `/api/barangay-boundaries?bbox=${encodeURIComponent(box)}&municipality=${encodeURIComponent(municipality)}`,
+      { signal: AbortSignal.timeout(6000) }
     );
     if (response.ok) data = (await response.json()) as BarangayCollection;
   } catch {}

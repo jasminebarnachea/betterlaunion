@@ -1,12 +1,19 @@
-import {PHASE_DEVELOPMENT_SERVER} from "next/constants.js";
-
-export default function nextConfig(phase){
+export default function nextConfig(){
  return {
-  distDir:phase===PHASE_DEVELOPMENT_SERVER?".next-dev-runtime":".next",
   outputFileTracingRoot:process.cwd(),
-  webpack(config,{dev}){
-   if(dev)config.cache=false;
-   return config;
+  images:{
+   remotePatterns:[
+    {protocol:"https",hostname:"launion.gov.ph"},
+    {protocol:"https",hostname:"upload.wikimedia.org"},
+    {protocol:"https",hostname:"www.gamintraveler.com"},
+    {protocol:"https",hostname:"www.launiontayo.com.ph"},
+    {protocol:"https",hostname:"mycupoftin.com"},
+    {protocol:"https",hostname:"i0.wp.com"},
+    {protocol:"https",hostname:"ph.rappler.com"},
+    {protocol:"https",hostname:"www.comelec.gov.ph"},
+    {protocol:"https",hostname:"www.congress.gov.ph"}
+   ],
+   formats:["image/avif","image/webp"]
   }
  };
 }

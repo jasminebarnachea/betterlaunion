@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
+import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowLeft01Icon,
@@ -17,12 +19,23 @@ import {
   WindPowerIcon,
 } from "@hugeicons/core-free-icons";
 import { BrandMark } from "@/components/BrandMark";
-import { ModernPlacesMap } from "@/components/ModernPlacesMap";
 import { MunicipalHistoryTimeline } from "@/components/MunicipalHistoryTimeline";
 import { SuggestionModal } from "@/components/SuggestionModal";
 import { municipalityFeatures, MunicipalityFeature } from "@/data/municipalities";
 import { municipalProfileFallbacks } from "@/data/municipal-profile-fallbacks";
 import municipalCache from "@/data/municipal-cache.json";
+
+const ModernPlacesMap = dynamic(
+  () => import("@/components/ModernPlacesMap").then((module) => module.ModernPlacesMap),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="map-loading-placeholder" role="status">
+        Loading interactive municipality map…
+      </div>
+    ),
+  }
+);
 
 type Official = {
   name: string;
@@ -309,18 +322,25 @@ export function MunicipalityProfile({ initialSlug }: { initialSlug: string }) {
 
   useEffect(() => {
     let stop = false;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 7500);
     setLoading(true);
-    fetch(`/api/google-places?municipality=${encodeURIComponent(town.name)}&category=tourist%20attractions`)
-      .then((r) => r.json())
+    fetch(`/api/google-places?municipality=${encodeURIComponent(town.name)}&category=tourist%20attractions`, { signal: controller.signal })
+      .then((r) => r.ok ? r.json() : Promise.reject(new Error("Places unavailable")))
       .then((x) => {
         if (stop) return;
         const live = x.places || [];
         setPlaces(live.length ? live : fallbackPlaces(town.slug, town.name));
       })
       .catch(() => !stop && setPlaces(fallbackPlaces(town.slug, town.name)))
-      .finally(() => !stop && setLoading(false));
+      .finally(() => {
+        window.clearTimeout(timeout);
+        if (!stop) setLoading(false);
+      });
     return () => {
       stop = true;
+      window.clearTimeout(timeout);
+      controller.abort();
     };
   }, [town.name, town.slug]);
 
@@ -432,10 +452,15 @@ export function MunicipalityProfile({ initialSlug }: { initialSlug: string }) {
             {/* Featured Photo Preview Card */}
             <div className="profile-hero-photo-side">
               <div className="hero-photo-card-frame">
-                <img
+                <Image
                   src={town.image || "/images/la-union-coast.png"}
                   alt={`${town.featured} in ${town.name}`}
                   className="hero-photo-img"
+                  width={900}
+                  height={650}
+                  sizes="(max-width: 760px) 92vw, 40vw"
+                  priority
+                  unoptimized
                 />
                 <div className="hero-photo-caption">
                   <span className="photo-tag-badge">Iconic Landmark</span>
@@ -545,7 +570,7 @@ export function MunicipalityProfile({ initialSlug }: { initialSlug: string }) {
             <div className="official-portrait-card-3d mayor-card animate-fade-in">
               <div className="official-photo-frame">
                 {mayor.photo ? (
-                  <img src={mayor.photo} alt={mayor.name} className="official-photo-img" />
+                  <Image src={mayor.photo} alt={mayor.name} className="official-photo-img" width={320} height={380} sizes="160px" />
                 ) : (
                   <span className="official-initials-badge">{initials(mayor.name)}</span>
                 )}
@@ -571,7 +596,7 @@ export function MunicipalityProfile({ initialSlug }: { initialSlug: string }) {
             <div className="official-portrait-card-3d vicemayor-card animate-fade-in">
               <div className="official-photo-frame sm">
                 {viceMayor.photo ? (
-                  <img src={viceMayor.photo} alt={viceMayor.name} className="official-photo-img" />
+                  <Image src={viceMayor.photo} alt={viceMayor.name} className="official-photo-img" width={276} height={332} sizes="138px" />
                 ) : (
                   <span className="official-initials-badge">{initials(viceMayor.name)}</span>
                 )}
@@ -609,7 +634,7 @@ export function MunicipalityProfile({ initialSlug }: { initialSlug: string }) {
                       <div key={`${c.role}-${c.name}`} className="councilor-portrait-card-3d">
                         <div className="councilor-photo-frame">
                           {c.photo ? (
-                            <img src={c.photo} alt={c.name} className="councilor-photo-img" />
+                            <Image src={c.photo} alt={c.name} className="councilor-photo-img" width={220} height={270} sizes="110px" />
                           ) : (
                             <span className="councilor-initials-badge">{initials(c.name)}</span>
                           )}
@@ -852,12 +877,17 @@ function WeatherPanel({ name, lat, lng }: { name: string; lat: number; lng: numb
 
   useEffect(() => {
     let active = true;
-    fetch(`/api/weather?lat=${lat}&lng=${lng}`)
-      .then((r) => r.json())
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 7500);
+    fetch(`/api/weather?lat=${lat}&lng=${lng}`, { signal: controller.signal })
+      .then((r) => r.ok ? r.json() : Promise.reject(new Error("Weather unavailable")))
       .then((data) => active && !data.error && setWeather(data))
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => window.clearTimeout(timeout));
     return () => {
       active = false;
+      window.clearTimeout(timeout);
+      controller.abort();
     };
   }, [lat, lng]);
 

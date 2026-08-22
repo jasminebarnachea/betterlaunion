@@ -9,7 +9,7 @@ export async function GET(request:Request){
   url.searchParams.set("current","temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m");
   url.searchParams.set("daily","temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code,sunrise,sunset");
   url.searchParams.set("timezone","Asia/Manila");url.searchParams.set("forecast_days","3");
-  const data=await fetch(url,{next:{revalidate:900},signal:AbortSignal.timeout(5000)}).then(response=>{if(!response.ok)throw new Error("Weather unavailable");return response.json()});
+  const data=await fetch(url,{next:{revalidate:900},signal:AbortSignal.timeout(3000)}).then(response=>{if(!response.ok)throw new Error("Weather unavailable");return response.json()});
   const result=NextResponse.json(data);result.headers.set("Cache-Control","public, s-maxage=900, stale-while-revalidate=3600");return result;
- }catch{return NextResponse.json({error:"Weather temporarily unavailable"},{status:503})}
+ }catch{return NextResponse.json({error:"Weather temporarily unavailable"},{headers:{"Cache-Control":"public, s-maxage=300, stale-while-revalidate=1800"}})}
 }

@@ -252,29 +252,28 @@ export const latestProvincialNews=[
  {date:"August 18, 2026",title:"La Union Provincial Board Sets Tribute for Outgoing Barangay Officials",excerpt:"The Sangguniang Panlalawigan prepared a formal tribute recognizing outgoing barangay public servants.",url:"https://launion.gov.ph/la-union-provincial-board-sets-tribute-for-outgoing-barangay-officials/"}
 ];
 
-const boardImage=(file:string)=>`https://launion.gov.ph/wp-content/uploads/2025/08/${file}`;
 export const provincialOfficials=[
- {slug:"mario-eduardo-ortega",name:"Mario Eduardo C. Ortega, MDA",role:"Provincial Governor",group:"Executive",image:"https://launion.gov.ph/wp-content/uploads/2025/08/GOV-MECO-1-scaled.jpg",detail:"Basic service before anything; unity; peace and order; equality and fairness; empowered barangays; agricultural support; resilient communities and empowered sectors; investing in the future; and responsive public service.",votes:277097,officialProfile:"https://launion.gov.ph/gov-mario-eduardo-c-ortega/"},
- {slug:"eric-sibuma",name:"Eric O. Sibuma",role:"Provincial Vice Governor",group:"Executive",image:"https://launion.gov.ph/wp-content/uploads/2025/08/VGov-scaled.jpg",detail:"People-centered leadership focused on empowering communities, ensuring access, and preserving heritage.",votes:286987,officialProfile:"https://launion.gov.ph/provincial-vice-governor/"},
- {name:"Maria Rosario Eufrosina P. Nisce",role:"1st District Board Member",group:"First District",image:boardImage("BM-CHARY-NISCE.png")},
- {name:"Miguel Corleone B. Magsaysay",role:"1st District Board Member",group:"First District",image:boardImage("BM-MIGUEL-MAGSAYSAY.png")},
- {name:"Gerard G. Ostrea",role:"1st District Board Member",group:"First District",image:boardImage("BM-GERARD-OSTREA.png")},
- {name:"Aaron Kyle M. Pinzon",role:"1st District Board Member",group:"First District",image:boardImage("BM-AARON-PINZON.png")},
- {name:"Ernesto V. Rafon",role:"1st District Board Member",group:"First District",image:boardImage("BM-ERNESTO-RAFON.png")},
- {name:"Alyssa Kristine B. Sibuma",role:"2nd District Board Member",group:"Second District",image:boardImage("BM-ALLYSA-SIBUMA.png")},
- {name:"Teresita “Tess” O. Garcia",role:"2nd District Board Member",group:"Second District",image:boardImage("BM-TERESITA-GARCIA.png")},
- {name:"Eulogio Clarence Martin P. de Guzman III",role:"2nd District Board Member",group:"Second District",image:boardImage("BM-MARTIN-GUZMAN.png")},
- {name:"Ruperto A. Rillera, Jr.",role:"2nd District Board Member",group:"Second District",image:boardImage("BM-RUPERTO-RILLERA.png")},
- {name:"Jeferson B. Fernando",role:"2nd District Board Member",group:"Second District",image:boardImage("BM-JEFERSON-FERNANDO.png")},
- {name:"Harold Dave E. Sibuma",role:"Ex-Officio Board Member",group:"Ex-Officio",image:boardImage("BM-HAROLD-SIBUMA.png")},
- {name:"Ramon Guio “Ram” A. Ortega, Jr.",role:"Ex-Officio Board Member",group:"Ex-Officio",image:boardImage("BM-RAM-ORTEGA.png")},
- {name:"Danielle Bianca G. Ortega",role:"Ex-Officio Board Member",group:"Ex-Officio",image:"https://launion.gov.ph/wp-content/uploads/2025/12/BM-DANIELLE-BIANCA.png"},
- {name:"Joyce M. Abuan",role:"Ex-Officio Board Member",group:"Ex-Officio",image:boardImage("BM-JOYCE-ABUAN.png")}
+ {slug:"mario-eduardo-ortega",name:"Mario Eduardo C. Ortega, MDA",role:"Provincial Governor",group:"Executive",image:"/images/provincial-officials/governor.webp",detail:"Basic service before anything; unity; peace and order; equality and fairness; empowered barangays; agricultural support; resilient communities and empowered sectors; investing in the future; and responsive public service.",votes:277097,officialProfile:"https://launion.gov.ph/gov-mario-eduardo-c-ortega/"},
+ {slug:"eric-sibuma",name:"Eric O. Sibuma",role:"Provincial Vice Governor",group:"Executive",image:"/images/provincial-officials/vice-governor.webp",detail:"People-centered leadership focused on empowering communities, ensuring access, and preserving heritage.",votes:286987,officialProfile:"https://launion.gov.ph/provincial-vice-governor/"},
+ {name:"Maria Rosario Eufrosina P. Nisce",role:"1st District Board Member",group:"First District",image:"/images/provincial-officials/board-chary-nisce.webp"},
+ {name:"Miguel Corleone B. Magsaysay",role:"1st District Board Member",group:"First District",image:"/images/provincial-officials/board-miguel-magsaysay.webp"},
+ {name:"Gerard G. Ostrea",role:"1st District Board Member",group:"First District",image:"/images/provincial-officials/board-gerard-ostrea.webp"},
+ {name:"Aaron Kyle M. Pinzon",role:"1st District Board Member",group:"First District",image:"/images/provincial-officials/board-aaron-pinzon.webp"},
+ {name:"Ernesto V. Rafon",role:"1st District Board Member",group:"First District",image:"/images/provincial-officials/board-ernesto-rafon.webp"},
+ {name:"Alyssa Kristine B. Sibuma",role:"2nd District Board Member",group:"Second District",image:"/images/provincial-officials/board-alyssa-sibuma.webp"},
+ {name:"Teresita “Tess” O. Garcia",role:"2nd District Board Member",group:"Second District",image:"/images/provincial-officials/board-teresita-garcia.webp"},
+ {name:"Eulogio Clarence Martin P. de Guzman III",role:"2nd District Board Member",group:"Second District",image:"/images/provincial-officials/board-martin-guzman.webp"},
+ {name:"Ruperto A. Rillera, Jr.",role:"2nd District Board Member",group:"Second District",image:"/images/provincial-officials/board-ruperto-rillera.webp"},
+ {name:"Jeferson B. Fernando",role:"2nd District Board Member",group:"Second District",image:"/images/provincial-officials/board-jeferson-fernando.webp"},
+ {name:"Harold Dave E. Sibuma",role:"Ex-Officio Board Member",group:"Ex-Officio",image:"/images/provincial-officials/board-harold-sibuma.webp"},
+ {name:"Ramon Guio “Ram” A. Ortega, Jr.",role:"Ex-Officio Board Member",group:"Ex-Officio",image:"/images/provincial-officials/board-ram-ortega.webp"},
+ {name:"Danielle Bianca G. Ortega",role:"Ex-Officio Board Member",group:"Ex-Officio",image:"/images/provincial-officials/board-danielle-ortega.webp"},
+ {name:"Joyce M. Abuan",role:"Ex-Officio Board Member",group:"Ex-Officio",image:"/images/provincial-officials/board-joyce-abuan.webp"}
 ];
 
 export const representatives=[
- {slug:"francisco-paolo-ortega",name:"Francisco Paolo P. Ortega V",role:"First District Representative · Deputy Speaker, 20th Congress",image:"https://launion.gov.ph/wp-content/uploads/2025/08/CONG-PAOLO-scaled.jpg",detail:"Focuses on education, health, youth and sports, innovation, tourism, infrastructure, and community opportunity.",contact:"(072) 682-2889 · congpaoloortega@gmail.com",votes:143461,officialProfile:"https://www.congress.gov.ph/house-members/view/K059"},
- {slug:"dante-garcia",name:"Dante S. Garcia",role:"Second District Representative",image:"https://launion.gov.ph/wp-content/uploads/2025/08/CONG-DANTE-scaled.jpg",detail:"Advocacies include health, education, livelihood, agriculture and fisheries, tourism, and accessible public service.",contact:"(072) 687-5068 · dsgdistrictaffairsoffice@gmail.com",votes:212336,officialProfile:"https://www.congress.gov.ph/house-members/"}
+ {slug:"francisco-paolo-ortega",name:"Francisco Paolo P. Ortega V",role:"First District Representative · Deputy Speaker, 20th Congress",image:"/images/provincial-officials/representative-paolo-ortega.webp",detail:"Focuses on education, health, youth and sports, innovation, tourism, infrastructure, and community opportunity.",contact:"(072) 682-2889 · congpaoloortega@gmail.com",votes:143461,officialProfile:"https://www.congress.gov.ph/house-members/view/K059"},
+ {slug:"dante-garcia",name:"Dante S. Garcia",role:"Second District Representative",image:"/images/provincial-officials/representative-dante-garcia.webp",detail:"Advocacies include health, education, livelihood, agriculture and fisheries, tourism, and accessible public service.",contact:"(072) 687-5068 · dsgdistrictaffairsoffice@gmail.com",votes:212336,officialProfile:"https://www.congress.gov.ph/house-members/"}
 ];
 
 export const electionSources={comelec:"https://www.comelec.gov.ph/php-tpls-attachments/2025NLE/COC_2025NLE/CLC2025_R1/LAUNION_LA_UNION.pdf",tally:"https://ph.rappler.com/elections/2025/local-race/la-union"};

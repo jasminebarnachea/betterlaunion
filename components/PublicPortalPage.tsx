@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -24,7 +26,13 @@ import { portalResourceSlug, serviceCategories, type PortalSection, type PortalL
 import { latestProvincialNews, officialDepartmentSectors, provincialOfficials, provincialSeal, representatives, spIdentity } from "@/data/provincial-content";
 import { municipalityFeatures } from "@/data/municipalities";
 import { KnowledgeResourcesHub } from "./KnowledgeResourcesHub";
-import { Province3DMap } from "./Province3DMap";
+
+const Province3DMap = dynamic(
+  () => import("./Province3DMap").then((module) => module.Province3DMap),
+  {
+    loading: () => <div className="map-loading-placeholder" aria-label="Loading provincial map" />,
+  }
+);
 
 export function PublicPortalPage({
   section,
@@ -213,7 +221,7 @@ function TourismPlacesGallery(){
   <section className="tourism-places-gallery">
     <header><div><span>Explore Places</span><h2>Famous places across La Union</h2></div><p>Choose a destination to open its municipality profile, local map, history, services, weather, and nearby attractions.</p></header>
     <div>{featured.map(({slug,place,town},index)=><Link href={`/map?municipality=${slug}`} className="tourism-place-card" key={slug}>
-      <img src={town!.image} alt={`${place}, ${town!.name}`} />
+      <Image src={town!.image || "/images/la-union-coast.png"} alt={`${place}, ${town!.name}`} width={720} height={480} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" unoptimized />
       <span>{String(index+1).padStart(2,"0")} · {town!.name}</span>
       <h3>{place}</h3>
       <p>{town!.description}</p>
@@ -250,7 +258,7 @@ function GovernmentOrgChart() {
       <div className="governor-hero-card-container">
         <Link href={`/government/${governor.slug}`} className="governor-hero-card">
           <div className="governor-hero-photo">
-            <img src={governor.image} alt={governor.name} />
+            <Image src={governor.image} alt={governor.name} width={380} height={470} sizes="190px" />
           </div>
           <div className="governor-hero-content">
             <div className="governor-badge-row">
@@ -282,7 +290,7 @@ function GovernmentOrgChart() {
       <div className="vice-governor-card-container">
         <Link href={`/government/${viceGovernor.slug}`} className="vice-governor-card">
           <div className="vice-gov-photo">
-            <img src={viceGovernor.image} alt={viceGovernor.name} />
+            <Image src={viceGovernor.image} alt={viceGovernor.name} width={310} height={380} sizes="155px" />
           </div>
           <div className="vice-gov-content">
             <div className="governor-badge-row">
@@ -312,7 +320,7 @@ function GovernmentOrgChart() {
         {representatives.map((person) => (
           <Link href={`/government/${person.slug}`} key={person.name} className="org-rep-card">
             <div className="person-avatar-rect">
-              <img src={person.image} alt={person.name} />
+              <Image src={person.image} alt={person.name} width={250} height={310} sizes="125px" />
             </div>
             <div className="person-info">
               <span className="person-role">{person.role}</span>
@@ -335,7 +343,7 @@ function GovernmentOrgChart() {
         {legislators.map((person) => (
           <article key={person.name} className="org-member-card">
             <div className="member-avatar-rect">
-              <img src={person.image} alt={person.name} />
+              <Image src={person.image} alt={person.name} width={168} height={216} sizes="84px" />
             </div>
             <div className="member-info">
               <h4 className="member-name">{person.name}</h4>
@@ -346,7 +354,7 @@ function GovernmentOrgChart() {
       </div>
 
       <section className="sp-identity-panel">
-        <img src={provincialSeal} alt="Official seal of the Province of La Union" />
+        <Image src={provincialSeal} alt="Official seal of the Province of La Union" width={180} height={180} sizes="90px" />
         <div className="sp-identity-copy">
           <span>Legislative Identity</span>
           <h3>Sangguniang Panlalawigan Mission, Vision &amp; Pledge</h3>

@@ -1,6 +1,6 @@
 "use client";
 
-import boundaries from "@/data/la-union-municipalities.json";
+import boundaries from "@/data/la-union-municipalities-simplified.json";
 import {municipalities} from "@/data/municipalities";
 
 type Geometry={type:string;coordinates:unknown};

@@ -2,6 +2,8 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
+import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Search01Icon,
@@ -24,8 +26,14 @@ import { municipalities, type Municipality } from "@/data/municipalities";
 import { provincialOfficials, representatives } from "@/data/provincial-content";
 import { BrandMark } from "./BrandMark";
 import { MegaNav } from "./MegaNav";
-import { Province3DMap } from "./Province3DMap";
 import { ModernSearchBar } from "./ModernSearchBar";
+
+const Province3DMap = dynamic(
+  () => import("./Province3DMap").then((module) => module.Province3DMap),
+  {
+    loading: () => <div className="map-loading-placeholder" aria-label="Loading provincial map" />,
+  }
+);
 
 export function MunicipalityExplorer() {
   const [selectedTown, setSelectedTown] = useState<string | null>(null);
@@ -193,7 +201,14 @@ export function MunicipalityExplorer() {
             >
               <Link href={`/map?municipality=${town.slug}`} className="town-card-link-wrapper">
                 <div className="town-card-media">
-                  <img src={town.image || "/images/la-union-coast.png"} alt={town.name} />
+                  <Image
+                    src={town.image || "/images/la-union-coast.png"}
+                    alt={town.name}
+                    width={720}
+                    height={480}
+                    sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 24vw"
+                    unoptimized
+                  />
                   <div className="town-media-overlay" />
                   <div className="town-badge-row">
                     <span className="town-district-badge">{town.district}</span>
@@ -413,7 +428,7 @@ export function MunicipalityExplorer() {
           <div className="org-tree-node-level node-gov-level">
             <div className="official-portrait-card-3d governor-card animate-fade-in">
               <div className="official-photo-frame">
-                <img src={governor.image} alt={governor.name} className="official-photo-img" />
+                <Image src={governor.image} alt={governor.name} className="official-photo-img" width={380} height={470} sizes="190px" />
               </div>
               <div className="official-info-below">
                 <span className="official-level-tag">Chief Provincial Executive</span>
@@ -443,7 +458,7 @@ export function MunicipalityExplorer() {
           <div className="org-tree-node-level node-vgov-level">
             <div className="official-portrait-card-3d vgov-card animate-fade-in">
               <div className="official-photo-frame sm">
-                <img src={viceGovernor.image} alt={viceGovernor.name} className="official-photo-img" />
+                <Image src={viceGovernor.image} alt={viceGovernor.name} className="official-photo-img" width={310} height={380} sizes="155px" />
               </div>
               <div className="official-info-below">
                 <span className="official-level-tag tag-legis">Presiding Officer</span>
@@ -478,7 +493,7 @@ export function MunicipalityExplorer() {
               {representatives.map((rep) => (
                 <div key={rep.name} className="congressman-portrait-card-3d animate-fade-in">
                   <div className="congressman-photo-frame">
-                    <img src={rep.image} alt={rep.name} className="congressman-photo-img" />
+                    <Image src={rep.image} alt={rep.name} className="congressman-photo-img" width={250} height={310} sizes="125px" />
                   </div>
                   <div className="congressman-info-below">
                     <span className="cong-district-pill">{rep.role}</span>
@@ -506,7 +521,7 @@ export function MunicipalityExplorer() {
           <div className="sp-roster-grid">
             {boardMembers.map((member) => (
               <article className="sp-member" key={member.name}>
-                <img src={member.image} alt={member.name} />
+                <Image src={member.image} alt={member.name} width={168} height={216} sizes="84px" />
                 <h4>{member.name}</h4>
                 <span>{member.role}</span>
               </article>

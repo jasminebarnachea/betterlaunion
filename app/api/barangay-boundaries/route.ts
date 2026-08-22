@@ -14,12 +14,12 @@ export async function GET(request:Request){
  url.searchParams.set("outSR","4326");
  url.searchParams.set("f","geojson");
  try{
-  const response=await fetch(url,{headers:{Accept:"application/geo+json, application/json"},next:{revalidate:604800}});
+  const response=await fetch(url,{headers:{Accept:"application/geo+json, application/json"},next:{revalidate:604800},signal:AbortSignal.timeout(4500)});
   if(!response.ok)throw new Error(`GeoRisk request failed: ${response.status}`);
   const collection=await response.json() as {features?:GeoRiskFeature[]};
   const features=(collection.features||[]).filter(feature=>feature.properties.brgy_name&&(feature.geometry.type==="Polygon"||feature.geometry.type==="MultiPolygon")).map(feature=>({type:"Feature" as const,properties:{name:feature.properties.brgy_name!,kind:"barangay" as const,psgc:feature.properties.psgc_10d,source:"GeoRisk Philippines / PSA"},geometry:feature.geometry}));
   return NextResponse.json({type:"FeatureCollection",features},{headers:{"Cache-Control":"public, max-age=86400, stale-while-revalidate=604800"}});
  }catch(error){
-  return NextResponse.json({type:"FeatureCollection",features:[],error:error instanceof Error?error.message:"Barangay boundaries unavailable"},{status:502});
+  return NextResponse.json({type:"FeatureCollection",features:[],error:error instanceof Error?error.message:"Barangay boundaries unavailable"},{headers:{"Cache-Control":"public, s-maxage=300, stale-while-revalidate=3600"}});
  }
 }
