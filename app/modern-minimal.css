@@ -4109,17 +4109,26 @@ html, body {
 .tourism-destination-map>header h2 { margin:7px 0 0; font-size:clamp(28px,4vw,48px); letter-spacing:-.05em; }
 .tourism-destination-map>header p { max-width:430px; margin:0; color:#777; font-size:9px; line-height:1.7; }
 .tourism-map-shell { height:840px; overflow:hidden; border:1px solid #deded9; border-radius:16px; background:#fff; }
-.tourism-map-shell .province-3d-map-container { height:100%; min-height:0; }
-.tourism-map-shell .map-3d-stage { min-height:0; height:calc(100% - 116px); }
+.tourism-map-shell .province-3d-map-container { display:grid; height:100%; min-height:0; grid-template-columns:minmax(0,1fr) 240px; grid-template-rows:auto 1fr; }
+.tourism-map-shell .map-3d-stage { grid-column:1; grid-row:1/3; min-height:0; height:100%; }
+.tourism-map-shell .map-3d-controls-bar { grid-column:2; grid-row:1; align-items:stretch; flex-direction:column; margin:0; padding:26px 20px 18px; border-bottom:1px solid #deded9; border-left:1px solid #deded9; background:#fafaf8; }
+.tourism-map-shell .map-3d-title { align-items:flex-start; flex-direction:column; gap:6px; }
+.tourism-map-shell .map-3d-actions { display:grid; grid-template-columns:1fr; gap:8px; margin-top:12px; }
+.tourism-map-shell .map-ctrl-btn { width:100%; min-height:38px; justify-content:center; border-radius:9px; }
+.tourism-map-shell .map-3d-filter-chips { grid-column:2; grid-row:2; align-items:stretch; flex-direction:column; gap:8px; margin:0; padding:18px 20px; overflow:visible; border-left:1px solid #deded9; background:#fafaf8; }
+.tourism-map-shell .filter-chip { width:100%; min-height:38px; border-radius:9px; text-align:left; }
 
 @media(max-width:900px){
  .department-workspace{grid-template-columns:1fr}.department-filter-sidebar{position:static}.department-filter-sidebar nav{display:grid;grid-template-columns:repeat(2,1fr)}
- .knowledge-resource-grid{grid-template-columns:1fr}.tourism-map-shell{height:740px}
+ .knowledge-resource-grid{grid-template-columns:1fr}.tourism-map-shell{height:740px}.tourism-map-shell .province-3d-map-container{grid-template-columns:minmax(0,1fr) 210px}.tourism-map-shell .map-3d-controls-bar,.tourism-map-shell .map-3d-filter-chips{padding-right:14px;padding-left:14px}
 }
 @media(max-width:600px){
  .municipal-history-summary{align-items:flex-start;flex-direction:column}.municipal-history-timeline li{flex-basis:84vw}.municipal-history-timeline button{min-height:280px}
  .department-filter-sidebar nav{grid-template-columns:1fr}.office-charter-body dl>div,.charter-requirements>div{grid-template-columns:1fr}
  .knowledge-hub,.tourism-destination-map{width:calc(100% - 28px)}.knowledge-hub-intro{grid-template-columns:1fr;padding:24px}.knowledge-search{grid-template-columns:20px 1fr}.knowledge-search b{grid-column:2}.knowledge-collection>summary{grid-template-columns:34px 1fr}.knowledge-collection>summary>b{grid-column:2}.knowledge-collection-body{padding:14px}.tourism-destination-map>header{align-items:flex-start;flex-direction:column}.tourism-map-shell{height:660px}
+}
+@media(max-width:520px){
+ .tourism-map-shell{height:1020px;overflow:hidden}.tourism-map-shell .province-3d-map-container{grid-template-columns:1fr;grid-template-rows:660px auto auto}.tourism-map-shell .map-3d-stage{grid-column:1;grid-row:1;height:660px}.tourism-map-shell .map-3d-controls-bar{grid-column:1;grid-row:2;border-top:1px solid #deded9;border-bottom:0;border-left:0}.tourism-map-shell .map-3d-filter-chips{grid-column:1;grid-row:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-left:0}.tourism-map-shell .filter-chip:last-child{grid-column:1/-1}
 }
 
 /* Cursor-following municipality label replaces the large hover information card. */
