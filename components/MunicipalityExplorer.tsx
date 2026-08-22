@@ -4,7 +4,6 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  Location01Icon,
   Search01Icon,
   Call02Icon,
   ArrowRight01Icon,
@@ -209,11 +208,8 @@ export function MunicipalityExplorer() {
                   </div>
                   <p className="town-tagline">{town.tagline}</p>
                   <div className="town-card-footer">
-                    <span className="town-featured-spot">
-                      <HugeiconsIcon icon={Location01Icon} /> {town.featured}
-                    </span>
                     <span className="town-cta-link">
-                      Open 3D View <HugeiconsIcon icon={ArrowRight01Icon} />
+                      See Municipality <HugeiconsIcon icon={ArrowRight01Icon} />
                     </span>
                   </div>
                 </div>
