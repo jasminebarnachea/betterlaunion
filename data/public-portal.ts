@@ -28,6 +28,19 @@ export type PortalSection = {
   links: PortalLink[];
 };
 
+export function portalResourceSlug(title: string) {
+  return title
+    .normalize("NFKD")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+export function portalResourceHref(sectionSlug: string, item: PortalLink) {
+  if (item.href.startsWith("/")) return item.href;
+  return `/${sectionSlug}?resource=${portalResourceSlug(item.title)}`;
+}
+
 export const serviceCategories = [
   { slug: "certificates-vital-records", name: "Certificates & Vital Records" },
   { slug: "business-trade-investment", name: "Business, Trade & Investment" },

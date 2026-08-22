@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { portalSections, serviceCategories } from "@/data/public-portal";
+import { portalResourceHref, portalSections, serviceCategories } from "@/data/public-portal";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
@@ -64,7 +64,7 @@ const panels: MegaPanel[] = [
     description: section("statistics").description,
     items: section("statistics").links.map((link) => ({
       title: link.title,
-      href: link.href,
+      href: portalResourceHref("statistics", link),
       tag: link.tag,
     })),
   },
@@ -75,7 +75,7 @@ const panels: MegaPanel[] = [
     description: section("tourism").description,
     items: section("tourism").links.map((link) => ({
       title: link.title,
-      href: link.href,
+      href: portalResourceHref("tourism", link),
       tag: link.tag,
     })),
   },
@@ -86,7 +86,7 @@ const panels: MegaPanel[] = [
     description: section("transparency").description,
     items: section("transparency").links.map((link) => ({
       title: link.title,
-      href: link.href,
+      href: portalResourceHref("transparency", link),
       tag: link.tag,
     })),
   },
@@ -168,8 +168,6 @@ export function MegaNav() {
                     href={item.href}
                     key={item.title}
                     className="panel-item-link"
-                    target={item.href.startsWith("http") ? "_blank" : undefined}
-                    rel={item.href.startsWith("http") ? "noreferrer" : undefined}
                   >
                     <div className="panel-item-text">
                       <span className="item-title">{item.title}</span>

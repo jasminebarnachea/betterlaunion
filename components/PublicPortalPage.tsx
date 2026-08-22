@@ -20,7 +20,7 @@ import { BrandMark } from "./BrandMark";
 import { MegaNav } from "./MegaNav";
 import { ModernSidebar } from "./ModernSidebar";
 import { SuggestionModal } from "./SuggestionModal";
-import { serviceCategories, type PortalSection, type PortalLink } from "@/data/public-portal";
+import { portalResourceSlug, serviceCategories, type PortalSection, type PortalLink } from "@/data/public-portal";
 import { latestProvincialNews, officialDepartmentSectors, provincialOfficials, provincialSeal, representatives, spIdentity } from "@/data/provincial-content";
 import { municipalityFeatures } from "@/data/municipalities";
 import { KnowledgeResourcesHub } from "./KnowledgeResourcesHub";
@@ -29,10 +29,13 @@ import { Province3DMap } from "./Province3DMap";
 export function PublicPortalPage({
   section,
   category,
+  resource,
 }: {
   section: PortalSection;
   category?: string;
+  resource?: string;
 }) {
+  const router = useRouter();
   const [selectedResource, setSelectedResource] = useState<PortalLink | null>(null);
   const [isSuggestionOpen, setIsSuggestionOpen] = useState(false);
 
@@ -49,7 +52,31 @@ export function PublicPortalPage({
       ? section.links.filter((item) => item.category === selectedCategory.slug)
       : section.links;
 
-  useEffect(() => setSelectedResource(null), [section.slug]);
+  useEffect(() => {
+    setSelectedResource(
+      resource
+        ? section.links.find((item) => portalResourceSlug(item.title) === resource) || null
+        : null
+    );
+  }, [resource, section]);
+
+  const resourceRoute = (item?: PortalLink) => {
+    const search = new URLSearchParams();
+    if (category) search.set("category", category);
+    if (item) search.set("resource", portalResourceSlug(item.title));
+    const query = search.toString();
+    return `/${section.slug}${query ? `?${query}` : ""}`;
+  };
+
+  const openResource = (item: PortalLink) => {
+    setSelectedResource(item);
+    router.push(resourceRoute(item), { scroll: false });
+  };
+
+  const closeResource = () => {
+    setSelectedResource(null);
+    router.push(resourceRoute(), { scroll: false });
+  };
 
   const selectedItem = selectedResource || undefined;
 
@@ -108,7 +135,7 @@ export function PublicPortalPage({
                   className="portal-resource-card-minimal"
                   type="button"
                   key={item.title}
-                  onClick={() => setSelectedResource(item)}
+                  onClick={() => openResource(item)}
                 >
                   <div className="resource-card-head">
                     <span className="resource-number">{String(index + 1).padStart(2, "0")}</span>
@@ -142,8 +169,8 @@ export function PublicPortalPage({
           section={section}
           item={selectedItem}
           sourceName={sourceName}
-          onBack={() => setSelectedResource(null)}
-          onSelectResource={setSelectedResource}
+          onBack={closeResource}
+          onSelectResource={openResource}
         />
       )}
 
