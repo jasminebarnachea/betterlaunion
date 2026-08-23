@@ -136,10 +136,12 @@ html, body {
 
 .brand-emblem-image {
   display: block;
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
   object-fit: contain;
+  filter: drop-shadow(0 5px 9px rgba(7,59,115,.14));
+  transition: transform .25s ease, filter .25s ease;
 }
 
 .emblem-bar {
@@ -158,21 +160,27 @@ html, body {
 }
 
 .brand-title {
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: 17px;
+  font-weight: 850;
+  letter-spacing: -0.045em;
   line-height: 1.1;
-  color: var(--text-primary);
+  color: #0a4f87;
 }
 
+.brand-title span { color:#073b73; }
+
 .brand-subtitle {
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--text-muted);
-  letter-spacing: 0.06em;
+  margin-top:3px;
+  font-size: 8px;
+  font-weight: 750;
+  color: #b77a00;
+  letter-spacing: 0.095em;
   text-transform: uppercase;
   font-family: var(--font-mono);
 }
+
+.brand-minimal:hover .brand-emblem-image { transform:translateY(-2px) rotate(-2deg); filter:drop-shadow(0 8px 12px rgba(7,59,115,.2)); }
+.brand-minimal:hover .brand-title { color:#0b6aa7; }
 
 /* MegaNav */
 .mega-nav-minimal {
@@ -3609,6 +3617,9 @@ html, body {
 .elyu-minimal-footer .footer-container { width: min(1320px, 100%); margin: auto; }
 .elyu-minimal-footer .footer-top-row { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding-bottom: 32px; border-bottom: 1px solid #ffffff25; }
 .elyu-minimal-footer .brand-mark { color: #fff; }
+.elyu-minimal-footer .brand-title,
+.elyu-minimal-footer .brand-title span { color:#fff; }
+.elyu-minimal-footer .brand-subtitle { color:#f6c640; }
 .elyu-minimal-footer .footer-links-group { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px 24px; }
 .elyu-minimal-footer .footer-links-group a { color: #d7d7d2; font-size: 11px; }
 .elyu-minimal-footer .footer-links-group a:hover { color: #fff; }

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">Better La Union</title>
+  <desc id="desc">A golden northern sun rising above a blue curling surf wave.</desc>
+  <defs>
+    <linearGradient id="ocean" x1="10" y1="73" x2="83" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#073B73"/>
+      <stop offset="1" stop-color="#148BC8"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="51" y1="17" x2="78" y2="47" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE36A"/>
+      <stop offset="1" stop-color="#F4AD20"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="none" stroke="#F4B426" stroke-linecap="round" stroke-width="3.4">
+    <path d="M66 8v7"/>
+    <path d="m51.5 13 3.8 6"/>
+    <path d="m80.5 13-3.8 6"/>
+    <path d="M43 25h7"/>
+    <path d="M82 25h7"/>
+  </g>
+  <circle cx="66" cy="28" r="12.5" fill="url(#sun)"/>
+
+  <path d="M46 41 56 31l8 7 7-6 15 15H47Z" fill="#0B4F82" opacity=".96"/>
+  <path d="M51 41 57 35l5 5 3-2.8 7.5 7.8H49Z" fill="#FFF8D6"/>
+
+  <path d="M8 63c8-23 27-35 48-31 16 3 27 14 31 29-8-8-17-12-28-11-10 1-17 6-21 14-4 9-12 14-22 13-4-.5-7-2-9-4 6 2 13 0 17-5 5-6 6-13 3-19-8 4-14 9-19 14Z" fill="url(#ocean)"/>
+  <path d="M27 49c8-9 20-13 31-10 9 2 16 8 20 16-6-4-13-6-20-5-11 2-16 8-20 16-3 6-8 10-14 11 8-5 11-11 10-18-.5-4-3-8-7-10Z" fill="#F8FCFF"/>
+  <path d="M7 75c13 7 27 8 40 3 8-3 14-8 20-14 5-5 11-7 19-5-5 2-9 6-12 11-6 10-16 16-29 18-14 2-27-2-38-13Z" fill="#0A5791"/>
+  <path d="M13 81c13 5 26 5 38 0" fill="none" stroke="#F4B426" stroke-linecap="round" stroke-width="4"/>
+  <circle cx="17" cy="64" r="3" fill="#F9C63D"/>
+</svg>
