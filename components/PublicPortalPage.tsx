@@ -243,6 +243,7 @@ function GovernmentOrgChart({initialOfficeKey,onSelectOffice}:{initialOfficeKey?
   const [departmentQuery,setDepartmentQuery]=useState("");
   const [activeDepartmentSector,setActiveDepartmentSector]=useState(officialDepartmentSectors[0]?.name||"all");
   const [selectedDepartmentKey,setSelectedDepartmentKey]=useState<string | null>(initialOfficeKey||null);
+  const [departmentDetailTab,setDepartmentDetailTab]=useState<"overview"|"services"|"charter">("overview");
   const governor = provincialOfficials.find((person) => person.slug === "mario-eduardo-ortega") || provincialOfficials[0];
   const viceGovernor = provincialOfficials.find((person) => person.slug === "eric-sibuma") || provincialOfficials[1];
   const legislators = provincialOfficials.filter((person) => person.group !== "Executive");
@@ -267,6 +268,7 @@ function GovernmentOrgChart({initialOfficeKey,onSelectOffice}:{initialOfficeKey?
 
   useEffect(()=>{
     setSelectedDepartmentKey(initialOfficeKey||null);
+    setDepartmentDetailTab("overview");
     if(initialOfficeKey){
       const matchingDepartment=allDepartments.find((entry)=>entry.key===initialOfficeKey);
       if(matchingDepartment)setActiveDepartmentSector((current)=>current==="all"||current===matchingDepartment.sector?current:matchingDepartment.sector);
@@ -275,6 +277,7 @@ function GovernmentOrgChart({initialOfficeKey,onSelectOffice}:{initialOfficeKey?
 
   const selectDepartment=(key:string)=>{
     setSelectedDepartmentKey(key);
+    setDepartmentDetailTab("overview");
     onSelectOffice?.(key);
   };
 
@@ -419,7 +422,7 @@ function GovernmentOrgChart({initialOfficeKey,onSelectOffice}:{initialOfficeKey?
               const isOpen=activeDepartmentSector===folder.id;
               const folderEntries=isOpen?visibleDepartments:[];
               return <div className={`department-tree-folder${isOpen?" open":""}`} key={folder.id}>
-                <button className="department-folder-row" type="button" aria-expanded={isOpen} onClick={()=>{setActiveDepartmentSector(folder.id);setSelectedDepartmentKey(null);}}>
+                <button className="department-folder-row" type="button" aria-expanded={isOpen} onClick={()=>{setActiveDepartmentSector(folder.id);setSelectedDepartmentKey(null);setDepartmentDetailTab("overview");}}>
                   <span className="department-folder-chevron"><HugeiconsIcon icon={ArrowRight01Icon}/></span>
                   <HugeiconsIcon icon={Folder01Icon}/>
                   <span>{folder.name}</span>
@@ -452,18 +455,39 @@ function GovernmentOrgChart({initialOfficeKey,onSelectOffice}:{initialOfficeKey?
           <article className="department-office-card department-office-detail" key={selectedDepartment.key}>
               <div className="department-office-icon"><HugeiconsIcon icon={Building03Icon}/></div>
               <h4>{selectedOffice.name}</h4>
-              <div className="department-office-overview">
-                <div className="department-office-summary"><small>Vision</small><p>{selectedOffice.vision}</p></div>
-                <div className="department-office-summary"><small>Mission</small><p>{selectedOffice.mission}</p></div>
-                <div className="department-office-summary"><small>Mandate</small><p>{selectedOffice.mandate}</p></div>
+              <div className="department-detail-tabs" role="tablist" aria-label={`${selectedOffice.name} information`}>
+                {[
+                  {id:"overview",label:"Office overview",icon:Building03Icon},
+                  {id:"services",label:"Services & activities",icon:ChartBarLineIcon},
+                  {id:"charter",label:"Citizen’s Charter",icon:File01Icon},
+                ].map((tab)=><button
+                  type="button"
+                  role="tab"
+                  aria-selected={departmentDetailTab===tab.id}
+                  className={departmentDetailTab===tab.id?"active":""}
+                  onClick={()=>setDepartmentDetailTab(tab.id as "overview"|"services"|"charter")}
+                  key={tab.id}
+                ><HugeiconsIcon icon={tab.icon}/><span>{tab.label}</span></button>)}
               </div>
-              <div className="department-service-list"><small>Core services &amp; activities</small><ul>{selectedOffice.services?.map((service)=><li key={service}>{service}</li>)}</ul></div>
-              <div className="department-office-information">
-                <div className="department-office-summary"><small>Organizational structure</small><p>{selectedOffice.organization}</p></div>
-                <div className="department-office-summary"><small>Citizens Charter</small><p>{selectedOffice.citizensCharter}</p></div>
-              </div>
-              <details className="office-charter-record">
-                <summary>Citizen’s Charter · {selectedOffice.charter.service}<i>+</i></summary>
+
+              {departmentDetailTab==="overview"&&<section className="department-tab-panel" role="tabpanel">
+                <header><span>Office profile</span><p>Official purpose, direction, mandate, and operating structure.</p></header>
+                <dl className="department-information-table">
+                  <div><dt><HugeiconsIcon icon={CheckmarkBadge01Icon}/><span>Vision</span></dt><dd>{selectedOffice.vision}</dd></div>
+                  <div><dt><HugeiconsIcon icon={ArrowRight01Icon}/><span>Mission</span></dt><dd>{selectedOffice.mission}</dd></div>
+                  <div><dt><HugeiconsIcon icon={Building03Icon}/><span>Mandate</span></dt><dd>{selectedOffice.mandate}</dd></div>
+                  <div><dt><HugeiconsIcon icon={ChartBarLineIcon}/><span>Organizational structure</span></dt><dd>{selectedOffice.organization}</dd></div>
+                </dl>
+              </section>}
+
+              {departmentDetailTab==="services"&&<section className="department-tab-panel" role="tabpanel">
+                <header><span>Core services &amp; activities</span><p>Primary public-service functions delivered by this provincial office.</p></header>
+                <div className="department-service-list"><ul>{selectedOffice.services?.map((service,index)=><li key={service}><b>{String(index+1).padStart(2,"0")}</b><span>{service}</span></li>)}</ul></div>
+                <div className="department-charter-intro"><small>Citizen’s Charter</small><p>{selectedOffice.citizensCharter}</p></div>
+              </section>}
+
+              {departmentDetailTab==="charter"&&<section className="department-tab-panel department-charter-panel" role="tabpanel">
+                <header><span>Citizen’s Charter</span><h5>{selectedOffice.charter.service}</h5><p>{selectedOffice.citizensCharter}</p></header>
                 <div className="office-charter-body">
                   <dl>
                     <div><dt>Office or division</dt><dd>{selectedOffice.charter.office}</dd></div>
@@ -477,9 +501,9 @@ function GovernmentOrgChart({initialOfficeKey,onSelectOffice}:{initialOfficeKey?
                   <div className="charter-table-wrap"><table><thead><tr><th>Client step</th><th>Agency action</th><th>Fees</th><th>Processing time</th><th>Person responsible</th></tr></thead><tbody>{selectedOffice.charter.steps.map((step,index)=><tr key={`${step.client}-${index}`}><td>{step.client}</td><td>{step.agency}</td><td>{step.fees}</td><td>{step.time}</td><td>{step.responsible}</td></tr>)}</tbody></table></div>
                   {selectedOffice.charter.note&&<p className="charter-note">{selectedOffice.charter.note}</p>}
                 </div>
-              </details>
+              </section>}
               <address>{selectedOffice.address}</address>
-              <div className="department-office-source-note"><HugeiconsIcon icon={CheckmarkBadge01Icon}/><span>Complete office information is displayed directly on this page</span></div>
+              <a className="department-office-source-note" href={selectedOffice.url} target="_blank" rel="noreferrer"><HugeiconsIcon icon={CheckmarkBadge01Icon}/><span>Verified by the official La Union government website</span><HugeiconsIcon icon={ArrowUpRight01Icon}/></a>
           </article>
         </>}
         {!visibleDepartments.length&&<div className="department-empty"><b>No matching department</b><p>Clear the search or choose another operating sector.</p></div>}

@@ -4303,3 +4303,46 @@ html, body {
 @media(max-width:650px){
  .elyu-portal-home .hero-map-wrapper{min-height:960px}.elyu-portal-home .province-3d-map-container{grid-template-columns:1fr;grid-template-rows:650px auto auto}.elyu-portal-home .map-3d-stage{grid-column:1;grid-row:1;height:650px}.elyu-portal-home .map-3d-controls-bar{grid-column:1;grid-row:2;padding:18px 0;border-top:1px solid #deded9;border-left:0}.elyu-portal-home .map-3d-actions{grid-template-columns:repeat(3,minmax(0,1fr))}.elyu-portal-home .map-3d-filter-chips{grid-column:1;grid-row:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 0 24px;border-left:0}.elyu-portal-home .filter-chip:last-child{grid-column:1/-1}.department-filter-sidebar .department-tree{display:flex;max-height:430px}.department-office-card.department-office-detail{padding-inline:0}
 }
+
+/* Department record tabs and comparison-table layout adapted to the supplied reference. */
+.department-detail-tabs { display:flex; gap:7px; margin:0 0 18px; padding:0 0 15px; overflow-x:auto; border-bottom:1px solid #deded9; scrollbar-width:none; }
+.department-detail-tabs::-webkit-scrollbar { display:none; }
+.department-detail-tabs button { display:inline-flex; min-height:42px; align-items:center; gap:8px; padding:8px 12px; border:1px solid transparent; border-radius:8px; background:transparent; color:#6d6d68; font-size:8px; font-weight:750; white-space:nowrap; cursor:pointer; }
+.department-detail-tabs button:hover { background:#f5f5f2; color:#111; }
+.department-detail-tabs button.active { border-color:#deded9; background:#efefec; color:#111; }
+.department-detail-tabs button svg { width:15px; color:#b5122b; }
+.department-tab-panel { overflow:hidden; border:1px solid #deded9; border-radius:11px; background:#fff; }
+.department-tab-panel>header { padding:20px 22px; border-bottom:1px solid #deded9; background:#f3f3f0; }
+.department-tab-panel>header>span { color:#b5122b; font:750 7px var(--font-mono); letter-spacing:.08em; text-transform:uppercase; }
+.department-tab-panel>header h5 { margin:8px 0 5px; font-size:18px; letter-spacing:-.025em; }
+.department-tab-panel>header p { margin:6px 0 0; color:#74746f; font-size:9px; line-height:1.65; }
+.department-information-table { margin:0; }
+.department-information-table>div { display:grid; grid-template-columns:210px minmax(0,1fr); border-bottom:1px solid #e5e5e1; }
+.department-information-table>div:last-child { border-bottom:0; }
+.department-information-table dt { display:flex; align-items:center; gap:9px; margin:0; padding:19px 20px; border-right:1px solid #e5e5e1; background:#fafaf8; color:#333; font-size:8px; font-weight:750; text-transform:uppercase; }
+.department-information-table dt svg { width:15px; color:#b5122b; }
+.department-information-table dd { margin:0; padding:19px 22px; color:#666; font-size:10px; line-height:1.7; }
+.department-tab-panel .department-service-list { margin:0; padding:0; border-radius:0; background:#fff; }
+.department-tab-panel .department-service-list ul { display:block; }
+.department-tab-panel .department-service-list li { display:grid; min-height:58px; grid-template-columns:46px minmax(0,1fr); gap:12px; align-items:center; padding:12px 20px; border-bottom:1px solid #e5e5e1; color:#555; font-size:10px; }
+.department-tab-panel .department-service-list li::before { display:none; }
+.department-tab-panel .department-service-list li b { color:#b5122b; font:750 8px var(--font-mono); }
+.department-charter-intro { padding:20px 22px; background:#fafaf8; }
+.department-charter-intro small { display:block; margin:0; color:#b5122b; font:750 7px var(--font-mono); text-transform:uppercase; }
+.department-charter-intro p { margin:7px 0 0; color:#666; font-size:10px; line-height:1.7; }
+.department-charter-panel .office-charter-body { padding:0 22px 22px; }
+.department-charter-panel .office-charter-body dl>div { grid-template-columns:210px minmax(0,1fr); padding:13px 0; }
+.department-charter-panel .office-charter-body h5 { margin-top:24px; }
+.department-charter-panel .charter-requirements>div { padding:11px 0; font-size:9px; }
+.department-charter-panel .charter-table-wrap { border:1px solid #deded9; border-radius:8px; }
+.department-charter-panel .charter-table-wrap th,
+.department-charter-panel .charter-table-wrap td { border-width:0 1px 1px 0; padding:11px; font-size:8px; }
+.department-office-detail address { padding:18px 2px 0; color:#888; }
+.department-office-card .department-office-source-note { display:grid; width:100%; grid-template-columns:16px minmax(0,1fr) 15px; align-items:center; gap:8px; margin-top:15px; padding:14px 2px; border-top:1px solid #deded9; border-radius:0; background:transparent; color:#555; font:700 8px var(--font-body); text-transform:none; }
+.department-office-card .department-office-source-note:hover { background:transparent; color:#b5122b; }
+.department-office-card .department-office-source-note svg { width:14px; }
+.department-office-card .department-office-source-note svg:last-child { justify-self:end; color:#999; }
+
+@media(max-width:720px){
+ .department-information-table>div{grid-template-columns:1fr}.department-information-table dt{border-right:0;border-bottom:1px solid #edede9}.department-information-table dd{padding-top:15px}.department-charter-panel .office-charter-body dl>div{grid-template-columns:1fr}.department-tab-panel>header{padding:17px}.department-charter-panel .office-charter-body{padding:0 16px 18px}
+}
