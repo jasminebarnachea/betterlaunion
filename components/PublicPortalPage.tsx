@@ -39,10 +39,12 @@ export function PublicPortalPage({
   section,
   category,
   resource,
+  office,
 }: {
   section: PortalSection;
   category?: string;
   resource?: string;
+  office?: string;
 }) {
   const router = useRouter();
   const [selectedResource, setSelectedResource] = useState<PortalLink | null>(null);
@@ -103,7 +105,13 @@ export function PublicPortalPage({
       </header>
 
       {section.slug === "government" ? (
-        <GovernmentOrgChart />
+        <GovernmentOrgChart
+          initialOfficeKey={office}
+          onSelectOffice={(key) => {
+            const search = new URLSearchParams({ office: key });
+            router.push(`/government?${search.toString()}`, { scroll: false });
+          }}
+        />
       ) : !selectedItem ? (
         <>
           <section className="portal-hero-minimal">
@@ -231,25 +239,44 @@ function TourismPlacesGallery(){
   </section></>;
 }
 
-function GovernmentOrgChart() {
+function GovernmentOrgChart({initialOfficeKey,onSelectOffice}:{initialOfficeKey?:string;onSelectOffice?:(key:string)=>void}) {
   const [departmentQuery,setDepartmentQuery]=useState("");
-  const [activeDepartmentSector,setActiveDepartmentSector]=useState("all");
-  const [selectedDepartmentKey,setSelectedDepartmentKey]=useState<string | null>(null);
+  const [activeDepartmentSector,setActiveDepartmentSector]=useState(officialDepartmentSectors[0]?.name||"all");
+  const [selectedDepartmentKey,setSelectedDepartmentKey]=useState<string | null>(initialOfficeKey||null);
   const governor = provincialOfficials.find((person) => person.slug === "mario-eduardo-ortega") || provincialOfficials[0];
   const viceGovernor = provincialOfficials.find((person) => person.slug === "eric-sibuma") || provincialOfficials[1];
   const legislators = provincialOfficials.filter((person) => person.group !== "Executive");
   const normalizedDepartmentQuery=departmentQuery.trim().toLowerCase();
-  const visibleDepartmentSectors=officialDepartmentSectors.map((sector)=>({
-    ...sector,
-    offices:sector.offices.filter((office)=>(activeDepartmentSector==="all"||activeDepartmentSector===sector.name)&&(!normalizedDepartmentQuery||`${office.name} ${office.mandate} ${office.services?.join(" ")}`.toLowerCase().includes(normalizedDepartmentQuery)))
-  })).filter((sector)=>sector.offices.length);
-  const visibleDepartments=visibleDepartmentSectors.flatMap((sector)=>sector.offices.map((office)=>({
+  const allDepartments=officialDepartmentSectors.flatMap((sector)=>sector.offices.map((office)=>({
     key:`${sector.name}::${office.name}`,
     sector:sector.name,
     office,
   })));
+  const departmentFolders=[
+    {id:"all",name:"All departments",entries:allDepartments},
+    ...officialDepartmentSectors.map((sector)=>({
+      id:sector.name,
+      name:sector.name,
+      entries:allDepartments.filter((entry)=>entry.sector===sector.name),
+    })),
+  ];
+  const activeFolder=departmentFolders.find((folder)=>folder.id===activeDepartmentSector)||departmentFolders[0];
+  const visibleDepartments=activeFolder.entries.filter((entry)=>!normalizedDepartmentQuery||`${entry.office.name} ${entry.office.mandate} ${entry.office.services?.join(" ")}`.toLowerCase().includes(normalizedDepartmentQuery));
   const selectedDepartment=visibleDepartments.find((entry)=>entry.key===selectedDepartmentKey)||visibleDepartments[0];
   const selectedOffice=selectedDepartment?.office;
+
+  useEffect(()=>{
+    setSelectedDepartmentKey(initialOfficeKey||null);
+    if(initialOfficeKey){
+      const matchingDepartment=allDepartments.find((entry)=>entry.key===initialOfficeKey);
+      if(matchingDepartment)setActiveDepartmentSector((current)=>current==="all"||current===matchingDepartment.sector?current:matchingDepartment.sector);
+    }else setActiveDepartmentSector(officialDepartmentSectors[0]?.name||"all");
+  },[initialOfficeKey]);
+
+  const selectDepartment=(key:string)=>{
+    setSelectedDepartmentKey(key);
+    onSelectOffice?.(key);
+  };
 
   return (
     <section className="government-org-chart-minimal">
@@ -386,24 +413,34 @@ function GovernmentOrgChart() {
       <div className="department-workspace" id="departments">
         <aside className="department-filter-sidebar">
           <div><span>Department finder</span><h3>Browse offices</h3><p>Filter the complete provincial operating structure by sector or office name.</p></div>
-          <label><HugeiconsIcon icon={Search01Icon}/><input value={departmentQuery} onChange={(event)=>setDepartmentQuery(event.target.value)} placeholder="Search departments…"/></label>
-          <nav className="department-sector-folders" aria-label="Department sectors">
-            <button className={activeDepartmentSector==="all"?"active":""} type="button" onClick={()=>setActiveDepartmentSector("all")}><HugeiconsIcon icon={Folder01Icon}/><span>All departments</span><b>{officialDepartmentSectors.reduce((total,sector)=>total+sector.offices.length,0)}</b></button>
-            {officialDepartmentSectors.map((sector)=><button className={activeDepartmentSector===sector.name?"active":""} type="button" onClick={()=>setActiveDepartmentSector(sector.name)} key={sector.name}><HugeiconsIcon icon={Folder01Icon}/><span>{sector.name}</span><b>{sector.offices.length}</b></button>)}
-          </nav>
-          <div className="department-file-heading"><span>Office files</span><b>{visibleDepartments.length}</b></div>
-          <nav className="department-file-list" aria-label="Individual provincial offices">
-            {visibleDepartments.map((entry,index)=><button
-              className={selectedDepartment?.key===entry.key?"active":""}
-              type="button"
-              onClick={()=>setSelectedDepartmentKey(entry.key)}
-              aria-current={selectedDepartment?.key===entry.key?"page":undefined}
-              key={entry.key}
-            >
-              <HugeiconsIcon icon={File01Icon}/>
-              <span>{entry.office.name}<small>{entry.sector}</small></span>
-              <b>{String(index+1).padStart(2,"0")}</b>
-            </button>)}
+          <label><HugeiconsIcon icon={Search01Icon}/><input value={departmentQuery} onChange={(event)=>{setDepartmentQuery(event.target.value);setActiveDepartmentSector("all");setSelectedDepartmentKey(null);}} placeholder="Search departments…"/></label>
+          <nav className="department-tree" aria-label="Provincial department folders and office files">
+            {departmentFolders.map((folder)=>{
+              const isOpen=activeDepartmentSector===folder.id;
+              const folderEntries=isOpen?visibleDepartments:[];
+              return <div className={`department-tree-folder${isOpen?" open":""}`} key={folder.id}>
+                <button className="department-folder-row" type="button" aria-expanded={isOpen} onClick={()=>{setActiveDepartmentSector(folder.id);setSelectedDepartmentKey(null);}}>
+                  <span className="department-folder-chevron"><HugeiconsIcon icon={ArrowRight01Icon}/></span>
+                  <HugeiconsIcon icon={Folder01Icon}/>
+                  <span>{folder.name}</span>
+                  <b>{folder.entries.length}</b>
+                </button>
+                {isOpen&&<div className="department-tree-files">
+                  {folderEntries.map((entry,index)=><button
+                    className={selectedDepartment?.key===entry.key?"active":""}
+                    type="button"
+                    onClick={()=>selectDepartment(entry.key)}
+                    aria-current={selectedDepartment?.key===entry.key?"page":undefined}
+                    key={entry.key}
+                  >
+                    <HugeiconsIcon icon={File01Icon}/>
+                    <span>{entry.office.name}</span>
+                    <b>{String(index+1).padStart(2,"0")}</b>
+                  </button>)}
+                  {!folderEntries.length&&<p className="department-tree-empty">No matching office</p>}
+                </div>}
+              </div>;
+            })}
           </nav>
         </aside>
         <div className="department-directory-detailed">
@@ -445,7 +482,7 @@ function GovernmentOrgChart() {
               <div className="department-office-source-note"><HugeiconsIcon icon={CheckmarkBadge01Icon}/><span>Complete office information is displayed directly on this page</span></div>
           </article>
         </>}
-        {!visibleDepartmentSectors.length&&<div className="department-empty"><b>No matching department</b><p>Clear the search or choose another operating sector.</p></div>}
+        {!visibleDepartments.length&&<div className="department-empty"><b>No matching department</b><p>Clear the search or choose another operating sector.</p></div>}
         </div>
       </div>
 

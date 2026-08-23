@@ -13,7 +13,7 @@ export default async function GovernmentProfile({params}:{params:Promise<{slug:s
  const person=leaders.find(item=>item.slug===slug);
  if(!person)notFound();
  return <main className="official-profile-page">
-  <header><Link href="/government"><HugeiconsIcon icon={ArrowLeft01Icon}/> Back to organizational chart</Link><span>Provincial Government of La Union</span></header>
+  <header><Link href="/government"><HugeiconsIcon icon={ArrowLeft01Icon}/> Back to organizational chart</Link><Link href="/">Hero page →</Link></header>
   <article className="official-profile-hero">
    <figure><img src={person.image} alt={person.name}/></figure>
    <div><small>{person.role}</small><h1>{person.name}</h1><p>{person.detail}</p>{"contact" in person&&person.contact&&<address>{person.contact}</address>}<a href={person.officialProfile} target="_blank" rel="noreferrer">Official profile <HugeiconsIcon icon={ArrowUpRight01Icon}/></a></div>
