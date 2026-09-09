@@ -1,6 +1,6 @@
-export type MunicipalFallback={history:string;profile:string};
+export type MunicipalFallback = { history: string; profile: string };
 
-export const municipalProfileFallbacks:Record<string,MunicipalFallback>={
+export const municipalProfileFallbacks: Record<string, MunicipalFallback> = {
  agoo:{history:"Founded in 1578, Agoo is one of La Union’s oldest towns and one of the province’s original municipalities. Its history is closely tied to early Franciscan missions and the Basilica Minore of Our Lady of Charity.",profile:"Agoo is a southern coastal municipality known for pilgrimage, education, commerce, the Dinengdeng Festival, Museo de Iloko, and communities extending from the national highway to Lingayen Gulf."},
  aringay:{history:"Aringay began as a fishing settlement near the Aringay River and became a municipality in 1741. It joined La Union when the province was created in 1850.",profile:"Located between Agoo and Caba, Aringay is known for coastal aquaculture, agriculture, Saint Lucy traditions, and the historic La Union Centennial Tunnel."},
  bacnotan:{history:"Bacnotan developed as a coastal agricultural community and later became an important education and research center through DMMMSU.",profile:"Known as the Honey Capital of the North, Bacnotan combines beekeeping research, farming, black-sand beaches, waterfalls, and a sixteen-kilometer coastline."},

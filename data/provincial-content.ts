@@ -52,6 +52,12 @@ export const provincialDepartmentDirectory=[
  {group:"Organizational Accountability Governance",name:"Information and Communication Technology Division",url:"https://launion.gov.ph/department/information-and-communication-technology-unit/",vision:"Secure, connected, and digitally enabled provincial services.",mission:"Develop government systems, infrastructure, cybersecurity, data services, and technical support.",address:capitolAddress}
 ];
 
+export type CitizenCharterService={
+ service:string;office:string;classification:string;transaction:string;eligible:string;
+ requirements:{item:string;source:string}[];
+ steps:{client:string;agency:string;fees:string;time:string;responsible:string}[];
+ note?:string;
+};
 export type OfficialDepartmentOffice={
  name:string;
  url:string;
@@ -60,17 +66,10 @@ export type OfficialDepartmentOffice={
  mandate?:string;
  services?:string[];
  organization?:string;
+ organizationChart?:{head:string;branches:{name:string;detail:string}[]};
  citizensCharter?:string;
- charter: {
-  service:string;
-  office:string;
-  classification:string;
-  transaction:string;
-  eligible:string;
-  requirements:{item:string;source:string}[];
-  steps:{client:string;agency:string;fees:string;time:string;responsible:string}[];
-  note?:string;
- };
+ charter:CitizenCharterService;
+ charters?:CitizenCharterService[];
  address?:string;
 };
 
@@ -144,12 +143,39 @@ const officialOffice=(name:string,url:string,details:Partial<OfficialDepartmentO
  };
 };
 
-/** Exact PGLU operating-sector directory and official office URLs. */
+/** Exact PGLU operating-sector directory and official office URLs with real organization charts. */
 export const officialDepartmentSectors:OfficialDepartmentSector[]=[
  {
   name:"Physical Infrastructure and Land Use Development",
   offices:[
    officialOffice("Provincial Engineering Office","https://launion.gov.ph/department/office-of-the-provincial-engineer-2/",{
+    charters:[
+     {service:"Issuance of Permits / Clearances",office:"Office of the Provincial Engineer",classification:"Simple",transaction:"G2G / G2B / G2C",eligible:"All government agencies, LGUs, GOCCs, other government instrumentalities, private entities, and individuals",requirements:[{item:"Request Letter addressed to the Provincial Engineer (1 copy)",source:"Provided by the client"},{item:"Location Plan of the Project (1 copy)",source:"Provided by the client"}],steps:[
+      {client:"Submit request letter.",agency:"Receive request letter and inform client to proceed to the Provincial Treasurer’s Office for payment.",fees:"None",time:"5 minutes",responsible:"Administrative Staff"},
+      {client:"Pay the inspection / verification fee.",agency:"Receive payment and issue official receipt.",fees:"₱500.00",time:"10 minutes",responsible:"Provincial Treasurer’s Office"},
+      {client:"Proceed to PEO and present the official receipt.",agency:"Conduct validation and site inspection.",fees:"None",time:"1 day",responsible:"Special Agent II / Engineer I"},
+      {client:"For permits involving construction works, submit to restoration-guarantee processing.",agency:"Prepare the back-up computation for the Restoration Guarantee Deposit.",fees:"Applicable Restoration Guarantee Deposit",time:"30 minutes",responsible:"Special Agent II / Engineer I"},
+      {client:"Wait for preparation of the permit or clearance.",agency:"Prepare the Excavation Permit / RROW Clearance.",fees:"None",time:"20 minutes",responsible:"Special Agent II / Engineer I"},
+      {client:"Wait for approval.",agency:"Approve the Excavation Permit / RROW Clearance.",fees:"None",time:"10 minutes",responsible:"Provincial Engineer"},
+      {client:"Receive the Excavation Permit / RROW Clearance.",agency:"Release the approved permit or clearance.",fees:"None",time:"10 minutes",responsible:"Special Agent II / Engineer I"},
+      {client:"Complete the Customer Feedback Form and place it in the designated box.",agency:"Assist the client in completing the feedback form.",fees:"None",time:"None",responsible:"Administrative Staff"}
+     ],note:"Official total: ₱500.00 plus Restoration Guarantee Deposit; 1 day, 1 hour and 25 minutes. The restoration deposit is fully refundable when no damage is incurred."},
+     {service:"Claiming / Refunding the Restoration Guarantee Deposit",office:"Office of the Provincial Engineer",classification:"Simple",transaction:"G2G / G2B / G2C",eligible:"All government agencies, LGUs, GOCCs, other government instrumentalities, private entities, and individuals",requirements:[{item:"Request Letter addressed to the Provincial Engineer (1 copy)",source:"Provided by the client"}],steps:[
+      {client:"Submit request letter.",agency:"Receive the request letter and endorse it to the staff in charge.",fees:"None",time:"10 minutes",responsible:"Administrative Staff"},
+      {client:"Provide access to the restored provincial road location.",agency:"Conduct site inspection and prepare the back-up computation. Damage costs, if any, are deducted from the refund.",fees:"None",time:"1 day",responsible:"Special Agent II / Engineer I"},
+      {client:"Proceed to the Provincial Treasurer’s Office to receive the refund.",agency:"Inform the client that the refund may be claimed.",fees:"None",time:"5 minutes",responsible:"Special Agent II / Engineer I"},
+      {client:"Complete the Customer Feedback Form and place it in the designated box.",agency:"Assist the client in completing the feedback form.",fees:"None",time:"None",responsible:"Administrative Staff"}
+     ],note:"Official total: no fee; 1 day and 15 minutes."},
+     {service:"Equipment Rental",office:"Office of the Provincial Engineer",classification:"Simple",transaction:"G2G / G2B / G2C",eligible:"All government agencies, LGUs, GOCCs, other government instrumentalities, private entities, and individuals",requirements:[{item:"Request Letter addressed to the Provincial Engineer (1 copy)",source:"Provided by the client"},{item:"Equipment Rental Form",source:"Provincial Engineering Office"}],steps:[
+      {client:"Submit request letter.",agency:"Receive the request and coordinate it with Motorpool staff.",fees:"None",time:"10 minutes",responsible:"Administrative Staff"},
+      {client:"Assist Motorpool staff during the site inspection.",agency:"Inspect the site for heavy-equipment accessibility.",fees:"None",time:"1 day",responsible:"Motorpool Staff"},
+      {client:"Complete and submit the Equipment Rental Form.",agency:"Sign the Equipment Rental Form.",fees:"None",time:"10 minutes",responsible:"Motorpool Head and Provincial Engineer"},
+      {client:"Proceed to the Provincial Treasurer’s Office and pay the rental fee.",agency:"Receive payment and issue the official receipt.",fees:"Published equipment-specific daily rental fee",time:"30 minutes",responsible:"Provincial Treasurer’s Office"},
+      {client:"Wait for treasury and executive approval.",agency:"Sign and approve the Equipment Rental Form.",fees:"Published rental fee",time:"1 day and 20 minutes",responsible:"Provincial Treasurer and Provincial Governor"},
+      {client:"Receive the approved Equipment Rental Form.",agency:"Issue the approved form and prepare equipment and personnel deployment.",fees:"None",time:"30 minutes",responsible:"Motorpool Staff"},
+      {client:"Complete the Customer Feedback Form and place it in the designated box.",agency:"Assist the client in completing the feedback form.",fees:"None",time:"None",responsible:"Motorpool Staff"}
+     ],note:"Official total processing time: 2 days, 1 hour and 40 minutes. Rental fee depends on the selected equipment in the official schedule."}
+    ],
     charter:{
      service:"Issuance of Permits / Clearances",
      office:"Provincial Engineering Office",
@@ -166,11 +192,33 @@ export const officialDepartmentSectors:OfficialDepartmentSector[]=[
       {client:"Pay assessed fees and claim the approved permit or clearance.",agency:"Prepare, approve, record, and release the permit or clearance.",fees:"Official receipt required",time:"Total published time: 1 day, 1 hour, 25 minutes",responsible:"Authorized PEO approving and releasing personnel"}
      ],
      note:"Official PEO Citizen’s Charter summary for issuance of permits and clearances. Restoration deposits depend on the affected provincial road or property."
-    }
+    },
+    organizationChart:{head:"Engr. Frederick I. Atijera, OIC-Provincial Engineer",branches:[
+     {name:"Permits/Clearances Unit",detail:"Issues Road Right-of-Way permits, excavation permits, and project clearances."},
+     {name:"Equipment Rental Unit",detail:"Manages rental of heavy machinery and equipment for local construction works."},
+     {name:"Construction and Maintenance Unit",detail:"Provides carpentry, plumbing, and electrical repairs to provincial offices and district hospitals."},
+     {name:"Motorpool Division",detail:"Conducts preventive maintenance and fleet repairs on provincial service and light vehicles."}
+    ]}
    }),
-   officialOffice("Office of the Provincial Assessor","https://launion.gov.ph/department/office-of-the-provincial-assessor/"),
-   officialOffice("Office of the Provincial Planning and Development Coordinator","https://launion.gov.ph/department/provincial-planning-development-office/"),
-   officialOffice("OPG – Information and Communications Technology Unit","https://launion.gov.ph/department/information-communication-technology-unit/")
+   officialOffice("Office of the Provincial Assessor","https://launion.gov.ph/department/office-of-the-provincial-assessor/",{
+    organizationChart:{head:"Assessment Office Administration",branches:[
+     {name:"Assessment Records Management Unit (ARMU)",detail:"Manages tax declarations, annotations of mortgages/encumbrances, and verification of assessment records."},
+     {name:"Tax Mapping Unit (TMU)",detail:"Produces tax maps, tax map control rolls, and digital GIS tax map forms."},
+     {name:"Property Valuation & Examination Unit (PVAEU)",detail:"Processes transfers, revisions, new declarations, and re-assessments of lands, buildings, and machinery."}
+    ]}
+   }),
+   officialOffice("Office of the Provincial Planning and Development Coordinator","https://launion.gov.ph/department/provincial-planning-development-office/",{
+    organizationChart:{head:"Atty. Ruby Jean N. Balanon, Assistant Provincial Planning and Development Coordinator (APPDC)",branches:[
+     {name:"Research and Statistics Unit (RSU)",detail:"Develops and maintains the Knowledge Resource Hub with socio-ecological profiles, provincial plans, and PGS data."},
+     {name:"Administrative Division",detail:"Handles client requests, including statistical data requests, and coordinates with RSU for data delivery."}
+    ]}
+   }),
+   officialOffice("OPG – Information and Communications Technology Unit","https://launion.gov.ph/department/information-communication-technology-unit/",{
+    organizationChart:{head:"Mr. Gerry D. Binas-O, Information Technology Officer II",branches:[
+     {name:"Hardware and ICT Services Division (HICTD)",detail:"Handles software installation, hardware repairs, troubleshooting, network infrastructure, biometric registration, and event tech support."},
+     {name:"Systems Development & Digital Governance",detail:"Develops and maintains provincial digital portals, database systems, and online frontline services."}
+    ]}
+   })
   ]
  },
  {
@@ -180,9 +228,22 @@ export const officialDepartmentSectors:OfficialDepartmentSector[]=[
     vision:"Food-secured La Union with prosperous farmers and fisherfolk and a vibrant agri-based industry.",
     mission:"Empower farmers, fisherfolk, and the private sector to improve productivity, profitability, and food security.",
     mandate:"Provide agricultural extension, technical support, production inputs, enterprise development, and fisheries assistance throughout La Union.",
-    services:["Soil sample analysis","Farmers Information and Technology Services","Agri-enterprise and marketing assistance","Agricultural and fisheries training","Seedling, vermicompost, and fingerling distribution","Farm machinery support"]
+    services:["Soil sample analysis","Farmers Information and Technology Services","Agri-enterprise and marketing assistance","Agricultural and fisheries training","Seedling, vermicompost, and fingerling distribution","Farm machinery support"],
+    organizationChart:{head:"Marcelo J. Otanes, OIC-Provincial Agriculturist",branches:[
+     {name:"Crops Division",detail:"Handles soil laboratory services, research, seedling dispersal, and the Farmers Information and Technology Services (FITS) Center."},
+     {name:"Fisheries Unit",detail:"Manages tilapia fingerlings dispersal and aquaculture services at Sta. Rita Fish Farm."},
+     {name:"Agricultural and Biosystem Engineering Unit",detail:"Provides farm machinery/equipment assistance and irrigation project support."},
+     {name:"Research and Extension Unit",detail:"Coordinates with farmer organizations and implements technical training programs."}
+    ]}
    }),
-   officialOffice("Office of the Provincial Veterinarian","https://launion.gov.ph/department/office-of-the-provincial-veterinarian-2/"),
+   officialOffice("Office of the Provincial Veterinarian","https://launion.gov.ph/department/office-of-the-provincial-veterinarian-2/",{
+    organizationChart:{head:"Dr. Domingo Bobby C. Calub III, Provincial Veterinarian",branches:[
+     {name:"Animal Health & Disease Control Unit",detail:"Provides veterinary attention, disease surveillance, rabies vaccination, and outbreak prevention."},
+     {name:"Diagnostic Laboratory Services",detail:"Conducts rabies testing, fecalysis, skin biopsy, and animal blood chemistry analysis."},
+     {name:"Genetic Improvement Division",detail:"Provides artificial insemination services and livestock breed enhancement for cattle, carabao, and swine."},
+     {name:"Quarantine & Inspection Division",detail:"Inspects incoming, outgoing, and transhipment shipments of live animals, poultry, eggs, and meat."}
+    ]}
+   }),
    officialOffice("La Union Provincial Tourism Office","https://launion.gov.ph/department/la-union-provincial-tourism-office/",{
     charter:{
      service:"Tourism Assistance Services",
@@ -195,61 +256,239 @@ export const officialDepartmentSectors:OfficialDepartmentSector[]=[
       {client:"Proceed to the Tourist Assistance Center, register in the logbook, and submit the accomplished TAC Request / Complaint Slip.",agency:"Receive the request and provide the requested tourism data or service.",fees:"None",time:"16 minutes",responsible:"Tourist Receptionist"},
       {client:"Complete the Customer Feedback Form and place it in the designated feedback box.",agency:"Receive and record client feedback.",fees:"None",time:"Client time",responsible:"Tourist Assistance Center"}
      ]
-    }
+    },
+    organizationChart:{head:"Ramon B. Torres, Ph.D., CESE — Provincial Administrator / OIC-LUPTO",branches:[
+     {name:"Tourism Operations Unit",detail:"Handles destination marketing, tour product development, visitor information services, event planning, and digital platforms."},
+     {name:"Culture and the Arts Unit",detail:"Manages cultural programming, heritage site interpretation, festivals, and artifact preservation."},
+     {name:"Administrative & Standards Unit",detail:"Coordinates stakeholder engagement, LGU tourism standards, compliance/safety guidelines, and procurement support."}
+    ]}
    }),
-   officialOffice("Local Economic, Enterprise and Investments Promotions Office","https://launion.gov.ph/department/local-economic-enterprise-investments-and-promotion-office/")
+   officialOffice("Local Economic, Enterprise and Investments Promotions Office","https://launion.gov.ph/department/local-economic-enterprise-investments-and-promotion-office/",{
+    organizationChart:{head:"Ms. Angela Grace C. Peralta, Provincial Government Department Head",branches:[
+     {name:"Local Economic Enterprise & Investment Promotions (LEEIPU)",detail:"Assists MSMEs with product promotion/sales and manages the La Union Agri-Tourism Center (PasaLUbong Center)."},
+     {name:"Public Employment Service Office (PESO)",detail:"Led by Ms. Charito C. Dator; provides job matching, employment referrals, recruitment fairs, and career coaching."}
+    ]}
+   })
   ]
  },
  {
   name:"Social Development Sector",
   offices:[
-   officialOffice("Provincial Social Welfare & Development Office","https://launion.gov.ph/department/provincial-social-welfare-and-development-office/"),
-   officialOffice("Provincial Health Office","https://launion.gov.ph/department/provincial-health-office-2/"),
-   officialOffice("Bacnotan District Hospital","https://launion.gov.ph/department/bacnotan-district-hospital-2/"),
-   officialOffice("Balaoan District Hospital","https://launion.gov.ph/department/balaoan-district-hospital-2/"),
-   officialOffice("Caba District Hospital","https://launion.gov.ph/department/caba-district-hospital-2/"),
-   officialOffice("Naguilian District Hospital","https://launion.gov.ph/department/naguilian-district-hospital-2/"),
-   officialOffice("Rosario District Hospital","https://launion.gov.ph/department/rosario-district-hospital-2/"),
-   officialOffice("La Union Medical Center","https://launion.gov.ph/department/la-union-medical-center-2/"),
-   officialOffice("Provincial Youth, Education and Sports Development Office","https://launion.gov.ph/department/provincial-youth-education-and-sports-development-office/"),
-   officialOffice("La Union Provincial Jail","https://launion.gov.ph/department/la-union-provincial-jail-2/")
+   officialOffice("Provincial Social Welfare & Development Office","https://launion.gov.ph/department/provincial-social-welfare-and-development-office/",{
+    organizationChart:{head:"Mr. Ranilo P. Ipac, RSW, MPM, PSWDO Department Head",branches:[
+     {name:"Crisis Intervention & AICS Section",detail:"Administers financial, medical, transportation, and burial assistance for individuals and families in crisis."},
+     {name:"Child, Youth & Family Welfare Unit",detail:"Coordinates child protection, early childhood care, youth development, and family counseling programs."},
+     {name:"Senior Citizens & PWD Affairs Section",detail:"Oversees welfare assistance, accessibility compliance, and special benefits for seniors and persons with disabilities."},
+     {name:"Community Outreach & Disaster Relief",detail:"Manages emergency relief goods distribution, evacuation center welfare, and community rehabilitation."}
+    ]}
+   }),
+   officialOffice("Provincial Health Office","https://launion.gov.ph/department/provincial-health-office-2/",{
+    organizationChart:{head:"Dr. Herminigildo M. Velasco, Provincial Health Officer II",branches:[
+     {name:"Hospital Operations & Technical Assistance",detail:"Oversees healthcare regulatory standards and technical support across the 5 district hospitals and LUMC."},
+     {name:"Epidemiology & Disease Surveillance Unit (PESU)",detail:"Monitors infectious disease surveillance, dengue monitoring, and public health alert advisories."},
+     {name:"Health Promotion & Nutrition Division",detail:"Executes province-wide immunization campaigns, maternal and child healthcare, and community nutrition."},
+     {name:"Primary Care & Medical/Dental Outreach",detail:"Conducts community outreach mobile clinics, dental healthcare, and issuance of medical certificates."}
+    ]}
+   }),
+   officialOffice("Bacnotan District Hospital","https://launion.gov.ph/department/bacnotan-district-hospital-2/",{
+    organizationChart:{head:"Dr. Zenserly D. Pagaduan, RN, MPH, Chief of Hospital I",branches:[
+     {name:"Out-Patient Department",detail:"Provides general medicine, pediatrics, OB-Gyne, surgery, dental, and family planning clinics."},
+     {name:"24/7 Emergency Department",detail:"Delivers round-the-clock emergency medical response and acute trauma stabilization."},
+     {name:"Diagnostic Laboratory & Radiology",detail:"Operates 24-hour clinical laboratory, digital X-ray, ultrasound, and blood screening."},
+     {name:"Specialized Clinics (Nephrology & Animal Bite)",detail:"Provides kidney care/dialysis consultations and Post-Exposure Prophylaxis (PEP) for rabies exposures."}
+    ]}
+   }),
+   officialOffice("Balaoan District Hospital","https://launion.gov.ph/department/balaoan-district-hospital-2/",{
+    organizationChart:{head:"Dr. Mark Anthony V. Tomboc, OIC-Chief of Hospital",branches:[
+     {name:"Out-Patient Department",detail:"Delivers primary clinical consultations, maternal healthcare, and pediatric services."},
+     {name:"24/7 Emergency Care",detail:"Handles medical emergencies, acute triage, and urgent stabilization."},
+     {name:"In-Patient & Maternity Ward",detail:"Provides inpatient hospital care, normal delivery, and postpartum recovery."},
+     {name:"Pharmacy & Clinical Laboratory",detail:"Offers essential medicines dispensing and routine diagnostic testing."}
+    ]}
+   }),
+   officialOffice("Caba District Hospital","https://launion.gov.ph/department/caba-district-hospital-2/",{
+    organizationChart:{head:"Dr. Gretchen F. Aromin, Chief of Hospital",branches:[
+     {name:"Multi-Specialty Outpatient Clinics",detail:"Offers family medicine, surgery, OB-Gyne, pediatrics, ophthalmology, and internal medicine."},
+     {name:"24/7 Emergency & Trauma Room",detail:"Operates 24 hours for acute trauma and emergent clinical care."},
+     {name:"Inpatient & Surgical Unit",detail:"Provides surgical interventions, inpatient medical ward care, and recovery rooms."},
+     {name:"24/7 Laboratory, Pharmacy & Imaging",detail:"Provides secondary-level clinical testing, X-ray, ultrasound, and round-the-clock pharmacy."}
+    ]}
+   }),
+   officialOffice("Naguilian District Hospital","https://launion.gov.ph/department/naguilian-district-hospital-2/",{
+    organizationChart:{head:"Dr. Eleanor C. Dacanay, Chief of Hospital",branches:[
+     {name:"Emergency & Trauma Division",detail:"24/7 emergency service with dedicated ambulance transport and dengue fast lane."},
+     {name:"Specialty Out-Patient Clinics",detail:"Consultations across Internal Medicine, OB-GYNE, Pediatrics, Surgery, and TB-DOTS."},
+     {name:"In-Patient & Operating Room",detail:"General wards, private isolation rooms, and 24/7 surgical procedures including C-section and appendectomy."},
+     {name:"24/7 Diagnostic & Pharmacy Section",detail:"Comprehensive clinical laboratory testing, digital X-ray, ultrasound, and medication dispensation."}
+    ]}
+   }),
+   officialOffice("Rosario District Hospital","https://launion.gov.ph/department/rosario-district-hospital-2/",{
+    organizationChart:{head:"Michelle R. Arellano, RMT, MD, MPH, Chief of Hospital I",branches:[
+     {name:"24/7 Emergency Room",detail:"Immediate acute treatment, triage, and ambulance emergency transit."},
+     {name:"Outpatient Department & Animal Bite Center",detail:"Pediatric, dental, surgical, OB-GYN consultations, and rabies vaccinations."},
+     {name:"In-Patient, Delivery & Operating Suites",detail:"Maternity delivery, Caesarean sections, major surgery, and inpatient recovery wards."},
+     {name:"Diagnostic, HIMU & Social Services",detail:"24/7 laboratory, X-ray/ultrasound, medical records, and PhilHealth Malasakit assistance."}
+    ]}
+   }),
+   officialOffice("La Union Medical Center","https://launion.gov.ph/department/la-union-medical-center-2/",{
+    organizationChart:{head:"Dr. Glenn Ernest M. Fonbuena, Medical Center Chief",branches:[
+     {name:"25+ Specialty Out-Patient Clinics",detail:"Specialized departments in Cardiology, Neurology, Orthopedics, Urology, ENT, and Ophthalmology."},
+     {name:"24/7 Emergency & Trauma Center",detail:"Tertiary-level emergency and trauma resuscitation."},
+     {name:"In-Patient, ICU & NICU Complex",detail:"Medical, surgical, intensive care, and neonatal intensive care units."},
+     {name:"Pathology, Blood Bank & Dialysis Center",detail:"Comprehensive clinical pathology, accredited blood banking, and renal dialysis units."}
+    ]}
+   }),
+   officialOffice("Provincial Youth, Education and Sports Development Office","https://launion.gov.ph/department/provincial-youth-education-and-sports-development-office/",{
+    organizationChart:{head:"Mark Anthony A. Ducusin, Provincial Youth Education & Sports Development Officer",branches:[
+     {name:"Youth Welfare, Programs & Operations (YWPOD)",detail:"Handles youth organization registration, SK coordination, and youth council empowerment."},
+     {name:"Education & Scholarship Affairs (ESAD)",detail:"Manages the La Union Educational Assistance and Provincial Scholarship Program."},
+     {name:"Sports Development & Recreation (SDR)",detail:"Oversees sports association accreditation, coach/athlete training, and provincial tournaments."},
+     {name:"Administrative & MIS Division (AMISD)",detail:"Coordinates financial aid disbursements for youth, educational, and athletic initiatives."}
+    ]}
+   }),
+   officialOffice("La Union Provincial Jail","https://launion.gov.ph/department/la-union-provincial-jail-2/",{
+    organizationChart:{head:"Warden Office / Estrella M. Follosco, Administrative Officer I",branches:[
+     {name:"Detention Records & Certification Unit",detail:"Processes Certificates of Detention and court-required documentation for PDLs."},
+     {name:"Visitor Management & Security",detail:"Conducts visitor screening, registry, and contraband prevention on visiting days."},
+     {name:"GCTA & Legal Services Section",detail:"Computes Good Conduct Time Allowance sentence reductions under RA 10592."},
+     {name:"PDL Rehabilitation & Release Processing",detail:"Executes vocational training, physical health reviews, and validated prisoner discharge."}
+    ]}
+   })
   ]
  },
  {
   name:"Environmental Management and Disaster Resilience",
   offices:[
-   officialOffice("Provincial Government – Environment and Natural Resources Office","https://launion.gov.ph/department/provincial-environment-natural-resources-office/"),
-   officialOffice("Provincial Disaster Risk Reduction and Management Office","https://launion.gov.ph/department/provincial-disaster-risk-reduction-management-office/")
+   officialOffice("Provincial Government – Environment and Natural Resources Office","https://launion.gov.ph/department/provincial-environment-natural-resources-office/",{
+    organizationChart:{head:"Annalyn Rosario-Valdez, Provincial Government Department Head",branches:[
+     {name:"Forest & Coastal Resource Management",detail:"Coordinates tree seedling dispersal, watershed reforestation, and mangrove belt rehabilitation."},
+     {name:"Mines & Geosciences Permitting Unit",detail:"Regulates and issues permits for sand, gravel extraction, and non-metallic quarry operations."},
+     {name:"Waste Management & Pollution Control",detail:"Enforces provincial ecological solid waste management and industrial compliance."},
+     {name:"Air Quality & Freshwater Resources",detail:"Monitors air monitoring stations and freshwater river basin protection."}
+    ]}
+   }),
+   officialOffice("Provincial Disaster Risk Reduction and Management Office","https://launion.gov.ph/department/provincial-disaster-risk-reduction-management-office/",{
+    organizationChart:{head:"David Ken F. Salamanca, OIC-PDRRMO",branches:[
+     {name:"Emergency Operations Center & 911 Dispatch",detail:"Operates 24/7 provincial dispatch for medical, fire, search & rescue, and police incidents."},
+     {name:"Operations, Logistics & Rescue Unit",detail:"Maintains heavy rescue vehicles, amphibious boats, drones, and emergency relief stockpiles."},
+     {name:"Disaster Training & Capacity Building",detail:"Conducts first-aid, BLS, ICS, and community hazard preparedness seminars across 20 LGUs."},
+     {name:"Research, Planning & Hazard Mapping",detail:"Produces provincial climate hazard maps, contingency plans, and risk assessments."}
+    ]}
+   })
   ]
  },
  {
   name:"Institutional Development",
   offices:[
-   officialOffice("Office of the Provincial Governor","https://launion.gov.ph/department/office-of-the-provincial-governor-2/"),
-   officialOffice("Office of the Provincial Vice Governor","https://launion.gov.ph/department/office-of-the-provincial-vice-governor-2/"),
-   officialOffice("Office of the Sangguniang Panlalawigan","https://launion.gov.ph/department/sangguniang-panlalawigan-2/"),
-   officialOffice("Office of the Provincial Administrator","https://launion.gov.ph/department/office-of-the-provincial-administrator-2/"),
-   officialOffice("Human Resource Management Unit","https://launion.gov.ph/department/human-resource-and-management-unit/"),
-   officialOffice("Office of the Provincial General Services Office","https://launion.gov.ph/department/provincial-general-services-office-2/"),
-   officialOffice("Provincial Legal Office","https://launion.gov.ph/department/office-of-the-provincial-legal-officer-2/"),
-   officialOffice("Office of the Provincial Planning and Development Coordinator","https://launion.gov.ph/department/provincial-planning-development-office/"),
-   officialOffice("Media Affairs Office","https://launion.gov.ph/department/provincial-media-affairs-office/"),
-   officialOffice("Provincial Treasurer’s Office","https://launion.gov.ph/department/office-of-the-provincial-treasurer/"),
-   officialOffice("Provincial Budget Office","https://launion.gov.ph/department/office-of-the-provincial-budget-officer/"),
-   officialOffice("Office of the Provincial Accounting","https://launion.gov.ph/department/office-of-the-provincial-accountant/"),
-   officialOffice("Office of the Provincial Assessor","https://launion.gov.ph/department/office-of-the-provincial-assessor/"),
-   officialOffice("OPG – Internal Audit Services Unit","https://launion.gov.ph/department/#"),
-   officialOffice("OPG – Security Services Unit","https://launion.gov.ph/department/security-services-unit-2/")
+   officialOffice("Office of the Provincial Governor","https://launion.gov.ph/department/office-of-the-provincial-governor-2/",{
+    organizationChart:{head:"Mario Eduardo C. Ortega, MDA, Provincial Governor",branches:[
+     {name:"Executive Assistance & Citizen Action",detail:"Receives executive requests, public inquiries, and citizen endorsements."},
+     {name:"Directives, Endorsements & Public Affairs",detail:"Coordinates provincial executive orders, municipal coordination, and institutional appointments."},
+     {name:"Provincial Strategy & Special Projects",detail:"Monitors headline provincial development priorities, flagship investments, and inter-agency programs."}
+    ]}
+   }),
+   officialOffice("Office of the Provincial Vice Governor","https://launion.gov.ph/department/office-of-the-provincial-vice-governor-2/",{
+    organizationChart:{head:"Eric O. Sibuma, Provincial Vice Governor",branches:[
+     {name:"Legislative Direction & Presiding Office",detail:"Coordinates Sangguniang Panlalawigan session order of business and legislative priorities."},
+     {name:"Public Assistance & Legal Research",detail:"Assists constituents with legal inquiries, endorsements, and community programs."}
+    ]}
+   }),
+   officialOffice("Office of the Sangguniang Panlalawigan","https://launion.gov.ph/department/sangguniang-panlalawigan-2/",{
+    organizationChart:{head:"Atty. Donato A. Rimando, Secretary to the Sanggunian",branches:[
+     {name:"Legislative Tracking & Monitoring Unit",detail:"Archives ordinances, resolutions, and issues certified true copies of legislative records."},
+     {name:"Journal & Documentation Unit",detail:"Manages session minutes, committee reports, and statutory newspaper publication."},
+     {name:"Board Secretarial & Administrative Section",detail:"Coordinates public hearings, committee sessions, and certificates of appearance."}
+    ]}
+   }),
+   officialOffice("Office of the Provincial Administrator","https://launion.gov.ph/department/office-of-the-provincial-administrator-2/",{
+    organizationChart:{head:"Ramon B. Torres, Ph.D., CESE, Provincial Administrator",branches:[
+     {name:"Executive Coordination Division",detail:"Synchronizes operations across all 33 departments and Capitol compound offices."},
+     {name:"Administrative Management & Review",detail:"Reviews executive communications, contract clearances, and official documents for signature."}
+    ]}
+   }),
+   officialOffice("Human Resource Management Unit","https://launion.gov.ph/department/human-resource-and-management-unit/",{
+    organizationChart:{head:"Evangeline S. Mendoza, Department Head; Zenaida S. Aspiras, Assistant Head",branches:[
+     {name:"Recruitment, Selection & Placement",detail:"Conducts merit-based government job hiring, applicant screening, and OJT placement."},
+     {name:"Learning & Development Division",detail:"Plans competency development, executive seminars, and employee capability training."},
+     {name:"Employee Welfare, Compensation & Benefits",detail:"Manages leave administration, GSIS loans, healthcare, and performance scorecards."}
+    ]}
+   }),
+   officialOffice("Office of the Provincial General Services Office","https://launion.gov.ph/department/provincial-general-services-office-2/",{
+    organizationChart:{head:"Engr. Robert L. Lelina, Provincial General Services Officer",branches:[
+     {name:"Transport Management Unit (TMU)",detail:"Dispatches and maintains provincial vehicle fleet, buses, and transport support."},
+     {name:"Property & Records Management (PRMU)",detail:"Oversees property acknowledgment receipts, inventory registers, and asset audits."},
+     {name:"Supply Management Section (SMS)",detail:"Processes requisition and issue slips for office materials and essential supplies."},
+     {name:"Buildings, Grounds & Electrical Maintenance (BGESMU)",detail:"Maintains Capitol facilities, event venues, air conditioning, and electrical sound systems."}
+    ]}
+   }),
+   officialOffice("Provincial Legal Office","https://launion.gov.ph/department/office-of-the-provincial-legal-officer-2/",{
+    organizationChart:{head:"Atty. Andre H. Dacanay, Provincial Legal Officer",branches:[
+     {name:"Legal Counseling & Free Notary Desk",detail:"Provides legal advice, affidavits, and notary public services for indigent constituents."},
+     {name:"Litigation & Executive Representation",detail:"Represents the Provincial Government in judicial courts and administrative bodies."},
+     {name:"Contract, Ordinance & Resolution Review",detail:"Conducts legal scrutiny of municipal ordinances, LGU agreements, and civil contracts."}
+    ]}
+   }),
+   officialOffice("Office of the Provincial Planning and Development Coordinator","https://launion.gov.ph/department/provincial-planning-development-office/",{
+    organizationChart:{head:"Atty. Ruby Jean N. Balanon, Assistant Provincial Planning and Development Coordinator",branches:[
+     {name:"Research & Statistics Section",detail:"Maintains the Knowledge Resources Hub, socio-ecological profiles, and statistical records."},
+     {name:"Plans & Programs Monitoring Division",detail:"Tracks Annual Investment Programs and project execution across the province."}
+    ]}
+   }),
+   officialOffice("Media Affairs Office","https://launion.gov.ph/department/provincial-media-affairs-office/",{
+    organizationChart:{head:"Ms. Mary Joy B. Castillo, Media Affairs Officer; Ms. Marissa D. Acosta, Librarian III",branches:[
+     {name:"News, Press & Media Relations",detail:"Issues official press releases, broadcast coverage, and coordinates with news correspondents."},
+     {name:"Multimedia & Social Publications",detail:"Produces official infographics, public videos, and manages verified digital channels."},
+     {name:"Provincial Library & Historical Archives",detail:"Manages public book collections, digital computer access, and local research archives."}
+    ]}
+   }),
+   officialOffice("Provincial Treasurer’s Office","https://launion.gov.ph/department/office-of-the-provincial-treasurer/",{
+    organizationChart:{head:"Ms. Janet D. Molina, Provincial Treasurer",branches:[
+     {name:"Local Revenue Operations Unit (LROU)",detail:"Handles business permit tax assessments, Governor's Permits, and tax clearances."},
+     {name:"Cash Receipts Unit (CRU)",detail:"Collects payments and issues official validated receipts for provincial revenues."},
+     {name:"Cash Disbursement Unit",detail:"Disburses check payments and cash disbursements to suppliers, contractors, and beneficiaries."}
+    ]}
+   }),
+   officialOffice("Provincial Budget Office","https://launion.gov.ph/department/office-of-the-provincial-budget-officer/",{
+    organizationChart:{head:"Catherine E. Franco, Provincial Budget Officer; Genelen B. Nisperos, Supervising Admin Officer",branches:[
+     {name:"Budget Preparation & Review Unit",detail:"Reviews Annual and Supplemental Budgets of the Province and 20 component LGUs."},
+     {name:"Budget Execution & Accountability Unit",detail:"Certifies appropriation availability and issues Obligation Requests (OBRs)."}
+    ]}
+   }),
+   officialOffice("Office of the Provincial Accounting","https://launion.gov.ph/department/office-of-the-provincial-accountant/",{
+    organizationChart:{head:"Atty. Albert F. Padilla, CPA, Provincial Accountant; Ms. Karen Kate M. Peñaflor, CPA, Accountant III",branches:[
+     {name:"Internal Control & Document Review",detail:"Audits supporting documentation and certifies expenditure legality before disbursement."},
+     {name:"Bookkeeping & Financial Reporting",detail:"Maintains general ledgers, trial balances, and prepares statutory financial statements."},
+     {name:"Payroll & Remittances Section",detail:"Processes provincial payroll ATM registries and statutory GSIS, PhilHealth, and Pag-IBIG remittances."}
+    ]}
+   }),
+   officialOffice("Office of the Provincial Assessor","https://launion.gov.ph/department/office-of-the-provincial-assessor/",{
+    organizationChart:{head:"Assessment Office Administration",branches:[
+     {name:"Assessment Records Management Unit (ARMU)",detail:"Manages tax declarations, annotations of mortgages/encumbrances, and verification of assessment records."},
+     {name:"Tax Mapping Unit (TMU)",detail:"Produces tax maps, tax map control rolls, and digital GIS tax map forms."},
+     {name:"Property Valuation & Examination Unit (PVAEU)",detail:"Processes transfers, revisions, new declarations, and re-assessments of lands, buildings, and machinery."}
+    ]}
+   }),
+   officialOffice("OPG – Internal Audit Services Unit","https://launion.gov.ph/department/#",{
+    organizationChart:{head:"Provincial Internal Audit Administration",branches:[
+     {name:"Operations & Compliance Audit",detail:"Evaluates internal controls, procedural compliance, and system efficiencies across offices."},
+     {name:"Management Advisory & Special Reviews",detail:"Conducts independent reviews on resource utilization and governance standards."}
+    ]}
+   }),
+   officialOffice("OPG – Security Services Unit","https://launion.gov.ph/department/security-services-unit-2/",{
+    organizationChart:{head:"Provincial Security Commander",branches:[
+     {name:"Capitol Complex Security Section",detail:"Maintains 24/7 security watch, perimeter patrol, and access control across provincial buildings."},
+     {name:"Executive & VIP Security Detail",detail:"Provides protocol security support for provincial events, public assemblies, and official delegations."}
+    ]}
+   })
   ]
  }
 ];
 
 export const latestProvincialNews=[
- {date:"August 18, 2026",title:"SP Presses Water Suppliers Over Prolonged Shortages in La Union",excerpt:"The Provincial Board called for answers and practical action on prolonged water-service interruptions affecting communities.",url:"https://launion.gov.ph/sp-presses-water-suppliers-over-prolonged-shortages-in-la-union/"},
- {date:"August 18, 2026",title:"PGLU Commemorates 125 Years of La Union’s First Civil Governor",excerpt:"The province marked a leadership milestone and reflected on La Union’s continuing public-service legacy.",url:"https://launion.gov.ph/pglu-ginunita-ang-ika-125-taon-ng-liderato-ng-unang-civil-governor-ng-la-union/"},
- {date:"August 18, 2026",title:"La Union Ramps Up Fight vs. Colorum Real Estate Practitioners",excerpt:"Provincial officials strengthened consumer protection efforts against unauthorized real-estate practice.",url:"https://launion.gov.ph/la-union-ramps-up-fight-vs-colorum-real-estate-practitioners/"},
- {date:"August 18, 2026",title:"La Union Flags Barriers on Public Roads",excerpt:"The provincial government highlighted road obstructions and the need to keep public routes safe and accessible.",url:"https://launion.gov.ph/la-union-flags-barriers-on-public-roads/"},
- {date:"August 18, 2026",title:"La Union Provincial Board Sets Tribute for Outgoing Barangay Officials",excerpt:"The Sangguniang Panlalawigan prepared a formal tribute recognizing outgoing barangay public servants.",url:"https://launion.gov.ph/la-union-provincial-board-sets-tribute-for-outgoing-barangay-officials/"}
+ {date:"August 26, 2026",title:"280 Senior Citizens, Nakiindak sa Zumba Showdown",excerpt:"The Provincial Government reports that 280 senior citizens joined a province-wide Zumba Showdown.",url:"https://launion.gov.ph/current-news/"},
+ {date:"August 26, 2026",title:"LU Cooperatives, Hinanda sa Bagong Batas para sa Financial Consumer Protection",excerpt:"Registered cooperatives joined an orientation on financial-consumer protection requirements.",url:"https://launion.gov.ph/current-news/"},
+ {date:"August 26, 2026",title:"2,240 Native Fruit-bearing Trees, Itinanim sa La Union bilang Tugon sa Climate Change",excerpt:"The province reports planting 2,240 native and fruit-bearing trees as a climate action initiative.",url:"https://launion.gov.ph/current-news/"},
+ {date:"August 26, 2026",title:"Medical Mission, Tampok sa Ikalawang Anibersaryo ng Home for the Elderly",excerpt:"A medical mission marked the second anniversary of La Union’s Home for the Elderly.",url:"https://launion.gov.ph/current-news/"}
 ];
 
 export const provincialOfficials=[
@@ -288,15 +527,14 @@ export const hospitals=[
 ].map(item=>({...item,image:"https://launion.gov.ph/wp-content/uploads/2025/07/EDIT-BANNER.jpg"}));
 
 export const currentNews=[
- ["August 20, 2026","PGLU Collabs with DILG, LGA, for Stronger Local Governance Initiatives"],
- ["August 20, 2026","La Union Ramps Up Fight vs. Colorum Real Estate Practitioners"],
- ["August 20, 2026","Local School Board ng Luna, Pinalakas ang Inisyatibo sa Sektor ng Edukasyon"],
- ["August 20, 2026","Inobasyon sa Negosyo, Isinusulong ng LGU Bacnotan sa Pamamagitan ng MSME Summit"],
- ["August 20, 2026","Mga Kapana-panabik na Aktibidad para sa mga Kabataan, Inilunsad sa Balubal Bannuar ng Luna"],
- ["August 19, 2026","SP Presses Water Suppliers Over Prolonged Shortages in La Union"],
- ["August 19, 2026","Sanglad Festival Brings Faith, Tradition, and Unity to Santo Tomas"],
- ["August 19, 2026","Fire Safety and Disaster Management Training Strengthens LGU Agoo"],
- ["August 19, 2026","Farmers in Pugo Receive Cattle for Additional Livelihood"]
+ ["August 26, 2026","280 Senior Citizens, Nakiindak sa Zumba Showdown"],
+ ["August 26, 2026","LU Cooperatives, Hinanda sa Bagong Batas para sa Financial Consumer Protection"],
+ ["August 26, 2026","2,240 Native Fruit-bearing Trees, Itinanim sa La Union bilang Tugon sa Climate Change"],
+ ["August 26, 2026","Medical Mission, Tampok sa Ikalawang Anibersaryo ng Home for the Elderly"],
+ ["August 25, 2026","LU Harnesses Power of Youth as 1st LU Youth Convention Takes Center Stage"],
+ ["August 25, 2026","PGLU Engineering, Patuloy ang Clearing Ops sa mga Kalsada"],
+ ["August 24, 2026","Gov. Mario Assumes Role as RPOC Chairperson; Pledges Shared Efforts for Safer, Secured Region 1"],
+ ["August 24, 2026","La Union Activates Incident Management Team, Puts Province on Blue Alert"]
 ];
 
 export const knowledgeCollections=[

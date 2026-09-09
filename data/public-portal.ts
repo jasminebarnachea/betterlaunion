@@ -59,7 +59,7 @@ export const portalSections: PortalSection[] = [
     slug: "services",
     eyebrow: "Government services",
     title: "La Union public service directory",
-    description: "Verified provincial services grouped into resident-friendly categories using La Union offices and Citizen’s Charter information.",
+    description: "Public-service entry points linked to the responsible national, provincial, city, or municipal government source. Requirements, fees, and availability must be confirmed with the issuing office.",
     links: [
       {
         title: "Civil registry documents",
@@ -146,7 +146,7 @@ export const portalSections: PortalSection[] = [
       },
       {
         title: "Investor assistance & incentives",
-        description: "Provincial investment facilitation, tax incentives, and site selection for commercial and industrial enterprises considering La Union.",
+        description: "Official provincial investment information and assistance for enterprises considering La Union.",
         href: "https://invest.launion.gov.ph/",
         tag: "Investment",
         category: "business-trade-investment",
@@ -162,8 +162,8 @@ export const portalSections: PortalSection[] = [
         ],
       },
       {
-        title: "Aid to individuals in crisis situations (AICS)",
-        description: "Provincial emergency financial assistance for qualified residents experiencing medical, hospitalization, burial, or disaster distress.",
+        title: "Social welfare assistance and referrals",
+        description: "Provincial social-welfare information, assessment, assistance, and referrals for qualified residents in vulnerable or crisis situations.",
         href: "https://launion.gov.ph/department/provincial-social-welfare-and-development-office/",
         tag: "Crisis aid",
         category: "social-services-assistance",
@@ -180,8 +180,8 @@ export const portalSections: PortalSection[] = [
       },
       {
         title: "Provincial hospital network & medical care",
-        description: "Hospitalization, emergency care, inpatient/outpatient diagnostics, and surgery across the 6 provincial health facilities.",
-        href: "https://launion.gov.ph/department/",
+        description: "Official contacts for La Union Medical Center and the five provincial district hospitals. Available clinical services vary by facility.",
+        href: "https://launion.gov.ph/hospitals/",
         tag: "Hospital care",
         category: "health-wellness",
         facts: [
@@ -416,6 +416,34 @@ export const portalSections: PortalSection[] = [
         downloadLabel: "Download Complete Annual Budget PDF",
       },
       {
+        title: "Provincial Budget Explorer",
+        description: "Interactive Province of La Union programmed financing and expenditure dashboard with CY 2025 and CY 2026 charts.",
+        href: "https://launion.gov.ph/knowledge-resources-hub/annual-budget/",
+        tag: "Budget charts",
+        category: "transparency",
+      },
+      {
+        title: "PhilGEPS national notices",
+        description: "Province of La Union procurement notices indexed from published PhilGEPS records, with reference numbers, approved budgets, modes, and notice status.",
+        href: "https://transparency.bettergov.ph/procurement",
+        tag: "Public bidding",
+        category: "transparency",
+      },
+      {
+        title: "La Union DPWH projects and budgets",
+        description: "Searchable BetterGov infrastructure records for the La Union 1st and 2nd District Engineering Offices, including project locations and published budgets.",
+        href: "https://transparency.bettergov.ph/dpwh",
+        tag: "Infrastructure",
+        category: "transparency",
+      },
+      {
+        title: "Open-government data verification",
+        description: "Provenance register identifying the government agencies, La Union coverage, publication schedules, and public basis of the fiscal datasets used on this site.",
+        href: "https://launion.gov.ph/knowledge-resources-hub/",
+        tag: "Verification",
+        category: "transparency",
+      },
+      {
         title: "Annual procurement plan (APP)",
         description: "Official civil works, medical logistics, goods, and consulting procurement packages scheduled by the PGLU Bids and Awards Committee.",
         href: "https://launion.gov.ph/knowledge-resources-hub/annual-procurement-plan/",
@@ -479,6 +507,13 @@ export const portalSections: PortalSection[] = [
         downloadLabel: "Download Official AIP Volume 1 & 2",
       },
       {
+        title: "La Union flood-control projects",
+        description: "A documented four-project DPWH Region I flood-control and slope-protection package, with reported project amounts and barangay locations.",
+        href: "https://www.pna.gov.ph/articles/1245345",
+        tag: "Flood control",
+        category: "transparency",
+      },
+      {
         title: "Legislative Information Search (OpenLGU)",
         description: "Official public database of enacted provincial ordinances, approved resolutions, and committee hearings of the Sangguniang Panlalawigan.",
         href: "https://launion.gov.ph/knowledge-resources-hub/",
@@ -526,7 +561,7 @@ export const portalSections: PortalSection[] = [
         metrics: [
           { label: "Total Population", value: "825,072 Residents", sub: "PSA 2024 POPCEN Official" },
           { label: "Component LGUs", value: "20 Local Governments", sub: "1 City + 19 Municipalities" },
-          { label: "Total Barangays", value: "576 Barangays", sub: "100% GIS Mapped" },
+          { label: "Total Barangays", value: "576 Barangays", sub: "PSA PSGC" },
           { label: "Total Land Area", value: "1,493.09 km²", sub: "551 persons / km² density" },
         ],
         table: {
@@ -539,8 +574,8 @@ export const portalSections: PortalSection[] = [
             { key: "landArea", label: "Land Area (km²)", align: "right" },
           ],
           rows: [
-            { district: "First Congressional District", lgus: "San Fernando City, Bacnotan, Balaoan, Bangar, Luna, San Gabriel, San Juan, Santol, Sudipen (9 LGUs)", barangays: "273", population: "394,620", landArea: "680.12 km²" },
-            { district: "Second Congressional District", lgus: "Agoo, Aringay, Bagulin, Bauang, Burgos, Caba, Naguilian, Pugo, Rosario, Santo Tomas, Tubao (11 LGUs)", barangays: "303", population: "430,452", landArea: "812.97 km²" },
+            { district: "First Congressional District", lgus: "San Fernando City, Bacnotan, Balaoan, Bangar, Luna, San Gabriel, San Juan, Santol, Sudipen (9 LGUs)", barangays: "See official profile", population: "378,381", landArea: "See official profile" },
+            { district: "Second Congressional District", lgus: "Agoo, Aringay, Bagulin, Bauang, Burgos, Caba, Naguilian, Pugo, Rosario, Santo Tomas, Tubao (11 LGUs)", barangays: "See official profile", population: "446,691", landArea: "See official profile" },
             { district: "PROVINCE OF LA UNION (TOTAL)", lgus: "20 LGUs (1 City + 19 Municipalities)", barangays: "576", population: "825,072", landArea: "1,493.09 km²" },
           ],
           sourceNote: "Philippine Statistics Authority (PSA) 2024 POPCEN & DENR Land Management Bureau.",

@@ -61,7 +61,6 @@ export function ModernPlacesMap({
   const [barangayNames, setBarangayNames] = useState<string[]>([]);
   const [selectedBarangay, setSelectedBarangay] = useState<string | null>(null);
   const [is3DView, setIs3DView] = useState(true);
-  const [hydrated, setHydrated] = useState(false);
 
   const boundary = useMemo(() => {
     return (
@@ -70,8 +69,6 @@ export function ModernPlacesMap({
       ) || null
     );
   }, [municipality]);
-
-  useEffect(() => setHydrated(true), []);
 
   useEffect(() => {
     if (!containerRef.current || !boundary) return;
@@ -114,7 +111,7 @@ export function ModernPlacesMap({
     map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "bottom-right");
     map.addControl(new maplibregl.FullscreenControl(), "bottom-right");
 
-    const draw = () => drawMunicipalityMask(map, boundary, svgRef.current, selectedFeatureRef.current);
+    const draw = () => drawMunicipalityMask(map, boundary, svgRef.current, selectedFeatureRef.current, false);
     const initial: BarangayCollection = { type: "FeatureCollection", features: [] };
     barangayDataRef.current = initial;
 
@@ -130,7 +127,7 @@ export function ModernPlacesMap({
         if (feature) {
           pendingSelectionRef.current = null;
           selectedFeatureRef.current = feature;
-          focusBarangay(map, boundary, svgRef.current, feature);
+          focusBarangay(map, boundary, svgRef.current, feature, false);
         }
       }
     });
@@ -143,9 +140,9 @@ export function ModernPlacesMap({
       });
       renderMarkers(map, places, category, markersRef);
       draw();
-      installBarangayLayers(map, barangayDataRef.current || initial);
+      installBarangayLayers(map, barangayDataRef.current || initial, false);
       if (selectedFeatureRef.current) {
-        focusBarangay(map, boundary, svgRef.current, selectedFeatureRef.current);
+        focusBarangay(map, boundary, svgRef.current, selectedFeatureRef.current, false);
       }
     });
 
@@ -191,26 +188,37 @@ export function ModernPlacesMap({
     }
     pendingSelectionRef.current = null;
     selectedFeatureRef.current = feature;
-    focusBarangay(map, boundary, svgRef.current, feature);
+    focusBarangay(map, boundary, svgRef.current, feature, false);
   };
 
   const allBarangays = [...new Set([...barangays, ...barangayNames])].sort((a, b) => a.localeCompare(b));
 
   return (
     <div className="municipality-map-explorer-modern">
-      {/* Map Header Toolbar */}
-      <div className="map-toolbar-strip">
+      <div className="map-toolbar-strip map-toolbar-compact">
         <div className="map-toolbar-title">
           <HugeiconsIcon icon={Layers01Icon} className="map-icon" />
-          <span>{municipality} Geographic GIS Boundary</span>
+          <div className="map-toolbar-copy">
+            <span>{municipality} Geographic GIS Boundary</span>
+            <div className="barangay-header-clean map-community-header">
+              <div>
+                <span className="barangay-badge-tag">Community Index</span>
+                <h3 className="barangay-town-title">All Barangays of {municipality}</h3>
+                {barangayStatus === "loading" && <em>Loading verified GIS boundaries…</em>}
+                {barangayStatus === "empty" && <em>Standard barangay listing</em>}
+              </div>
+              <span className="barangay-total-count-pill">{allBarangays.length} Barangays</span>
+            </div>
+          </div>
         </div>
         <div className="map-toolbar-controls">
           <button
             type="button"
-            className={`btn-toggle-3d ${is3DView ? "active" : ""}`}
+            className={`btn-toggle-3d btn-map-mini ${is3DView ? "active" : ""}`}
             onClick={toggle3DMode}
+            title={is3DView ? "Switch to flat map view" : "Switch to 3D relief view"}
           >
-            {is3DView ? "3D Relief View Active" : "Switch to 3D View"}
+            {is3DView ? "3D" : "2D"}
           </button>
         </div>
       </div>
@@ -223,16 +231,6 @@ export function ModernPlacesMap({
 
       {/* Fixed Clean Barangays Directory with Circular Number Badges */}
       <section className="barangay-directory-card-clean" aria-label={`${municipality} barangays`}>
-        <header className="barangay-header-clean">
-          <div>
-            <span className="barangay-badge-tag">Community Index</span>
-            <h3 className="barangay-town-title">All Barangays of {municipality}</h3>
-            {(!hydrated || barangayStatus === "loading") && <em>Loading verified GIS boundaries…</em>}
-            {barangayStatus === "empty" && <em>Standard barangay listing</em>}
-          </div>
-          <span className="barangay-total-count-pill">{allBarangays.length} Barangays</span>
-        </header>
-
         {allBarangays.length ? (
           <div className="barangays-clean-grid">
             {allBarangays.map((name, index) => (
@@ -274,7 +272,14 @@ async function loadBarangays(
   setStatus(data.features.length ? "ready" : "empty");
 }
 
-function installBarangayLayers(map: MapLibreMap, data: BarangayCollection) {
+function installBarangayLayers(map: MapLibreMap, data: BarangayCollection, darkMode = false) {
+  const roadColor = darkMode ? "#d4d4d4" : "#666666";
+  const lineColor = darkMode ? "#a3a3a3" : "#777777";
+  const fillColor = darkMode ? "#d4d4d4" : "#111111";
+  const selectedOutline = darkMode ? "#f5f5f5" : "#111111";
+  const labelColor = darkMode ? "#f5f5f5" : "#111111";
+  const labelHalo = darkMode ? "#0f172a" : "#ffffff";
+
   map.addSource("barangays", { type: "geojson", data: data as any });
   map.addSource("selected-barangay-area", { type: "geojson", data: { type: "FeatureCollection", features: [] } as any });
   map.addSource("selected-barangay-label", { type: "geojson", data: { type: "FeatureCollection", features: [] } as any });
@@ -285,9 +290,9 @@ function installBarangayLayers(map: MapLibreMap, data: BarangayCollection) {
     source: "barangays",
     filter: ["==", ["get", "kind"], "road"],
     paint: {
-      "line-color": "#0ea5e9",
+      "line-color": roadColor,
       "line-width": ["interpolate", ["linear"], ["zoom"], 8, 1.2, 13, 3.5],
-      "line-opacity": 0.8,
+      "line-opacity": darkMode ? 0.95 : 0.8,
     },
   });
 
@@ -296,7 +301,7 @@ function installBarangayLayers(map: MapLibreMap, data: BarangayCollection) {
     type: "fill",
     source: "barangays",
     filter: ["==", ["get", "kind"], "barangay"],
-    paint: { "fill-color": "#b5122b", "fill-opacity": 0.05 },
+    paint: { "fill-color": fillColor, "fill-opacity": darkMode ? 0.12 : 0.05 },
   });
 
   map.addLayer({
@@ -304,21 +309,26 @@ function installBarangayLayers(map: MapLibreMap, data: BarangayCollection) {
     type: "line",
     source: "barangays",
     filter: ["==", ["get", "kind"], "barangay"],
-    paint: { "line-color": "#0ea5e9", "line-width": 1.5, "line-opacity": 0.6, "line-dasharray": [2, 2] },
+    paint: {
+      "line-color": lineColor,
+      "line-width": darkMode ? 1.8 : 1.5,
+      "line-opacity": darkMode ? 0.9 : 0.6,
+      "line-dasharray": [2, 2],
+    },
   });
 
   map.addLayer({
     id: "barangay-selected",
     type: "fill",
     source: "selected-barangay-area",
-    paint: { "fill-color": "#b5122b", "fill-opacity": 0.5 },
+    paint: { "fill-color": fillColor, "fill-opacity": darkMode ? 0.55 : 0.5 },
   });
 
   map.addLayer({
     id: "barangay-selected-outline",
     type: "line",
     source: "selected-barangay-area",
-    paint: { "line-color": "#0284c7", "line-width": 3.5, "line-opacity": 1 },
+    paint: { "line-color": selectedOutline, "line-width": 3.5, "line-opacity": 1 },
   });
 
   map.addLayer({
@@ -335,8 +345,8 @@ function installBarangayLayers(map: MapLibreMap, data: BarangayCollection) {
       "text-ignore-placement": true,
     },
     paint: {
-      "text-color": "#0369a1",
-      "text-halo-color": "#ffffff",
+      "text-color": labelColor,
+      "text-halo-color": labelHalo,
       "text-halo-width": 3,
       "text-halo-blur": 0.5,
     },
@@ -356,7 +366,8 @@ function focusBarangay(
   map: MapLibreMap,
   boundary: BoundaryFeature,
   svg: SVGSVGElement | null,
-  feature: BarangayFeature
+  feature: BarangayFeature,
+  darkMode = false
 ) {
   const coordinates: number[][] = [];
   collectCoordinates(feature.geometry.coordinates, coordinates);
@@ -373,7 +384,7 @@ function focusBarangay(
       geometry: { type: "Point", coordinates: top },
     } as any);
   } catch {}
-  drawMunicipalityMask(map, boundary, svg, feature);
+  drawMunicipalityMask(map, boundary, svg, feature, darkMode);
   const selectedBounds = coordinates.reduce(
     (box, coord) => box.extend(coord as [number, number]),
     new maplibregl.LngLatBounds(coordinates[0] as [number, number], coordinates[0] as [number, number])
@@ -445,8 +456,41 @@ function createStreetMapStyle(): maplibregl.StyleSpecification {
       },
     },
     layers: [
-      { id: "map-background", type: "background", paint: { "background-color": "#f8fafc" } },
-      { id: "openstreetmap", type: "raster", source: "openstreetmap", minzoom: 0, maxzoom: 20, paint: { "raster-opacity": 0.95, "raster-fade-duration": 0 } },
+      { id: "map-background", type: "background", paint: { "background-color": "#ffffff" } },
+      {
+        id: "openstreetmap",
+        type: "raster",
+        source: "openstreetmap",
+        minzoom: 0,
+        maxzoom: 20,
+        paint: { "raster-opacity": 0.95, "raster-fade-duration": 0 },
+      },
+    ],
+  };
+}
+
+function createDarkMapStyle(): maplibregl.StyleSpecification {
+  return {
+    version: 8,
+    sources: {
+      cartoDark: {
+        type: "raster",
+        tiles: ["https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png"],
+        tileSize: 256,
+        attribution: '© <a href="https://carto.com/" target="_blank">CARTO</a> © OpenStreetMap',
+        maxzoom: 19,
+      },
+    },
+    layers: [
+      { id: "map-background", type: "background", paint: { "background-color": "#0f1419" } },
+      {
+        id: "cartoDark",
+        type: "raster",
+        source: "cartoDark",
+        minzoom: 0,
+        maxzoom: 20,
+        paint: { "raster-opacity": 0.92, "raster-fade-duration": 0 },
+      },
     ],
   };
 }
@@ -470,8 +514,14 @@ function drawMunicipalityMask(
   map: MapLibreMap,
   feature: BoundaryFeature,
   svg: SVGSVGElement | null,
-  selected: BarangayFeature | null = null
+  selected: BarangayFeature | null = null,
+  darkMode = false
 ) {
+  const boundaryStroke = darkMode ? "#f5f5f5" : "#111111";
+  const selectionFill = darkMode ? "#d4d4d4" : "#111111";
+  const selectionStroke = darkMode ? "#ffffff" : "#111111";
+  const labelFill = darkMode ? "#f8fafc" : "#111111";
+  const labelStroke = darkMode ? "#0f172a" : "#fff";
   if (!svg) return;
   const canvas = map.getCanvas(),
     width = canvas.clientWidth,
@@ -492,16 +542,16 @@ function drawMunicipalityMask(
   const municipal = project(feature.geometry.coordinates);
   const selection = selected ? project(selected.geometry.coordinates) : "";
   if (!selected) {
-    svg.innerHTML = `<path d="${municipal}" fill="none" stroke="#b5122b" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+    svg.innerHTML = `<path d="${municipal}" fill="none" stroke="${boundaryStroke}" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
     return;
   }
   const coordinates: number[][] = [];
   collectCoordinates(selected.geometry.coordinates, coordinates);
   const north = coordinates.reduce((highest, coordinate) => (coordinate[1] > highest[1] ? coordinate : highest), coordinates[0]);
   const label = map.project(north as [number, number]);
-  svg.innerHTML = `<path d="${selection}" fill="#b5122b" fill-opacity=".45" stroke="#850e21" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><text x="${label.x.toFixed(
+  svg.innerHTML = `<path d="${selection}" fill="${selectionFill}" fill-opacity=".45" stroke="${selectionStroke}" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><text x="${label.x.toFixed(
     1
-  )}" y="${Math.max(22, label.y - 12).toFixed(1)}" text-anchor="middle" fill="#850e21" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">${escapeHtml(
+  )}" y="${Math.max(22, label.y - 12).toFixed(1)}" text-anchor="middle" fill="${labelFill}" stroke="${labelStroke}" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">${escapeHtml(
     selected.properties.name
   )}</text>`;
 }

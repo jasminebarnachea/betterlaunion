@@ -2,10 +2,10 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
-import { portalResourceHref, portalSections, serviceCategories } from "@/data/public-portal";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { portalResourceHref, portalSections } from "@/data/public-portal";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { ArrowDown01Icon, ArrowRight01Icon, Menu01Icon } from "@hugeicons/core-free-icons";
 
 type MegaItem = { title: string; href: string; tag?: string };
 type MegaPanel = {
@@ -38,13 +38,16 @@ const governmentProfileRoutes:Record<string,string>={
 const panels: MegaPanel[] = [
   {
     label: "Services",
-    href: "/services",
-    eyebrow: section("services").eyebrow,
-    description: section("services").description,
-    items: serviceCategories.map((category) => ({
-      title: category.name,
-      href: `/services?category=${category.slug}`,
-    })),
+    href: "/#services",
+    eyebrow: "Verified public directory",
+    description: "Direct access to provincial offices, hospitals, local governments, public records, and official contacts.",
+    items: [
+      {title:"Provincial Departments",href:"/official-directory/departments",tag:"Official directory"},
+      {title:"Provincial Hospitals",href:"/official-directory/hospitals",tag:"Health network"},
+      {title:"City & Municipalities",href:"/official-directory/local-governments",tag:"Local government"},
+      {title:"Knowledge Resources Hub",href:"/official-directory/resources",tag:"Public records"},
+      {title:"Provincial Contact Directory",href:"/official-directory/contacts",tag:"Public contact"},
+    ],
   },
   {
     label: "Government",
@@ -54,17 +57,6 @@ const panels: MegaPanel[] = [
     items: section("government").links.map((link) => ({
       title: link.title,
       href: governmentProfileRoutes[link.title] || "/government",
-      tag: link.tag,
-    })),
-  },
-  {
-    label: "Statistics",
-    href: "/statistics",
-    eyebrow: section("statistics").eyebrow,
-    description: section("statistics").description,
-    items: section("statistics").links.map((link) => ({
-      title: link.title,
-      href: portalResourceHref("statistics", link),
       tag: link.tag,
     })),
   },
@@ -95,9 +87,27 @@ const panels: MegaPanel[] = [
 export function MegaNav() {
   const [open, setOpen] = useState<number | null>(null);
   const [hovered, setHovered] = useState<number | null>(null);
+  const [isExpanded, setExpanded] = useState(true);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastScrollY = useRef(0);
+  const collapsedAt = useRef(0);
+  const {scrollY}=useScroll();
+
+  useMotionValueEvent(scrollY,"change",(latest)=>{
+    const previous=lastScrollY.current;
+    if(isExpanded&&latest>previous&&latest>150){
+      setExpanded(false);
+      setOpen(null);
+      setHovered(null);
+      collapsedAt.current=latest;
+    }else if(!isExpanded&&latest<previous&&collapsedAt.current-latest>80){
+      setExpanded(true);
+    }
+    lastScrollY.current=latest;
+  });
 
   const show = (index: number) => {
+    if(!isExpanded)return;
     if (closeTimer.current) clearTimeout(closeTimer.current);
     setOpen(index);
     setHovered(index);
@@ -114,36 +124,24 @@ export function MegaNav() {
   const active = open !== null ? panels[open] : null;
 
   return (
-    <nav className="mega-nav-minimal" onMouseLeave={scheduleClose}>
-      <div className="mega-nav-row">
-        <Link href="/#municipalities" className="mega-nav-item" onMouseEnter={scheduleClose}>
-          Municipalities
-        </Link>
-        {panels.map((panel, index) => (
-          <Link
-            href={panel.href}
-            key={panel.label}
-            className={`mega-nav-item ${open === index ? "active" : ""}`}
-            onMouseEnter={() => show(index)}
-            onFocus={() => show(index)}
-          >
-            {panel.label}
-            {hovered === index && (
-              <motion.span
-                className="mega-nav-pill-active"
-                layoutId="mega-nav-pill-active"
-                transition={{ type: "spring", stiffness: 450, damping: 35 }}
-              />
-            )}
-          </Link>
-        ))}
-        <Link href="/map" className="mega-nav-item map-pill-item" onMouseEnter={scheduleClose}>
-          3D Map
-        </Link>
-      </div>
+    <motion.nav className={`mega-nav-minimal ${isExpanded?"expanded":"collapsed"}`} onMouseLeave={scheduleClose} initial={{y:-22,opacity:0}} animate={{y:0,opacity:1}} transition={{duration:.45,ease:[.16,1,.3,1]}}>
+      <motion.div className="mega-nav-row" layout transition={{type:"spring",stiffness:320,damping:28}}>
+        <AnimatePresence initial={false} mode="popLayout">
+          {isExpanded?<motion.div className="mega-nav-expanded-content" key="expanded" initial={{opacity:0,scale:.97}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:.96}} transition={{duration:.18}}>
+            <Link href="/#municipalities" className="mega-nav-item" onMouseEnter={scheduleClose}>Municipalities</Link>
+            {panels.map((panel, index) => (
+              <Link href={panel.href} key={panel.label} className={`mega-nav-item ${open === index ? "active" : ""}`} onMouseEnter={() => show(index)} onFocus={() => show(index)}>
+                {panel.label}
+                <HugeiconsIcon icon={ArrowDown01Icon} className="mega-nav-chevron" />
+                {hovered === index && <motion.span className="mega-nav-pill-active" layoutId="mega-nav-pill-active" transition={{type:"spring",stiffness:450,damping:35}}/>}
+              </Link>
+            ))}
+          </motion.div>:<motion.button key="collapsed" type="button" className="mega-nav-expand-button" aria-label="Expand navigation" onClick={()=>setExpanded(true)} initial={{opacity:0,rotate:-90,scale:.8}} animate={{opacity:1,rotate:0,scale:1}} exit={{opacity:0,scale:.8}} whileHover={{scale:1.08}} whileTap={{scale:.94}}><HugeiconsIcon icon={Menu01Icon}/></motion.button>}
+        </AnimatePresence>
+      </motion.div>
 
       <AnimatePresence>
-        {active && (
+        {active && isExpanded && (
           <motion.div
             className="mega-nav-panel-card"
             initial={{ opacity: 0, y: -6, scale: 0.99 }}
@@ -158,7 +156,7 @@ export function MegaNav() {
                 <span className="panel-eyebrow">{active.eyebrow}</span>
                 <p className="panel-desc">{active.description}</p>
                 <Link href={active.href} className="panel-view-all">
-                  All {active.label.toLowerCase()} <HugeiconsIcon icon={ArrowRight01Icon} />
+                  {active.label === "Services" ? "View verified directory" : `All ${active.label.toLowerCase()}`} <HugeiconsIcon icon={ArrowRight01Icon} />
                 </Link>
               </div>
 
@@ -180,7 +178,7 @@ export function MegaNav() {
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </motion.nav>
   );
 }
 

@@ -10,23 +10,18 @@ import {
   Call02Icon,
   ArrowRight01Icon,
   ArrowUpRight01Icon,
-  Layers01Icon,
   Building03Icon,
   File01Icon,
-  Calendar01Icon,
-  Shield01Icon,
-  ChartBarLineIcon,
   GlobalIcon,
-  Briefcase01Icon,
   Hospital01Icon,
-  CheckmarkBadge01Icon,
 } from "@hugeicons/core-free-icons";
 
 import { municipalities, type Municipality } from "@/data/municipalities";
-import { provincialOfficials, representatives } from "@/data/provincial-content";
+import { latestProvincialNews, provincialOfficials, representatives } from "@/data/provincial-content";
 import { BrandMark } from "./BrandMark";
 import { MegaNav } from "./MegaNav";
 import { ModernSearchBar } from "./ModernSearchBar";
+import {CurrencySwapCard} from "./CurrencySwapCard";
 
 const Province3DMap = dynamic(
   () => import("./Province3DMap").then((module) => module.Province3DMap),
@@ -73,15 +68,6 @@ export function MunicipalityExplorer() {
         <div className="header-container">
           <BrandMark href="/" />
           <MegaNav />
-          <div className="header-actions">
-            <Link className="action-btn-map" href="/map">
-              <HugeiconsIcon icon={Layers01Icon} />
-              <span>3D Map</span>
-            </Link>
-            <a className="action-btn-emergency" href="tel:911" title="Emergency Call 911">
-              911
-            </a>
-          </div>
         </div>
       </header>
 
@@ -96,12 +82,12 @@ export function MunicipalityExplorer() {
             </div>
 
             <h1 className="hero-headline">
-              Welcome to<br />
-              Better La Union.
+              La Union,<br />
+              open to everyone.
             </h1>
 
             <p className="hero-subheadline">
-              Explore open datasets, 3D interactive boundaries, public services, verified budgets, and civic leadership across all 20 local government units and 576 barangays.
+              Find verified provincial information, public services, local budgets, government offices, and community records from all 20 local government units and 576 barangays.
             </p>
 
             {/* 21st.dev Style Search Bar */}
@@ -125,11 +111,6 @@ export function MunicipalityExplorer() {
                 <strong>576</strong>
                 <span>Mapped Barangays</span>
               </div>
-              <div className="hero-stat-divider" />
-              <div className="hero-stat-item">
-                <strong>1,493 km²</strong>
-                <span>Agri-Coastal Land</span>
-              </div>
             </div>
           </div>
 
@@ -144,6 +125,8 @@ export function MunicipalityExplorer() {
           </div>
         </div>
       </section>
+
+      <CurrencySwapCard />
 
       {/* 3. 20 LGUs Municipality Directory Grid */}
       <section id="municipalities" className="elyu-directory-section">
@@ -245,117 +228,25 @@ export function MunicipalityExplorer() {
         </div>
 
         <div className="services-feature-grid">
-          <Link href="/services?category=certificates-vital-records" className="service-feature-card">
-            <div className="service-card-icon-slot">
-              <HugeiconsIcon icon={File01Icon} />
+          {[
+            {eyebrow:"Citizen services",title:"Services",description:"Provincial frontline services, requirements, fees, processing times, and Citizen’s Charter steps.",facts:[],route:"/official-directory/services",icon:File01Icon},
+            {eyebrow:"Official directory",title:"Provincial Departments",description:"Provincial offices organized under the government’s published operating structure.",facts:[],route:"/official-directory/departments",icon:Building03Icon},
+            {eyebrow:"Health network",title:"Provincial Hospitals",description:"Official provincial hospital directory and telephone contacts.",facts:[],route:"/official-directory/hospitals",icon:Hospital01Icon},
+            {eyebrow:"Local government",title:"City & Municipalities",description:"Official local-government coverage confirmed by the PSA PSGC.",facts:[],route:"/official-directory/local-governments",icon:GlobalIcon},
+            {eyebrow:"Public records",title:"Knowledge Resources Hub",description:"Published provincial documents grouped by the official resource hub.",facts:[],route:"/official-directory/resources",icon:File01Icon},
+            {eyebrow:"Public contact",title:"Provincial Contact Directory",description:"Official Provincial Capitol and emergency contact information.",facts:[],route:"/official-directory/contacts",icon:Call02Icon},
+            {eyebrow:"Fiscal transparency",title:"Provincial Budget Records",description:"Annual Budget, Local Expenditure Program, and Special Education Fund records published by the Province of La Union.",facts:[],route:"/transparency?resource=annual-budget-local-expenditure-program",icon:File01Icon},
+          ].map((source)=><Link href={source.route} className="service-feature-card service-source-link" key={source.title}>
+            <div className="service-source-trigger">
+              <div className="service-card-icon-slot"><HugeiconsIcon icon={source.icon}/></div>
+              <div className="service-card-content">
+                <span className="service-eyebrow">{source.eyebrow}</span>
+                <h3 className="service-title">{source.title}</h3>
+                <p className="service-desc">{source.description}</p>
+              </div>
+              <span className="service-source-chevron" aria-hidden="true">→</span>
             </div>
-            <div className="service-card-content">
-              <span className="service-eyebrow">Vital Records</span>
-              <h3 className="service-title">Certificates &amp; Registries</h3>
-              <p className="service-desc">
-                Local civil registry copies, certified tax declarations, real-property ownership assessment records.
-              </p>
-            </div>
-            <span className="service-card-action">
-              Browse Service Guidelines <HugeiconsIcon icon={ArrowRight01Icon} />
-            </span>
-          </Link>
-
-          <Link href="/services?category=business-trade-investment" className="service-feature-card">
-            <div className="service-card-icon-slot">
-              <HugeiconsIcon icon={Briefcase01Icon} />
-            </div>
-            <div className="service-card-content">
-              <span className="service-eyebrow">Commerce</span>
-              <h3 className="service-title">Business &amp; Investments</h3>
-              <p className="service-desc">
-                Business permit processing (BPLO), Invest La Union investor assistance, and tourism enterprise accreditation.
-              </p>
-            </div>
-            <span className="service-card-action">
-              Browse Service Guidelines <HugeiconsIcon icon={ArrowRight01Icon} />
-            </span>
-          </Link>
-
-          <Link href="/services?category=health-wellness" className="service-feature-card">
-            <div className="service-card-icon-slot">
-              <HugeiconsIcon icon={Hospital01Icon} />
-            </div>
-            <div className="service-card-content">
-              <span className="service-eyebrow">Healthcare</span>
-              <h3 className="service-title">Hospitals &amp; Medical Network</h3>
-              <p className="service-desc">
-                La Union Medical Center (LUMC) &amp; 5 district hospitals admission, laboratory diagnostics, and universal health care.
-              </p>
-            </div>
-            <span className="service-card-action">
-              Browse Service Guidelines <HugeiconsIcon icon={ArrowRight01Icon} />
-            </span>
-          </Link>
-
-          <Link href="/services?category=social-services-assistance" className="service-feature-card">
-            <div className="service-card-icon-slot">
-              <HugeiconsIcon icon={Shield01Icon} />
-            </div>
-            <div className="service-card-content">
-              <span className="service-eyebrow">Social Welfare</span>
-              <h3 className="service-title">Crisis Assistance &amp; AICS</h3>
-              <p className="service-desc">
-                Provincial financial aid for medical, burial, and crisis distress, plus senior citizen &amp; PWD welfare.
-              </p>
-            </div>
-            <span className="service-card-action">
-              Browse Service Guidelines <HugeiconsIcon icon={ArrowRight01Icon} />
-            </span>
-          </Link>
-
-          <Link href="/services?category=agriculture-economic-development" className="service-feature-card">
-            <div className="service-card-icon-slot">
-              <HugeiconsIcon icon={GlobalIcon} />
-            </div>
-            <div className="service-card-content">
-              <span className="service-eyebrow">Agriculture</span>
-              <h3 className="service-title">Agri-Fishery Support</h3>
-              <p className="service-desc">
-                Farmer RSBSA registry, seed and fertilizer dispersal, machinery assistance, and veterinary livestock vaccination.
-              </p>
-            </div>
-            <span className="service-card-action">
-              Browse Service Guidelines <HugeiconsIcon icon={ArrowRight01Icon} />
-            </span>
-          </Link>
-
-          <Link href="/transparency" className="service-feature-card">
-            <div className="service-card-icon-slot">
-              <HugeiconsIcon icon={ChartBarLineIcon} />
-            </div>
-            <div className="service-card-content">
-              <span className="service-eyebrow">Transparency</span>
-              <h3 className="service-title">Budgets &amp; Disclosures</h3>
-              <p className="service-desc">
-                Annual budgets, Local Expenditure Program, procurement plans (APP), and Sangguniang Panlalawigan ordinances.
-              </p>
-            </div>
-            <span className="service-card-action">
-              Browse Service Guidelines <HugeiconsIcon icon={ArrowRight01Icon} />
-            </span>
-          </Link>
-
-          <Link href="/government" className="service-feature-card service-feature-leadership">
-            <div className="service-card-icon-slot">
-              <HugeiconsIcon icon={Building03Icon} />
-            </div>
-            <div className="service-card-content">
-              <span className="service-eyebrow">Provincial Leadership</span>
-              <h3 className="service-title">Leadership &amp; Operating Structure</h3>
-              <p className="service-desc">
-                Governor, Vice Governor, congressional representatives, Sangguniang Panlalawigan, and the five provincial operating sectors.
-              </p>
-            </div>
-            <span className="service-card-action">
-              Open Government Directory <HugeiconsIcon icon={ArrowRight01Icon} />
-            </span>
-          </Link>
+          </Link>)}
         </div>
       </section>
 
@@ -386,24 +277,9 @@ export function MunicipalityExplorer() {
             <small className="fact-note">Across 20 LGUs</small>
           </div>
           <div className="fact-data-card">
-            <strong className="fact-value">551 / km²</strong>
-            <span className="fact-label">Population Density</span>
-            <small className="fact-note">High Coastal Concentration</small>
-          </div>
-          <div className="fact-data-card">
-            <strong className="fact-value">#7</strong>
-            <span className="fact-label">CMCI Competitiveness</span>
-            <small className="fact-note">#1 in Northern Luzon</small>
-          </div>
-          <div className="fact-data-card">
-            <strong className="fact-value">₱4.604 B</strong>
-            <span className="fact-label">Annual General Fund</span>
-            <small className="fact-note">CY 2026 Appropriations</small>
-          </div>
-          <div className="fact-data-card">
-            <strong className="fact-value">166 km</strong>
-            <span className="fact-label">Coastline Length</span>
-            <small className="fact-note">West Philippine Sea</small>
+            <strong className="fact-value">2</strong>
+            <span className="fact-label">Legislative Districts</span>
+            <small className="fact-note">PSA PSGC</small>
           </div>
           <div className="fact-data-card">
             <strong className="fact-value">6</strong>
@@ -437,7 +313,7 @@ export function MunicipalityExplorer() {
                 <p className="official-quote-brief">&ldquo;Basic service before anything; unity; responsive public governance.&rdquo;</p>
                 <div className="official-meta-pills-row">
                   <span className="official-tenure-pill">
-                    <HugeiconsIcon icon={CheckmarkBadge01Icon} /> {governor.votes?.toLocaleString()} Votes (COMELEC)
+                    Current provincial administration
                   </span>
                   <Link href={`/government/${governor.slug}`} className="official-profile-link">
                     Executive Profile <HugeiconsIcon icon={ArrowRight01Icon} />
@@ -466,7 +342,7 @@ export function MunicipalityExplorer() {
                 <strong className="official-role-title">{viceGovernor.role} · Sangguniang Panlalawigan</strong>
                 <div className="official-meta-pills-row">
                   <span className="official-tenure-pill">
-                    <HugeiconsIcon icon={CheckmarkBadge01Icon} /> {viceGovernor.votes?.toLocaleString()} Votes
+                    Current provincial administration
                   </span>
                   <Link href={`/government/${viceGovernor.slug}`} className="official-profile-link">
                     Official Profile <HugeiconsIcon icon={ArrowRight01Icon} />
@@ -500,7 +376,7 @@ export function MunicipalityExplorer() {
                     <h4 className="cong-full-name">{rep.name}</h4>
                     <p className="cong-detail-text">{rep.detail}</p>
                     <div className="cong-card-footer">
-                      <span className="cong-vote-text"><HugeiconsIcon icon={CheckmarkBadge01Icon} /> {rep.votes?.toLocaleString()} Votes</span>
+                      <span className="cong-vote-text">20th Congress</span>
                       <Link href={`/government/${rep.slug}`} className="cong-link-action">
                         Profile →
                       </Link>
@@ -528,180 +404,25 @@ export function MunicipalityExplorer() {
             ))}
           </div>
         </div>
-
-        {/* Operating Clusters */}
-        <div className="operating-clusters-grid">
-          <div className="cluster-item-card">
-            <h4>Infrastructure &amp; Land</h4>
-            <p>Provincial Engineering, Assessor, Planning &amp; Development, ICT Unit.</p>
-          </div>
-          <div className="cluster-item-card">
-            <h4>Economic Development</h4>
-            <p>Agriculture, Veterinary, Tourism, Investment &amp; Enterprise Promotions.</p>
-          </div>
-          <div className="cluster-item-card">
-            <h4>Social Services &amp; Health</h4>
-            <p>Provincial Health Office, LUMC, 5 District Hospitals, Social Welfare (PSWDO).</p>
-          </div>
-          <div className="cluster-item-card">
-            <h4>Environment &amp; Resilience</h4>
-            <p>Environment &amp; Natural Resources (PGENRO), Disaster Risk Reduction (PDRRMO).</p>
-          </div>
-        </div>
       </section>
 
       {/* 7. Transparency & Budget Library */}
       <section id="budget" className="elyu-budget-section">
-        <div className="section-header-block">
-          <span className="section-badge">Transparency</span>
-          <h2 className="section-title">Open Budget &amp; Public Records</h2>
-          <p className="section-description">
-            Published General Fund, Local Expenditure Program, and Annual Investment Program documents for public auditing.
-          </p>
-        </div>
-
-        <div className="budget-table-card">
-          <div className="data-table-container">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Public Document / Ordinance</th>
-                  <th>Fiscal Year</th>
-                  <th>Classification</th>
-                  <th>Published Status</th>
-                  <th className="align-right">Appropriated Outlay</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <Link href="/transparency" className="table-doc-link">
-                      <HugeiconsIcon icon={File01Icon} /> Annual Budget / Appropriation Ordinance (General Fund)
-                    </Link>
-                  </td>
-                  <td>CY 2026</td>
-                  <td>General Fund</td>
-                  <td>
-                    <span className="data-table-badge data-table-badge-success">
-                      <span className="data-table-badge-dot" /> Enacted
-                    </span>
-                  </td>
-                  <td className="align-right cell-strong">₱4,604,812,000.00</td>
-                </tr>
-                <tr>
-                  <td>
-                    <Link href="/transparency" className="table-doc-link">
-                      <HugeiconsIcon icon={File01Icon} /> Local Economic Enterprise (LUMC &amp; District Hospitals)
-                    </Link>
-                  </td>
-                  <td>CY 2026</td>
-                  <td>Special Account</td>
-                  <td>
-                    <span className="data-table-badge data-table-badge-success">
-                      <span className="data-table-badge-dot" /> Enacted
-                    </span>
-                  </td>
-                  <td className="align-right cell-strong">₱390,540,000.00</td>
-                </tr>
-                <tr>
-                  <td>
-                    <Link href="/transparency" className="table-doc-link">
-                      <HugeiconsIcon icon={File01Icon} /> 20% Component LGU Development Fund
-                    </Link>
-                  </td>
-                  <td>CY 2026</td>
-                  <td>Capital Outlay</td>
-                  <td>
-                    <span className="data-table-badge data-table-badge-success">
-                      <span className="data-table-badge-dot" /> Allocated
-                    </span>
-                  </td>
-                  <td className="align-right cell-strong">₱920,962,400.00</td>
-                </tr>
-                <tr>
-                  <td>
-                    <Link href="/transparency" className="table-doc-link">
-                      <HugeiconsIcon icon={File01Icon} /> Annual Procurement Plan (APP)
-                    </Link>
-                  </td>
-                  <td>FY 2026</td>
-                  <td>Civil &amp; Goods</td>
-                  <td>
-                    <span className="data-table-badge data-table-badge-success">
-                      <span className="data-table-badge-dot" /> BAC Approved
-                    </span>
-                  </td>
-                  <td className="align-right cell-strong">₱1,372,400,000.00</td>
-                </tr>
-              </tbody>
-            </table>
+        <aside className="home-latest-news" aria-labelledby="latest-news-heading">
+          <header>
+            <div><span>Latest public information</span><h3 id="latest-news-heading">News from the province</h3></div>
+            <a href="https://launion.gov.ph/current-news/" target="_blank" rel="noreferrer">View all news <HugeiconsIcon icon={ArrowUpRight01Icon}/></a>
+          </header>
+          <div className="home-latest-news-grid">
+            {latestProvincialNews.map((story,index)=><a href={story.url} target="_blank" rel="noreferrer" key={story.title}>
+              <span>{String(index+1).padStart(2,"0")}</span>
+              <time>{story.date}</time>
+              <h4>{story.title}</h4>
+              <p>{story.excerpt}</p>
+              <b>Read official update ↗</b>
+            </a>)}
           </div>
-        </div>
-      </section>
-
-      {/* 8. Culture & Events */}
-      <section id="events" className="elyu-events-section">
-        <div className="section-header-block">
-          <span className="section-badge">Calendar</span>
-          <h2 className="section-title">Festivals &amp; Provincial Events</h2>
-          <p className="section-description">
-            Key annual cultural gatherings, surfing championships, and municipal foundation celebrations across La Union.
-          </p>
-        </div>
-
-        <div className="events-cards-grid">
-          <article className="event-card-minimal">
-            <div className="event-date-badge">
-              <span className="event-month">MAR</span>
-              <strong className="event-day">02</strong>
-            </div>
-            <div className="event-details">
-              <span className="event-tag">Provincial Holiday</span>
-              <h3 className="event-title">La Union Foundation Anniversary</h3>
-              <p className="event-place">Provincial Capitol, San Fernando City</p>
-            </div>
-            <HugeiconsIcon icon={Calendar01Icon} className="event-arrow" />
-          </article>
-
-          <article className="event-card-minimal">
-            <div className="event-date-badge">
-              <span className="event-month">OCT</span>
-              <strong className="event-day">28</strong>
-            </div>
-            <div className="event-details">
-              <span className="event-tag">Sports &amp; Tourism</span>
-              <h3 className="event-title">La Union Surfing Break</h3>
-              <p className="event-place">Urbiztondo Beach, San Juan</p>
-            </div>
-            <HugeiconsIcon icon={Calendar01Icon} className="event-arrow" />
-          </article>
-
-          <article className="event-card-minimal">
-            <div className="event-date-badge">
-              <span className="event-month">JAN</span>
-              <strong className="event-day">20</strong>
-            </div>
-            <div className="event-details">
-              <span className="event-tag">World Surf League</span>
-              <h3 className="event-title">WSL Qualifying Series &amp; Longboard</h3>
-              <p className="event-place">San Juan Coastline</p>
-            </div>
-            <HugeiconsIcon icon={Calendar01Icon} className="event-arrow" />
-          </article>
-
-          <article className="event-card-minimal">
-            <div className="event-date-badge">
-              <span className="event-month">AUG</span>
-              <strong className="event-day">19</strong>
-            </div>
-            <div className="event-details">
-              <span className="event-tag">Heritage &amp; Faith</span>
-              <h3 className="event-title">Sanglad Festival &amp; Fluvial</h3>
-              <p className="event-place">Santo Tomas Coastal Shrine</p>
-            </div>
-            <HugeiconsIcon icon={Calendar01Icon} className="event-arrow" />
-          </article>
-        </div>
+        </aside>
       </section>
 
       {/* 9. Emergency Hotlines (LIGHT/CLEAN - NO BLACK CARDS) */}
@@ -739,14 +460,14 @@ export function MunicipalityExplorer() {
             <span className="hotline-call-btn">Call Dispatch</span>
           </a>
 
-          <a href="tel:0728886906" className="hotline-card">
+          <a href="tel:0722425550" className="hotline-card">
             <div className="hotline-icon-slot">
               <HugeiconsIcon icon={Building03Icon} />
             </div>
             <div className="hotline-info">
               <small>Provincial Capitol Trunkline</small>
-              <strong>(072) 888-6906</strong>
-              <span>Public Assistance &amp; Governor's Office</span>
+              <strong>(072) 242-5550</strong>
+              <span>Provincial Government Contact Desk</span>
             </div>
             <span className="hotline-call-btn">Call Desk</span>
           </a>
@@ -775,7 +496,7 @@ export function MunicipalityExplorer() {
               <Link href="/transparency">Budget &amp; Transparency</Link>
               <Link href="/statistics">Data Hub</Link>
               <Link href="/government">Leadership</Link>
-              <Link href="/map">3D Map</Link>
+              <Link href="/map">Province Map</Link>
               <Link href="/history">History</Link>
             </div>
           </div>

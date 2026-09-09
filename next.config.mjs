@@ -1,6 +1,7 @@
 export default function nextConfig(){
  return {
   outputFileTracingRoot:process.cwd(),
+  allowedDevOrigins:["192.168.100.66"],
   images:{
    remotePatterns:[
     {protocol:"https",hostname:"launion.gov.ph"},

@@ -7,22 +7,20 @@ import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowLeft01Icon,
-  ArrowRight01Icon,
-  ArrowUpRight01Icon,
+  ArrowDown01Icon,
   Building03Icon,
   Call02Icon,
-  CheckmarkBadge01Icon,
   CloudIcon,
-  Comment01Icon,
   DropletIcon,
   Location01Icon,
   WindPowerIcon,
 } from "@hugeicons/core-free-icons";
 import { BrandMark } from "@/components/BrandMark";
+import { MegaNav } from "@/components/MegaNav";
 import { MunicipalHistoryTimeline } from "@/components/MunicipalHistoryTimeline";
-import { SuggestionModal } from "@/components/SuggestionModal";
-import { municipalityFeatures, MunicipalityFeature } from "@/data/municipalities";
+import { municipalityFeatures } from "@/data/municipalities";
 import { municipalProfileFallbacks } from "@/data/municipal-profile-fallbacks";
+import { governmentUrl } from "@/data/municipal-officials";
 import municipalCache from "@/data/municipal-cache.json";
 
 const ModernPlacesMap = dynamic(
@@ -57,6 +55,16 @@ type Place = {
   lat?: number;
   lng?: number;
   mapsUrl: string;
+};
+
+const officialAttractionFallbacks: Record<string, Place[]> = {
+  agoo: [
+    {id:"agoo-basilica",name:"Basilica Minore of Our Lady of Charity",address:"Town Proper, Agoo, La Union",mapsUrl:"https://www.openstreetmap.org/search?query=Basilica%20Minore%20of%20Our%20Lady%20of%20Charity%2C%20Agoo%2C%20La%20Union"},
+    {id:"agoo-eco-fun-world",name:"Agoo Eco-Fun World",address:"Barangay Sta. Rita, Agoo, La Union",mapsUrl:"https://www.openstreetmap.org/search?query=Agoo%20Eco-Fun%20World%2C%20Agoo%2C%20La%20Union"},
+    {id:"agoo-museo-iloko",name:"Museo de Iloko",address:"Town Proper, MacArthur Highway, Agoo, La Union",mapsUrl:"https://www.openstreetmap.org/search?query=Museo%20de%20Iloko%2C%20Agoo%2C%20La%20Union"},
+    {id:"agoo-lourdes-grotto",name:"Our Lady of Lourdes Grotto",address:"San Antonio, Agoo, La Union",mapsUrl:"https://www.openstreetmap.org/search?query=Our%20Lady%20of%20Lourdes%20Grotto%2C%20Agoo%2C%20La%20Union"},
+    {id:"agoo-eagle-north",name:"Eagle of the North Park",address:"San Agustin East, Agoo, La Union",mapsUrl:"https://www.openstreetmap.org/search?query=Eagle%20of%20the%20North%20Park%2C%20Agoo%2C%20La%20Union"},
+  ],
 };
 
 const cachedMunicipalities: Record<string, MunicipalProfileData> = municipalCache as Record<string, MunicipalProfileData>;
@@ -225,74 +233,29 @@ const departmentProcedures: Record<string, {
   },
 };
 
-const knownPlaces: Record<string, string[]> = {
-  agoo: ["Basilica Minore of Our Lady of Charity", "Agoo–Damortis Protected Seascape", "Museo de Iloko"],
-  aringay: ["Centennial Tunnel", "Aringay River Scenic Corridor", "San Lucy Parish Church"],
-  bacnotan: ["Baroro River", "Bacnotan Surfing Beach", "Centennial Tree"],
-  bagulin: ["Loslosi Falls", "Kudal View Deck", "Bagulin Mountain Trails"],
-  balaoan: ["Immuki Island", "Darigayos Beach", "St. Nicholas of Tolentino Church"],
-  bangar: ["Saint Christopher Parish", "Abel Weaving Communities", "Bangar River"],
-  bauang: ["Bauang Grape Farms", "Bakawan Eco-Tourism Park", "Sts. Peter and Paul Parish"],
-  burgos: ["Bolikewkew Rice Terraces", "Burgos Broom-Making Communities", "Daang Katutubo"],
-  caba: ["San Carlos Beach", "Diego Silang Monument", "Wenceslao Centennial Tree"],
-  luna: ["Baluarte Watch Tower", "Namacpacan Church", "Bahía de Luna Pebble Beach"],
-  naguilian: ["Basi Wine Heritage", "Balay Anito Falls", "Naguilian Town Plaza"],
-  pugo: ["Tapuakan River", "Pugo Adventure Park", "Marcos Highway Viewpoints"],
-  rosario: ["Rosario Nature Park", "La Union–Pangasinan Boundary Arch", "Camp One"],
-  "san-fernando-city": ["Ma-Cho Temple", "Pindangan Ruins", "La Union Botanical Garden", "Poro Point Lighthouse"],
-  "san-gabriel": ["Tangadan Falls", "Duplas River", "San Gabriel Mountain Trails"],
-  "san-juan": ["Urbiztondo Surfing Beach", "San Juan Point Break", "Candaroma Hidden Spring"],
-  santol: ["Simminublan Falls", "Bantay Pokles", "Santol Mountain Viewpoints"],
-  "santo-tomas": ["Nuestra Señora Virgen del Mar Cautiva Shrine", "Damortis Dried Fish Stalls", "Ubagan Spring"],
-  sudipen: ["Up-Uplas Spring", "Amburayan River", "Sudipen Town Plaza"],
-  tubao: ["St. Isidore the Farmer Parish Church", "Lang-ay Falls", "Green Corn Plantations"],
-};
-
 const municipalPhones: Record<string, string> = {
-  agoo: "(072) 682-1234",
-  aringay: "(072) 607-0012",
-  bacnotan: "(072) 242-5001",
-  bagulin: "(072) 687-0001",
-  balaoan: "(072) 607-0021",
-  bangar: "(072) 607-1045",
-  bauang: "(072) 607-5500",
-  burgos: "(072) 687-1023",
-  caba: "(072) 682-0199",
-  luna: "(072) 607-2011",
-  naguilian: "(072) 609-1002",
-  pugo: "(072) 687-2005",
-  rosario: "(072) 712-0034",
-  "san-fernando-city": "(072) 687-8100",
-  "san-gabriel": "(072) 687-9012",
-  "san-juan": "(072) 242-5555",
-  santol: "(072) 687-3001",
-  "santo-tomas": "(072) 712-1011",
-  sudipen: "(072) 607-4001",
-  tubao: "(072) 687-4015",
+  agoo: "(072) 607-2184 / 521-2093",
+  aringay: "(072) 607-1986",
+  bacnotan: "(072) 607-4261 / 607-3573",
+  balaoan: "(072) 607-0069",
+  bangar: "(072) 607-2008",
+  bauang: "(072) 705-1102 / 607-1721",
+  caba: "(072) 607-0312",
+  luna: "(072) 794-5020",
+  naguilian: "(072) 609-1266 / 609-1135",
+  pugo: "0920 541 0478",
+  rosario: "(072) 712-0806",
+  "san-fernando-city": "(072) 888-6906",
+  "san-gabriel": "(072) 687-0125 / 687-0015",
+  "san-juan": "(072) 242-5650 / 607-4804",
+  santol: "(072) 603-0154",
+  "santo-tomas": "(072) 603-0589",
+  sudipen: "(072) 607-3088",
 };
 
-const mdrrmoPhones: Record<string, string> = {
-  agoo: "0917-882-4660",
-  aringay: "0920-911-2746",
-  bacnotan: "0998-561-1519",
-  bagulin: "0919-065-3810",
-  balaoan: "0928-500-1122",
-  bangar: "0917-505-1234",
-  bauang: "0917-700-4499",
-  burgos: "0998-555-4321",
-  caba: "0920-900-7811",
-  luna: "0917-890-1212",
-  naguilian: "0919-123-4567",
-  pugo: "0928-333-2211",
-  rosario: "0917-654-3210",
-  "san-fernando-city": "0999-888-7766",
-  "san-gabriel": "0920-111-2233",
-  "san-juan": "0917-999-0011",
-  santol: "0928-777-6655",
-  "santo-tomas": "0917-444-5566",
-  sudipen: "0920-888-9900",
-  tubao: "0998-222-3344",
-};
+const provincialEmergencyPhone = "0998 561 1519";
+
+const phoneHref = (value: string) => `tel:${value.split("/")[0].replace(/\D/g, "")}`;
 
 function initials(name: string): string {
   return name
@@ -308,17 +271,20 @@ function initials(name: string): string {
     .toUpperCase();
 }
 
-export function MunicipalityProfile({ initialSlug }: { initialSlug: string }) {
-  const [selected, setSelected] = useState(initialSlug);
+export function MunicipalityProfile({ slug }: { slug: string }) {
+  const [selected, setSelected] = useState(slug);
   const [places, setPlaces] = useState<Place[]>([]);
   const [, setLoading] = useState(true);
-  const [isSuggestionOpen, setIsSuggestionOpen] = useState(false);
 
   const town = municipalityFeatures.find((m) => m.slug === selected) || municipalityFeatures[0];
 
   const [government, setGovernment] = useState<MunicipalProfileData>(
     cachedMunicipalities[town.slug] || { officials: [], ...municipalProfileFallbacks[town.slug] }
   );
+
+  useEffect(() => {
+    setSelected(slug);
+  }, [slug]);
 
   useEffect(() => {
     let stop = false;
@@ -329,10 +295,14 @@ export function MunicipalityProfile({ initialSlug }: { initialSlug: string }) {
       .then((r) => r.ok ? r.json() : Promise.reject(new Error("Places unavailable")))
       .then((x) => {
         if (stop) return;
-        const live = x.places || [];
-        setPlaces(live.length ? live : fallbackPlaces(town.slug, town.name));
+        const live: Place[] = x.places || [];
+        const official = officialAttractionFallbacks[town.slug] || [];
+        const merged = [...official, ...live].filter(
+          (place, index, list) => list.findIndex((item) => item.name.toLowerCase() === place.name.toLowerCase()) === index
+        );
+        setPlaces(merged);
       })
-      .catch(() => !stop && setPlaces(fallbackPlaces(town.slug, town.name)))
+      .catch(() => !stop && setPlaces(officialAttractionFallbacks[town.slug] || []))
       .finally(() => {
         window.clearTimeout(timeout);
         if (!stop) setLoading(false);
@@ -383,15 +353,7 @@ export function MunicipalityProfile({ initialSlug }: { initialSlug: string }) {
             <BrandMark />
           </div>
 
-          <nav className="profile-jump-links" aria-label="Municipality sections">
-            <a href="#overview">Overview</a>
-            <a href="#map">3D Map</a>
-            <a href="#heritage">Heritage</a>
-            <a href="#officials">Officials</a>
-            <a href="#services">Services</a>
-            <a href="#places">Tourism &amp; Weather</a>
-            <a href="#contacts">Hotlines</a>
-          </nav>
+          <MegaNav />
 
           <div className="profile-nav-actions">
             <select
@@ -407,113 +369,83 @@ export function MunicipalityProfile({ initialSlug }: { initialSlug: string }) {
               ))}
             </select>
 
-            <a
-              className="profile-nav-emergency"
-              href={`tel:${(mdrrmoPhones[town.slug] || "911").replace(/\D/g, "")}`}
-              title="Emergency Call"
-            >
-              911
-            </a>
           </div>
         </div>
       </header>
 
-      {/* 2. Modern 21st.dev Style Hero Section with 3D Accents & Glassmorphism */}
+      {/* 2. Clean hero — headline, tagline, and key facts */}
       <section id="overview" className="profile-hero-modern-container">
-        <div className="profile-hero-card-3d animate-fade-in">
-          <div className="profile-hero-top-row">
-            {/* Breadcrumb Navigation */}
-            <div className="profile-breadcrumb-row">
+        <div className="profile-hero-content-clean">
+          <div className="hero-top-meta-row">
+            <nav className="profile-breadcrumb-row" aria-label="Breadcrumb">
               <Link href="/#municipalities" className="hero-breadcrumb-link">
                 <HugeiconsIcon icon={ArrowLeft01Icon} /> Municipalities of La Union
               </Link>
               <span className="crumb-sep">/</span>
               <span className="crumb-current">{town.name}</span>
-            </div>
-
-            {/* Badges */}
+            </nav>
             <div className="hero-badge-cluster">
               <span className="hero-district-pill">{town.district}</span>
               <span className="hero-class-pill">{town.incomeClass} Class LGU</span>
-              <span className="hero-gis-pill">Verified GIS Boundary</span>
             </div>
           </div>
 
-          {/* Headline & Moniker */}
-          <div className="profile-hero-main-content">
-            <div className="profile-hero-text-side">
-              <span className="hero-eyebrow-tag">Local Government Unit · Province of La Union</span>
+          <div className="hero-main-grid">
+            <article className="hero-headline-block municipality-identity-card">
+              <span className="hero-eyebrow-mono">Local Government Unit · Province of La Union</span>
               <h1 className="hero-town-headline">{town.name}</h1>
               <p className="hero-town-tagline">&ldquo;{town.tagline}&rdquo;</p>
+            </article>
+            <article className="municipality-description-card">
+              <span>Municipality overview</span>
               <p className="hero-town-description">{town.description}</p>
-
-            </div>
-
-            {/* Featured Photo Preview Card */}
-            <div className="profile-hero-photo-side">
-              <div className="hero-photo-card-frame">
-                <Image
-                  src={town.image || "/images/la-union-coast.png"}
-                  alt={`${town.featured} in ${town.name}`}
-                  className="hero-photo-img"
-                  width={900}
-                  height={650}
-                  sizes="(max-width: 760px) 92vw, 40vw"
-                  priority
-                  unoptimized
-                />
-                <div className="hero-photo-caption">
-                  <span className="photo-tag-badge">Iconic Landmark</span>
-                  <strong>{town.featured}</strong>
-                  <small>{town.name}, La Union</small>
-                </div>
-              </div>
-            </div>
+            </article>
           </div>
 
-          {/* Key Facts Metrics Bar */}
-          <div className="profile-hero-metrics-bar">
-            <div className="metric-pill-box">
-              <small>2024 Population</small>
-              <strong>{town.population.toLocaleString()}</strong>
-              <span>Official PSA Census</span>
+          <dl className="profile-hero-metrics-strip">
+            <div className="metric-stat-item">
+              <dt>2024 Population</dt>
+              <dd>{town.population.toLocaleString()}</dd>
+              <span className="metric-stat-note">Official PSA Census</span>
             </div>
-            <div className="metric-pill-box">
-              <small>Income Class</small>
-              <strong>{town.incomeClass} Class</strong>
-              <span>DOF Classification</span>
+            <div className="metric-stat-item">
+              <dt>Income Class</dt>
+              <dd>{town.incomeClass} Class</dd>
+              <span className="metric-stat-note">PSA PSGC Classification</span>
             </div>
-            <div className="metric-pill-box">
-              <small>Total Barangays</small>
-              <strong>{barangayList.length || town.barangayCount} Communities</strong>
-              <span>Verified GIS Mask</span>
+            <div className="metric-stat-item">
+              <dt>Total Barangays</dt>
+              <dd>{barangayList.length || town.barangayCount}</dd>
+              <span className="metric-stat-note">PSA PSGC Count</span>
             </div>
-            <div className="metric-pill-box">
-              <small>Terrain &amp; Landscape</small>
-              <strong className="capitalize">{town.geography}</strong>
-              <span>Geographic Area</span>
+            <div className="metric-stat-item">
+              <dt>Legislative District</dt>
+              <dd>{town.district.replace(" District", "")}</dd>
+              <span className="metric-stat-note">Province of La Union</span>
             </div>
-          </div>
+          </dl>
         </div>
       </section>
 
-      {/* 3. Emergency Fast-Access Banner */}
-      <section className="profile-emergency-banner">
-        <div className="emergency-banner-clean">
-          <div className="emergency-text">
-            <span className="emergency-badge">Emergency Response Directory</span>
-            <h3>Need urgent assistance in {town.name}?</h3>
-            <p>Direct 24/7 lines to {town.name} MDRRMO, PNP Station, and Provincial Rescue.</p>
+      {/* 3. Emergency fast-access strip */}
+      <section className="profile-emergency-strip" aria-labelledby="emergency-strip-heading">
+        <div className="emergency-strip-inner">
+          <div className="emergency-strip-icon" aria-hidden="true">
+            <HugeiconsIcon icon={Call02Icon} />
           </div>
-          <div className="emergency-actions">
+          <div className="emergency-strip-copy">
+            <span className="emergency-strip-label">Emergency Response Directory</span>
+            <h3 id="emergency-strip-heading">Need urgent assistance in {town.name}?</h3>
+            <p>Verified national and Provincial Government of La Union emergency contacts.</p>
+          </div>
+          <div className="emergency-strip-actions">
             <a
-              href={`tel:${(mdrrmoPhones[town.slug] || "911").replace(/\D/g, "")}`}
-              className="btn-call-emergency"
+              href={`tel:${provincialEmergencyPhone.replace(/\D/g, "")}`}
+              className="btn-emergency-call"
             >
-              <HugeiconsIcon icon={Call02Icon} />
-              Call MDRRMO ({mdrrmoPhones[town.slug] || "911"})
+              Call PDRRMO ({provincialEmergencyPhone})
             </a>
-            <a href="#contacts" className="btn-view-contacts">
+            <a href="#contacts" className="btn-emergency-more">
               All Local Hotlines ↓
             </a>
           </div>
@@ -525,7 +457,7 @@ export function MunicipalityProfile({ initialSlug }: { initialSlug: string }) {
         <div className="section-title-line">
           <span className="badge-tag">02 — Geographic 3D Map</span>
           <h2>Interactive Boundary &amp; Places Map</h2>
-          <p>Verified municipal GIS polygon mask fitted to {town.name}&apos;s full geographic area with 3D relief controls.</p>
+          <p>Interactive municipal boundary reference with mapped places and optional 3D relief controls.</p>
         </div>
 
         <div className="profile-map-container">
@@ -561,7 +493,7 @@ export function MunicipalityProfile({ initialSlug }: { initialSlug: string }) {
         <div className="section-title-line">
           <span className="badge-tag">04 — Elected Leadership</span>
           <h2>Local Government Officials</h2>
-          <p>Executive leadership and Sangguniang Bayan / Panlungsod members serving {town.name}.</p>
+          <p>Executive leadership and local council members serving {town.name}.</p>
         </div>
 
         <div className="org-chart-tree-container">
@@ -602,7 +534,6 @@ export function MunicipalityProfile({ initialSlug }: { initialSlug: string }) {
                 )}
               </div>
               <div className="official-info-below">
-                <span className="official-level-tag tag-legis">Presiding Officer</span>
                 <h4 className="official-full-name">{viceMayor.name}</h4>
                 <strong className="official-role-title">{viceMayor.role} · Sangguniang Bayan</strong>
                 <span className="official-tenure-pill">2025–2028 Term</span>
@@ -627,7 +558,7 @@ export function MunicipalityProfile({ initialSlug }: { initialSlug: string }) {
               <div className="org-tree-node-level node-councilors-level">
                 <div className="councilors-wrapper-block">
                   <div className="council-label-divider">
-                    <span>Sangguniang Bayan / Panlungsod Councilors</span>
+                    <span>Sangguniang Bayan</span>
                   </div>
                   <div className="councilors-portraits-grid">
                     {councilors.map((c) => (
@@ -656,93 +587,44 @@ export function MunicipalityProfile({ initialSlug }: { initialSlug: string }) {
       {/* 7. Municipal Hall Operating Offices Directory with Step-by-Step Procedures */}
       <section id="services" className="profile-section departments-section">
         <div className="section-title-line">
-          <span className="badge-tag">05 — Municipal Directory &amp; Frontline Services</span>
-          <h2>{town.name} Municipal Hall Operating Offices</h2>
-          <p>Click any municipal department to inspect step-by-step citizen charter procedures, requirements, and services.</p>
+          <span className="badge-tag">05 — Municipal Service Reference</span>
+          <h2>{town.name} Common Municipal Service Areas</h2>
+          <p>Use this general directory to identify the likely service area, then confirm the current office name, requirements, fees, and Citizen&apos;s Charter with the official LGU.</p>
         </div>
 
         <div className="departments-accordion">
           {departments.map((dept, i) => {
-            const proc = departmentProcedures[dept.name];
             return (
-              <details key={dept.name} className="dept-item" open={i === 0}>
+              <details
+                key={dept.name}
+                name="municipal-office-directory"
+                className={`dept-item ${dept.name.includes("MSWDO") || dept.name.includes("MDRRMO") ? "dept-item-no-blur" : ""}`}
+              >
                 <summary className="dept-summary">
                   <span className="dept-num">{String(i + 1).padStart(2, "0")}</span>
                   <div className="dept-title-group">
                     <h3 className="dept-title">{dept.name}</h3>
-                    <small className="dept-lead-officer">{proc?.leadOfficer || "Municipal Desk"}</small>
+                    <small className="dept-lead-officer">Common local service area</small>
                   </div>
-                  <span className="dept-chevron">+</span>
+                  <span className="dept-chevron"><HugeiconsIcon icon={ArrowDown01Icon}/></span>
                 </summary>
 
                 <div className="dept-body">
-                  <p className="dept-purpose-text">{proc?.purpose || dept.description}</p>
-
-                  {/* Step-by-Step Procedure Guide */}
-                  {proc?.steps && proc.steps.length > 0 && (
-                    <div className="dept-procedure-block">
-                      <div className="procedure-header-row">
-                        <span className="proc-badge">
-                          <HugeiconsIcon icon={CheckmarkBadge01Icon} /> Step-by-Step Citizen Procedure
-                        </span>
-                        <button
-                          type="button"
-                          className="btn-suggestion-pill"
-                          onClick={() => setIsSuggestionOpen(true)}
-                        >
-                          + Submit Suggestion
-                        </button>
-                      </div>
-
-                      <div className="steps-list">
-                        {proc.steps.map((st) => (
-                          <div key={st.step} className="step-row">
-                            <span className="step-badge">{st.step}</span>
-                            <div className="step-body">
-                              <small className="point-label">Step {st.step} — {st.title}</small>
-                              <p className="point-text">{st.desc}</p>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Requirements Checklist & Frontline Services Split Grid */}
-                  <div className="dept-sub-grid">
-                    {proc?.requirements && (
-                      <div className="dept-requirements-box">
-                        <small className="sub-title">Documentary Requirements:</small>
-                        <ul className="req-list">
-                          {proc.requirements.map((req) => (
-                            <li key={req}>{req}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    <div className="dept-services-box">
-                      <small className="sub-title">Frontline Services Offered:</small>
-                      <ul className="srv-list">
-                        {(departmentServices[dept.name] || []).map((srv) => (
-                          <li key={srv}>{srv}</li>
-                        ))}
-                      </ul>
-                    </div>
+                  <p className="dept-purpose-text">{dept.description}</p>
+                  <div className="municipal-safe-steps">
+                    <p className="municipal-safe-steps-label">How to start this service</p>
+                    <ol>
+                      <li><b>01</b><div><strong>Identify the request</strong><p>Tell the frontline desk which document, assistance, permit, referral, or municipal service you need.</p></div></li>
+                      <li><b>02</b><div><strong>Confirm the current Citizen&apos;s Charter</strong><p>Ask this office to confirm eligibility, documentary requirements, official fees, processing time, and the responsible receiving counter.</p></div></li>
+                      <li><b>03</b><div><strong>Submit and keep the reference</strong><p>File the complete request through the official municipal channel. Keep the acknowledgement, official receipt, or reference number and follow the stated release schedule.</p></div></li>
+                    </ol>
                   </div>
-
-                  <div className="dept-footer-bar">
-                    <small className="dept-disclaimer">
-                      Official Citizen Charter standard of {town.name} Municipal Hall · Province of La Union.
-                    </small>
-                    <button
-                      type="button"
-                      className="btn-dept-feedback"
-                      onClick={() => setIsSuggestionOpen(true)}
-                    >
-                      <HugeiconsIcon icon={Comment01Icon} /> Feedback for this Office
-                    </button>
-                  </div>
+                  <p className="dept-verification-note">
+                    Office names, requirements, fees, and processing steps vary by LGU and service. Confirm the current Citizen&apos;s Charter with the municipal government before filing.
+                  </p>
+                  <a className="btn-dept-official-source" href={governmentUrl(town.slug)} target="_blank" rel="noreferrer">
+                    Open official {town.name} government profile ↗
+                  </a>
                 </div>
               </details>
             );
@@ -798,7 +680,7 @@ export function MunicipalityProfile({ initialSlug }: { initialSlug: string }) {
 
         <div className="hotlines-grid">
           {municipalPhones[town.slug] && (
-            <a href={`tel:${municipalPhones[town.slug].replace(/\D/g, "")}`} className="profile-hotline-card">
+            <a href={phoneHref(municipalPhones[town.slug])} className="profile-hotline-card">
               <div className="hotline-icon">
                 <HugeiconsIcon icon={Building03Icon} />
               </div>
@@ -810,21 +692,6 @@ export function MunicipalityProfile({ initialSlug }: { initialSlug: string }) {
               <span className="call-btn">Call</span>
             </a>
           )}
-
-          <a
-            href={`tel:${(mdrrmoPhones[town.slug] || "911").replace(/\D/g, "")}`}
-            className="profile-hotline-card clean-priority"
-          >
-            <div className="hotline-icon">
-              <HugeiconsIcon icon={Call02Icon} />
-            </div>
-            <div className="hotline-details">
-              <small>{town.name} MDRRMO Emergency Hotline</small>
-              <strong>{mdrrmoPhones[town.slug] || "911"}</strong>
-              <span>24/7 Municipal Disaster &amp; Rescue</span>
-            </div>
-            <span className="call-btn">Call</span>
-          </a>
 
           <a href="tel:911" className="profile-hotline-card">
             <div className="hotline-icon">
@@ -851,14 +718,6 @@ export function MunicipalityProfile({ initialSlug }: { initialSlug: string }) {
           </a>
         </div>
       </section>
-
-      {/* Citizen Suggestion Dialog Modal */}
-      <SuggestionModal
-        isOpen={isSuggestionOpen}
-        onClose={() => setIsSuggestionOpen(false)}
-        defaultDepartment={`Municipal Government of ${town.name}`}
-        defaultService="Municipal Frontline Services"
-      />
 
       <footer className="profile-footer-bar">
         <div className="profile-footer-inner">
@@ -956,15 +815,6 @@ function weatherLabel(code: number) {
   if (code <= 77) return "Showers";
   if (code <= 82) return "Heavy rain showers";
   return "Thunderstorms";
-}
-
-function fallbackPlaces(slug: string, town: string): Place[] {
-  return (knownPlaces[slug] || []).map((name, index) => ({
-    id: `curated-${slug}-${index}`,
-    name,
-    address: `${town}, La Union, Philippines`,
-    mapsUrl: `https://www.openstreetmap.org/search?query=${encodeURIComponent(`${name}, ${town}, La Union`)}`,
-  }));
 }
 
 export default MunicipalityProfile;

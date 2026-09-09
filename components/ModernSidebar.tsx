@@ -11,6 +11,7 @@ import {
   Layers01Icon,
   DocumentCodeIcon,
   Cancel01Icon,
+  ArrowRight01Icon,
 } from "@hugeicons/core-free-icons";
 import { serviceCategories, type PortalSection, type PortalLink } from "@/data/public-portal";
 
@@ -33,17 +34,13 @@ export function ModernSidebar({
     if (selectedItem?.category) {
       initial[selectedItem.category] = true;
     } else {
-      // Default expand all that have items
-      serviceCategories.forEach((cat) => {
-        initial[cat.slug] = true;
-      });
       initial["all-records"] = true;
     }
     return initial;
   });
 
   const toggleFolder = (slug: string) => {
-    setExpandedFolders((prev) => ({ ...prev, [slug]: !prev[slug] }));
+    setExpandedFolders((prev) => ({ [slug]: !prev[slug] }));
   };
 
   const filteredLinks = section.links.filter(
@@ -99,7 +96,7 @@ export function ModernSidebar({
           className="sidebar-back-overview-btn"
         >
           <HugeiconsIcon icon={ArrowLeft01Icon} />
-          <span>All {section.title}</span>
+          <span>{section.slug === "services" ? "Back to service categories" : `All ${section.title}`}</span>
         </button>
       </div>
 
@@ -121,7 +118,7 @@ export function ModernSidebar({
                     onClick={() => toggleFolder(category.slug)}
                     className={`sidebar-folder-btn ${isExpanded ? "open" : ""}`}
                   >
-                    <span className={`folder-chevron ${isExpanded ? "rotated" : ""}`}>›</span>
+                    <span className={`folder-chevron ${isExpanded ? "rotated" : ""}`}><HugeiconsIcon icon={ArrowRight01Icon}/></span>
                     <HugeiconsIcon
                       icon={isExpanded ? FolderOpenIcon : Folder01Icon}
                       className="folder-icon-main"
@@ -156,7 +153,7 @@ export function ModernSidebar({
         ) : (
           <div className="sidebar-flat-files-list">
             <div className="sidebar-list-heading">
-              <span>All Documents</span>
+              <span>{section.slug === "transparency" ? "Public record groups" : "All Documents"}</span>
               <small>{filteredLinks.length}</small>
             </div>
             {filteredLinks.map((file, idx) => {

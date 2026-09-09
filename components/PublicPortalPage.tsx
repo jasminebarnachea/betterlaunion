@@ -4,29 +4,28 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowRight01Icon,
   ArrowLeft01Icon,
-  Building03Icon,
   ArrowUpRight01Icon,
-  Layers01Icon,
   Download01Icon,
-  CheckmarkBadge01Icon,
   ChartBarLineIcon,
   Search01Icon,
-  Folder01Icon,
-  File01Icon,
 } from "@hugeicons/core-free-icons";
 import { BrandMark } from "./BrandMark";
 import { MegaNav } from "./MegaNav";
 import { ModernSidebar } from "./ModernSidebar";
 import { SuggestionModal } from "./SuggestionModal";
 import { portalResourceSlug, serviceCategories, type PortalSection, type PortalLink } from "@/data/public-portal";
-import { latestProvincialNews, officialDepartmentSectors, provincialOfficials, provincialSeal, representatives, spIdentity } from "@/data/provincial-content";
+import { provincialOfficials, provincialSeal, representatives, spIdentity } from "@/data/provincial-content";
 import { municipalityFeatures } from "@/data/municipalities";
 import { KnowledgeResourcesHub } from "./KnowledgeResourcesHub";
+import {ProcurementTransparencyLedger} from "./ProcurementTransparencyLedger";
+import {BudgetDataProvenance} from "./BudgetDataProvenance";
+import {InfrastructureFiscalDashboard} from "./InfrastructureFiscalDashboard";
+import {ProvincialBudgetDashboard} from "./ProvincialBudgetDashboard";
 
 const Province3DMap = dynamic(
   () => import("./Province3DMap").then((module) => module.Province3DMap),
@@ -50,26 +49,163 @@ export function PublicPortalPage({
   const [selectedResource, setSelectedResource] = useState<PortalLink | null>(null);
   const [isSuggestionOpen, setIsSuggestionOpen] = useState(false);
 
-  const sourceName = (href: string) =>
-    href.startsWith("/")
-      ? "Better La Union Municipal Dataset"
-      : href.startsWith("tel:")
-      ? "Provincial Government Emergency & Contact Directory"
-      : "Provincial Government of La Union Knowledge Resources Hub";
+  const sourceName = (href: string) => {
+    if (href.startsWith("/")) return "Better La Union municipal directory";
+    if (href.startsWith("tel:")) return "Provincial Government emergency and contact directory";
+    if (href.includes("psa.gov.ph")) return "Philippine Statistics Authority";
+    if (href.includes("invest.launion.gov.ph")) return "Invest La Union";
+    if (href.includes("launion.gov.ph")) return "Provincial Government of La Union";
+    return "Linked government source";
+  };
 
   const selectedCategory = serviceCategories.find((item) => item.slug === category);
-  const links =
-    section.slug === "services" && selectedCategory
-      ? section.links.filter((item) => item.category === selectedCategory.slug)
-      : section.links;
+  // Only source-identifying fields are exposed. Locally synthesized facts,
+  // metrics, and tables are intentionally excluded from the public view.
+  const links = useMemo(() => {
+    const sourceLinks =
+      section.slug === "services" && selectedCategory
+        ? section.links.filter((item) => item.category === selectedCategory.slug)
+        : section.links;
+    return sourceLinks.map<PortalLink>(({ facts: _facts, metrics: _metrics, table: _table, ...item }) => {
+      if (section.slug === "transparency" && item.title === "Full Disclosure Board (FDP)") {
+        return {
+          ...item,
+          table: {
+            title: "Full Disclosure Policy Records",
+            columns: [{ key: "document", label: "Disclosure category" }, { key: "download", label: "Official record" }],
+            rows: [
+              ["Annual Appropriation Budget", "https://launion.gov.ph/annual-appropriation-budget/"],
+              ["Annual Budget", "https://launion.gov.ph/annual-budget/"],
+              ["Annual Audit Report", "https://launion.gov.ph/annual-audit-report/"],
+              ["Annual Procurement Plan", "https://launion.gov.ph/annual-procurement-plan/"],
+              ["Fund Utilization", "https://launion.gov.ph/fund-utilization/"],
+              ["Human Resource Complement", "https://launion.gov.ph/manpower-complement/"],
+              ["Procurement Monitoring Report (PMR)", "https://launion.gov.ph/knowledge-resources-hub/procurement-monitoring-report-pmr/"],
+              ["Statement of Indebtedness, Payments & Balances", "https://launion.gov.ph/statement-of-debt-service/"],
+              ["Statement of Receipts and Expenditures", "https://launion.gov.ph/statement-of-receipts-and-expenditure/"],
+              ["Supplemental Procurement Plan", "https://launion.gov.ph/supplemental-procurement-plan/"],
+              ["Statement of Cash Flows", "https://launion.gov.ph/quarterly-statement-of-cash-flows/"],
+              ["Bid Results on CWGSCS", "https://launion.gov.ph/knowledge-resources-hub/bid-results/"],
+              ["Unliquidated Cash Advances", "https://launion.gov.ph/knowledge-resources-hub/unliquidated-cash-advances/"],
+            ].map(([document, download]) => ({ document, download })),
+            sourceNote: "Provincial Government of La Union Full Disclosure Board.",
+          },
+          downloadUrl: "https://launion.gov.ph/knowledge-resources-hub/",
+          downloadLabel: "Open Official Full Disclosure Board",
+        };
+      }
+      if (section.slug === "transparency" && item.title === "Annual procurement plan (APP)") {
+        const rows = [
+          ["Updated Annual Procurement Plan – 1st Semester FY 2026", "2026", "See PDF", "https://launion.gov.ph/wp-content/uploads/2026/07/PGLU-Updated-Annual-Procurement-Plan-1st-Sem-FY-2026.pdf"],
+          ["Updated APP FY 2025 – as of December 31, 2025", "May 14, 2026", "683 KB", "https://launion.gov.ph/wp-content/uploads/2026/05/Province-of-La-Union-Updated-Annual-Procurement-Plan-No.-1-FY-2025-2nd-Sem.pdf"],
+          ["Final Annual Procurement Plan FY 2026", "January 30, 2026", "1,525 KB", "https://launion.gov.ph/wp-content/uploads/2026/01/FINAL-APP-FOR-FY-2026.pdf"],
+          ["Updated APP FY 2025 – as of June 30, 2025", "July 30, 2025", "2,584 KB", "https://launion.gov.ph/wp-content/uploads/2025/07/Updated-APP-for-FY-2025.pdf"],
+          ["Indicative Annual Procurement Plan FY 2025", "January 31, 2025", "141 KB", "https://launion.gov.ph/wp-content/uploads/2025/01/PROVINCIAL-GOVERNMENT-OF-LA-UNION-GPPB-INDICATIVE-ANNUAL-PROCUREMENT-PLAN-FY-2025.pdf"],
+          ["Updated APP FY 2024 – as of December 31, 2024", "January 31, 2025", "4,128 KB", "https://launion.gov.ph/wp-content/uploads/2025/01/Updated-Annual-Procurement-Plan-FY-2024.pdf"],
+          ["Updated APP FY 2024 – as of July 31, 2024", "July 31, 2024", "639 KB", "https://launion.gov.ph/wp-content/uploads/2024/07/PROVINCIAL-GOVERNMENT-OF-LA-UNION-GPPB-UPDATED-ANNUAL-PROCUREMENT-PLAN-FY-2024-as-of-July-31-2024.pdf"],
+          ["Updated APP FY 2023 – as of December 31, 2023", "January 2, 2024", "256 KB", "https://launion.gov.ph/wp-content/uploads/2024/01/PGLU_Updated-APP-CY-2023-as-of-December-31-2023.pdf"],
+          ["Annual Procurement Plan FY 2024", "January 2, 2024", "556 KB", "https://launion.gov.ph/wp-content/uploads/2024/01/PROVINCIAL-GOVERNMENT-OF-LA-UNION-ANNUAL-PROCUREMENT-PLAN-FY-2024.pdf"],
+          ["Annual Procurement Plan FY 2023", "January 31, 2023", "601 KB", "https://launion.gov.ph/wp-content/uploads/2023/01/OTH-PGLU-APP-for-FY-2023-FS-01-23-579-pages-1-3.pdf"],
+          ["Annual Procurement Plan CY 2022", "January 6, 2022", "200 KB", "https://launion.gov.ph/wp-content/uploads/2022/09/SIGNED-PGLU_APP-CY2022_GPPB-FORMAT.pdf"],
+          ["Annual Procurement Plan CY 2021", "January 14, 2021", "5.30 MB", "https://launion.gov.ph/wp-content/uploads/2022/09/Province-of-La-Union-APP-CY-2021.pdf"],
+          ["Annual Procurement Plan 2020", "January 10, 2020", "167 KB", "https://launion.gov.ph/wp-content/uploads/2022/09/Province-of-La-Union-APP-FY-2020.pdf"],
+          ["Annual Procurement Plan 2019", "29 Mar · 02:55", "64 KB", "https://launion.gov.ph/wp-content/uploads/2022/09/ANNUAL-PROCUREMENT-PLAN-2019.pdf"],
+        ];
+        return {...item, table:{title:"Published Annual Procurement Plans",columns:[{key:"document",label:"Official document"},{key:"listed",label:"Date posted"},{key:"size",label:"File size",align:"right"},{key:"download",label:"PDF"}],rows:rows.map(([document,listed,size,download])=>({document,listed,size,download})),sourceNote:"Provincial Government of La Union Annual Procurement Plan index."},downloadUrl:item.href,downloadLabel:"Open APP record page"};
+      }
+      if (section.slug === "transparency" && item.title === "Annual investment program (AIP)") {
+        const rows = [
+          ["Annual Investment Plan CY 2026 – Vol. 2","23 Mar 2026","40.9 MB","https://launion.gov.ph/wp-content/uploads/2026/03/AIP%202026%20Volume%202.pdf"],
+          ["Annual Investment Plan CY 2026 – Vol. 1","23 Mar 2026","36.7 MB","https://launion.gov.ph/wp-content/uploads/2026/03/AIP%202026%20Volume%201.pdf"],
+          ["Annual Investment Plan CY 2025 – Vol. 1","21 Apr 2025","33.1 MB","https://launion.gov.ph/wp-content/uploads/2025/04/AIP-2025-Signed-Volume%201.pdf"],
+          ["Annual Investment Plan CY 2025 – Vol. 2","21 Apr 2025","26.6 MB","https://launion.gov.ph/wp-content/uploads/2025/04/AIP-2025-Signed-Volume%202.pdf"],
+          ["Annual Investment Plan CY 2024 – Vol. 2","01 Feb 2024","16.3 MB","https://launion.gov.ph/wp-content/uploads/2024/05/AIP-2024-Signed-Vol-2.pdf"],
+          ["Annual Investment Plan CY 2024 – Vol. 1","01 Feb 2024","16.3 MB","https://launion.gov.ph/wp-content/uploads/2024/05/AIP-2024-Signed-Vol-1.pdf"],
+          ["Annual Investment Plan CY 2023 (Amended)","10 Mar 2023","143 MB","https://launion.gov.ph/wp-content/uploads/2023/03/AMENDED%20AIP%202023.pdf"],
+          ["Annual Investment Plan CY 2023","19 Sept 2022","214.4 MB","https://launion.gov.ph/knowledge-resources-hub/annual-investment-program/"],
+          ["Annual Investment Plan CY 2022","08 Nov 2021","214.4 MB","https://launion.gov.ph/wp-content/uploads/2022/02/AIP%202022.pdf"],
+          ["Annual Investment Plan CY 2021","08 Nov 2021","49.4 MB","https://launion.gov.ph/wp-content/uploads/2022/02/AIP%202021.pdf"],
+        ];
+        return {...item, table:{title:"Published Annual Investment Plans",columns:[{key:"document",label:"Official document"},{key:"listed",label:"Date posted"},{key:"size",label:"File size",align:"right"},{key:"download",label:"PDF"}],rows:rows.map(([document,listed,size,download])=>({document,listed,size,download})),sourceNote:"Provincial Government of La Union Annual Investment Program index."},downloadUrl:item.href,downloadLabel:"Open AIP record page"};
+      }
+      if (section.slug === "transparency" && item.title === "La Union flood-control projects") {
+        return {
+          ...item,
+          table:{
+            title:"DPWH Region I four-project package reported 04 March 2025",
+            columns:[
+              {key:"project",label:"Project"},
+              {key:"location",label:"Barangay and municipality"},
+              {key:"scope",label:"Reported scope"},
+              {key:"amount",label:"Reported amount",align:"right"},
+            ],
+            rows:[
+              {project:"Baroro River slope protection",location:"Brgys. Bugbugcao and Pacpacac, San Gabriel",scope:"648.40 m concrete dike, dredging, revetment, riprap, and steel sheet piles",amount:"₱138.7M"},
+              {project:"Flood-control structure dike",location:"Brgy. Caarusipan, San Juan",scope:"Dredging, steel sheet piles, and capping beam",amount:"₱49.5M"},
+              {project:"Baroro River Control rehabilitation",location:"Brgy. Sta. Rosa, San Juan",scope:"321 m slope protection along the San Juan–San Gabriel road section",amount:"₱23.6M"},
+              {project:"Nagsabaran CIS slope protection",location:"Brgy. Nagsabaran, San Juan",scope:"120 m gabion revetment for erosion and flood control",amount:"₱15M"},
+            ],
+            sourceNote:"DPWH Region I project information reported by the Philippine News Agency on March 4, 2025. The ₱226.8 million combined value covers only these four projects; it is not an all-time total for La Union.",
+          },
+          downloadUrl:"https://www.pna.gov.ph/articles/1245345",
+          downloadLabel:"Open source report",
+        };
+      }
+      if (section.slug === "transparency" && item.title === "Legislative Information Search (OpenLGU)") {
+        return {...item,table:{title:"Official Legislative Information Search",columns:[{key:"record",label:"Public database"},{key:"download",label:"Action"}],rows:[{record:"Sangguniang Panlalawigan Legislative Information Search (LISearch)",download:"https://launion.gov.ph/knowledge-resources-hub/"}],sourceNote:"The official Knowledge Resources Hub provides a live keyword search for legislative documents."},downloadUrl:"https://launion.gov.ph/knowledge-resources-hub/",downloadLabel:"Open legislative search"};
+      }
+      if (section.slug === "transparency" && item.title === "Annual budget (Local Expenditure Program)") {
+        return {
+          ...item,
+          table: {
+            title: "Published Provincial Annual Budget Files",
+            columns: [
+              { key: "document", label: "Official document" },
+              { key: "listed", label: "Website listing" },
+              { key: "size", label: "File size", align: "right" },
+              { key: "download", label: "PDF" },
+            ],
+            rows: [
+              { document: "2026 LEP – Local Economic Enterprise", listed: "23 Mar · 11:42", size: "39.1 MB", download: "https://launion.gov.ph/wp-content/uploads/2026/03/LEP%202026%20ECONOMIC%20ENTERPRISE.pdf" },
+              { document: "2026 LEP – General Fund", listed: "23 Mar · 11:42", size: "45.6 MB", download: "https://launion.gov.ph/wp-content/uploads/2026/03/LEP%202026%20GENERAL%20FUND.pdf" },
+              { document: "2025 LEP – Local Economic Enterprise", listed: "23 Mar · 11:42", size: "39.1 MB", download: "https://launion.gov.ph/wp-content/uploads/2026/03/LEP%202025%20ECONOMIC%20ENTERPRISE.pdf" },
+              { document: "2025 LEP – General Fund", listed: "23 Mar · 11:42", size: "45.6 MB", download: "https://launion.gov.ph/wp-content/uploads/2026/03/LEP%202025%20GENERAL%20FUND.pdf" },
+              { document: "Annual Budget 2024", listed: "25 Jan · 13:32", size: "154 MB", download: "https://launion.gov.ph/wp-content/uploads/2024/01/CY%202024%20Annual%20Budget.opt.pdf" },
+              { document: "Annual Budget 2023", listed: "20 Jan · 03:05", size: "19.48 MB", download: "https://launion.gov.ph/wp-content/uploads/2023/01/2023%20ANNUAL%20BUDGET.pdf" },
+              { document: "Annual Budget 2022", listed: "07 Feb · 03:00", size: "16.48 MB", download: "https://launion.gov.ph/wp-content/uploads/2022/02/CY%202022%20ANNUAL%20BUDGET.PDF" },
+              { document: "Annual Budget 2021", listed: "08 Jan · 03:00", size: "16.18 MB", download: "https://launion.gov.ph/wp-content/uploads/2021/01/CY-2021-Annual-Budget-Report.pdf" },
+              { document: "Annual Budget 2020", listed: "20 Jan · 03:27", size: "16.18 MB", download: "https://launion.gov.ph/wp-content/uploads/2020/01/ANNUAL-BUDGET-CY-2020.pdf" },
+              { document: "Annual Budget 2019", listed: "29 Jan · 15:57", size: "16.18 MB", download: "https://launion.gov.ph/wp-content/uploads/2019/01/ANNUAL-BUDGET-CY-2019.pdf" },
+              { document: "Annual Budget 2017", listed: "12 Jan · 15:57", size: "487 KB", download: "https://launion.gov.ph/wp-content/uploads/2018/04/Annual-Budget-2017.pdf" },
+              { document: "Annual Budget 2015", listed: "12 Mar · 10:11", size: "825 KB", download: "https://launion.gov.ph/wp-content/uploads/2018/04/2015-ANNUAL-BUDGET.pdf" },
+              { document: "Annual Budget Report for CY 2011", listed: "29 Apr · 04:07", size: "5.96 MB", download: "https://launion.gov.ph/wp-content/uploads/2017/11/ANNUAL-BUDGET-REPORT-FOR-CY-2011.pdf" },
+              { document: "SEF Income and Expenditure Estimates for CY 2011", listed: "29 Apr · 04:08", size: "212 KB", download: "https://launion.gov.ph/wp-content/uploads/2017/11/SPECIAL-EDUCATION-FUND-INCOME-AND-EXPENDITURE-ESTIMATES_CY-2011.pdf" },
+              { document: "2012 Annual Budget Local Economic Enterprise", listed: "13 Jan · 16:32", size: "640 KB", download: "https://launion.gov.ph/wp-content/uploads/2017/11/2012-Annual-Budget-Local-Economic-Enterprise.pdf" },
+              { document: "2012 Annual Budget", listed: "13 Jan · 16:35", size: "1003 KB", download: "https://launion.gov.ph/wp-content/uploads/2017/11/2012-Annual-Budget.pdf" },
+              { document: "SEF Annual Budget 2012", listed: "22 Feb · 16:38", size: "150 KB", download: "https://launion.gov.ph/wp-content/uploads/2017/11/sef_annual_budget_2012.pdf" },
+              { document: "Annual Budget Report for CY 2013", listed: "15 Jan · 15:40", size: "105.12 MB", download: "https://launion.gov.ph/wp-content/uploads/2017/11/Annual-Budget-Report-for-CY-2013.pdf" },
+              { document: "SEF Income and Expenditure Estimates for CY 2013", listed: "05 Apr · 14:42", size: "132.24 KB", download: "https://launion.gov.ph/wp-content/uploads/2017/11/SEF-Annual-Budget-for-CY-2013.pdf" },
+              { document: "Local Expenditure Program January 1 to December 2014", listed: "15 Jan · 16:37", size: "15.73 MB", download: "https://launion.gov.ph/wp-content/uploads/2017/11/LocalExpenditureJantoDec2014.pdf" },
+              { document: "SEF Income and Expenditure Estimates for CY 2014", listed: "20 Feb · 16:03", size: "459 KB", download: "https://launion.gov.ph/wp-content/uploads/2017/11/annualbudget2014.pdf" },
+              { document: "Local Expenditure Program January 1 to December 2015", listed: "26 Jan · 10:03", size: "11.63 MB", download: "https://launion.gov.ph/wp-content/uploads/2017/11/2015_01_LOCAL-EXPENDITURE-PROGRAM-2015.pdf" },
+            ],
+            sourceNote: "Provincial Government of La Union Annual Budget index. Use the official download link below for the government-hosted files. The index does not publish a summarized peso total.",
+          },
+          downloadUrl: "https://launion.gov.ph/knowledge-resources-hub/annual-budget/",
+          downloadLabel: "Open Official Annual Budget Files",
+        };
+      }
+      return item;
+    });
+  }, [section, selectedCategory]);
 
   useEffect(() => {
     setSelectedResource(
       resource
-        ? section.links.find((item) => portalResourceSlug(item.title) === resource) || null
+        ? links.find((item) => portalResourceSlug(item.title) === resource) || null
         : null
     );
-  }, [resource, section]);
+  }, [resource, section, links]);
 
   const resourceRoute = (item?: PortalLink) => {
     const search = new URLSearchParams();
@@ -80,16 +216,42 @@ export function PublicPortalPage({
   };
 
   const openResource = (item: PortalLink) => {
-    setSelectedResource(item);
-    router.push(resourceRoute(item), { scroll: false });
+    const wasViewingResource = Boolean(selectedResource);
+    const verifiedItem = links.find((link) => link.title === item.title) || item;
+    setSelectedResource(verifiedItem);
+    if (section.slug === "transparency") {
+      const nextUrl = resourceRoute(verifiedItem);
+      if (wasViewingResource) window.history.replaceState(window.history.state, "", nextUrl);
+      else window.history.pushState(window.history.state, "", nextUrl);
+      return;
+    }
+    // Only the first list -> resource click pushes a history entry. Switching
+    // between resources while already viewing one replaces it, so the browser
+    // Back button always returns to the section's top-level directory in a
+    // single step instead of stepping back through each previously opened item.
+    if (wasViewingResource) {
+      router.replace(resourceRoute(verifiedItem), { scroll: false });
+    } else {
+      router.push(resourceRoute(verifiedItem), { scroll: false });
+    }
   };
 
   const closeResource = () => {
     setSelectedResource(null);
-    router.push(resourceRoute(), { scroll: false });
+    if (section.slug === "transparency") {
+      window.history.replaceState(window.history.state, "", resourceRoute());
+      return;
+    }
+    router.replace(resourceRoute(), { scroll: false });
   };
 
-  const selectedItem = selectedResource || undefined;
+  const selectedItem = selectedResource || (
+    resource ? links.find((item) => portalResourceSlug(item.title) === resource) : undefined
+  ) || (
+    section.slug === "services" && selectedCategory && links.length === 1
+      ? links[0]
+      : undefined
+  );
 
   return (
     <main className="public-portal-app">
@@ -97,10 +259,7 @@ export function PublicPortalPage({
         <div className="portal-header-container">
           <BrandMark href="/" />
           <MegaNav />
-          <Link className="portal-map-link-btn" href="/map">
-            <HugeiconsIcon icon={Layers01Icon} />
-            <span>3D Map →</span>
-          </Link>
+          <span className="portal-header-balance" aria-hidden="true" />
         </div>
       </header>
 
@@ -127,12 +286,12 @@ export function PublicPortalPage({
           </section>
 
           {section.slug === "tourism" && <TourismPlacesGallery />}
-          {section.slug === "transparency" && <KnowledgeResourcesHub />}
 
-          <section className="portal-directory-container">
+          {section.slug !== "tourism" && section.slug !== "transparency" && section.slug !== "statistics" && <section className="portal-directory-container">
             <div className="portal-directory-toolbar">
               <span className="directory-count">
-                <b>{String(links.length).padStart(2, "0")}</b> Verified Public Documents &amp; Datasets
+                <b>{String(links.length).padStart(2, "0")}</b>
+                <span>Verified Public Documents &amp; Datasets</span>
               </span>
               <div className="toolbar-actions-cluster">
                 <button
@@ -142,7 +301,7 @@ export function PublicPortalPage({
                 >
                   + Submit Suggestion
                 </button>
-                <span className="directory-hint">Click any card to open complete official data, tables &amp; figures</span>
+                <span className="directory-hint">{section.slug === "services" ? "Choose a service to open its responsible government source" : "Choose a record to inspect its official documents and source links"}</span>
               </div>
             </div>
 
@@ -174,21 +333,28 @@ export function PublicPortalPage({
                   )}
 
                   <span className="resource-action-link">
-                    View Real Data &amp; Tables <HugeiconsIcon icon={ArrowRight01Icon} />
+                    {section.slug === "services" ? "Open service record" : "View official records"} <HugeiconsIcon icon={ArrowRight01Icon} />
                   </span>
                 </button>
               ))}
             </div>
-          </section>
+          </section>}
+          {section.slug === "transparency" && links[0] && (
+            <PortalResourceView
+              section={section}
+              item={links[0]}
+              sourceName={sourceName}
+              onBack={() => undefined}
+              onSelectResource={openResource}
+              embedded
+            />
+          )}
+          {section.slug === "transparency" && <KnowledgeResourcesHub />}
         </>
       ) : (
-        <PortalResourceView
-          section={section}
-          item={selectedItem}
-          sourceName={sourceName}
-          onBack={closeResource}
-          onSelectResource={openResource}
-        />
+        <>
+          <PortalResourceView section={section} item={selectedItem} sourceName={sourceName} onBack={closeResource} onSelectResource={openResource}/>
+        </>
       )}
 
       {/* Citizen Suggestion Dialog Modal */}
@@ -212,7 +378,7 @@ export function PublicPortalPage({
 }
 
 function TourismPlacesGallery(){
-  const router=useRouter();
+  const [focusedPlace,setFocusedPlace]=useState("san-juan");
   const featured=[
     {slug:"san-juan",place:"Urbiztondo Surfing Coast"},
     {slug:"san-gabriel",place:"Tangadan Falls"},
@@ -221,71 +387,35 @@ function TourismPlacesGallery(){
     {slug:"aringay",place:"Centennial Tunnel"},
     {slug:"san-fernando-city",place:"Poro Point & Ma-Cho Temple"},
   ].map(item=>({...item,town:municipalityFeatures.find(town=>town.slug===item.slug)})).filter(item=>item.town);
+  const focusedDestination=featured.find((item)=>item.slug===focusedPlace);
 
-  return <>
-  <section className="tourism-destination-map">
-    <header><div><span>Interactive Destination Map</span><h2>Find places across La Union</h2></div><p>Point to a municipality to identify it, then select the boundary to open its local destinations, history, services, and map.</p></header>
-    <div className="tourism-map-shell"><Province3DMap className="tourism-map-free" onSelectTown={(slug)=>router.push(`/map?municipality=${slug}`)}/></div>
-  </section>
-  <section className="tourism-places-gallery">
-    <header><div><span>Explore Places</span><h2>Famous places across La Union</h2></div><p>Choose a destination to open its municipality profile, local map, history, services, weather, and nearby attractions.</p></header>
-    <div>{featured.map(({slug,place,town},index)=><Link href={`/map?municipality=${slug}`} className="tourism-place-card" key={slug}>
-      <Image src={town!.image || "/images/la-union-coast.png"} alt={`${place}, ${town!.name}`} width={720} height={480} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw" unoptimized />
-      <span>{String(index+1).padStart(2,"0")} · {town!.name}</span>
-      <h3>{place}</h3>
-      <p>{town!.description}</p>
-      <b>Explore place <HugeiconsIcon icon={ArrowRight01Icon}/></b>
-    </Link>)}</div>
-  </section></>;
+  return <section className="tourism-destination-map">
+    <header><div><span>Interactive Destination Map</span><h2>Famous places across La Union</h2></div><p>Choose a destination to focus its municipality on the map. Open the municipality profile for local history, services, weather, and nearby attractions.</p></header>
+    <div className="tourism-map-directory">
+      <div className="tourism-map-shell"><Province3DMap className="tourism-map-free" selectedSlug={focusedPlace} focusLabel={focusedDestination?.place} focusScale={1.1} onSelectTown={setFocusedPlace} onSelect={setFocusedPlace}/></div>
+      <aside className="tourism-place-sidebar" aria-label="Famous places across La Union">
+        <span>Featured destinations</span>
+        <div>{featured.map(({slug,place,town},index)=><article className={focusedPlace===slug?"active":""} key={slug}>
+          <button type="button" onClick={()=>setFocusedPlace(slug)} aria-pressed={focusedPlace===slug}>
+            <b>{String(index+1).padStart(2,"0")}</b><span><small>{town!.name}</small><strong>{place}</strong></span><HugeiconsIcon icon={ArrowRight01Icon}/>
+          </button>
+          {focusedPlace===slug&&<div className="tourism-place-expanded"><p>{town!.description}</p><Link href={`/map?municipality=${slug}`}>Open municipality profile <HugeiconsIcon icon={ArrowRight01Icon}/></Link></div>}
+        </article>)}</div>
+      </aside>
+    </div>
+  </section>;
 }
 
 function GovernmentOrgChart({initialOfficeKey,onSelectOffice}:{initialOfficeKey?:string;onSelectOffice?:(key:string)=>void}) {
-  const [departmentQuery,setDepartmentQuery]=useState("");
-  const [activeDepartmentSector,setActiveDepartmentSector]=useState(officialDepartmentSectors[0]?.name||"all");
-  const [selectedDepartmentKey,setSelectedDepartmentKey]=useState<string | null>(initialOfficeKey||null);
-  const [departmentDetailTab,setDepartmentDetailTab]=useState<"overview"|"services"|"charter">("overview");
   const governor = provincialOfficials.find((person) => person.slug === "mario-eduardo-ortega") || provincialOfficials[0];
   const viceGovernor = provincialOfficials.find((person) => person.slug === "eric-sibuma") || provincialOfficials[1];
   const legislators = provincialOfficials.filter((person) => person.group !== "Executive");
-  const normalizedDepartmentQuery=departmentQuery.trim().toLowerCase();
-  const allDepartments=officialDepartmentSectors.flatMap((sector)=>sector.offices.map((office)=>({
-    key:`${sector.name}::${office.name}`,
-    sector:sector.name,
-    office,
-  })));
-  const departmentFolders=[
-    {id:"all",name:"All departments",entries:allDepartments},
-    ...officialDepartmentSectors.map((sector)=>({
-      id:sector.name,
-      name:sector.name,
-      entries:allDepartments.filter((entry)=>entry.sector===sector.name),
-    })),
-  ];
-  const activeFolder=departmentFolders.find((folder)=>folder.id===activeDepartmentSector)||departmentFolders[0];
-  const visibleDepartments=activeFolder.entries.filter((entry)=>!normalizedDepartmentQuery||`${entry.office.name} ${entry.office.mandate} ${entry.office.services?.join(" ")}`.toLowerCase().includes(normalizedDepartmentQuery));
-  const selectedDepartment=visibleDepartments.find((entry)=>entry.key===selectedDepartmentKey)||visibleDepartments[0];
-  const selectedOffice=selectedDepartment?.office;
-
-  useEffect(()=>{
-    setSelectedDepartmentKey(initialOfficeKey||null);
-    setDepartmentDetailTab("overview");
-    if(initialOfficeKey){
-      const matchingDepartment=allDepartments.find((entry)=>entry.key===initialOfficeKey);
-      if(matchingDepartment)setActiveDepartmentSector((current)=>current==="all"||current===matchingDepartment.sector?current:matchingDepartment.sector);
-    }else setActiveDepartmentSector(officialDepartmentSectors[0]?.name||"all");
-  },[initialOfficeKey]);
-
-  const selectDepartment=(key:string)=>{
-    setSelectedDepartmentKey(key);
-    setDepartmentDetailTab("overview");
-    onSelectOffice?.(key);
-  };
 
   return (
     <section className="government-org-chart-minimal">
-      <div className="org-header-block">
-        <span className="badge-tag">Provincial Governance</span>
-        <h2>Leadership &amp; Operating Structure</h2>
+      <div className="governance-directory-hero">
+        <span>Official governance directory</span>
+        <h1>Leadership &amp; Operating Structure</h1>
         <p>Current provincial executive administration, congressional representatives, Sangguniang Panlalawigan membership, and operating sectors.</p>
       </div>
 
@@ -306,13 +436,7 @@ function GovernmentOrgChart({initialOfficeKey,onSelectOffice}:{initialOfficeKey?
             </div>
             <h3 className="governor-hero-name">{governor.name}</h3>
             <span className="governor-hero-role">{governor.role} · Province of La Union</span>
-            <p className="governor-hero-vision">
-              {governor.detail || "Basic service before anything; unity; peace and order; equality and fairness; empowered barangays; agricultural support; resilient communities and empowered sectors; investing in the future; and responsive public service."}
-            </p>
             <div className="governor-card-footer">
-              <span className="votes-verified">
-                <HugeiconsIcon icon={CheckmarkBadge01Icon} /> {governor.votes?.toLocaleString()} Certified Votes (COMELEC)
-              </span>
               <span className="view-profile-btn">
                 View Official Executive Profile <HugeiconsIcon icon={ArrowRight01Icon} />
               </span>
@@ -338,11 +462,7 @@ function GovernmentOrgChart({initialOfficeKey,onSelectOffice}:{initialOfficeKey?
             </div>
             <h3 className="vice-gov-name">{viceGovernor.name}</h3>
             <span className="vice-gov-role">{viceGovernor.role} · Presiding Officer, Sangguniang Panlalawigan</span>
-            <p className="vice-gov-vision">{viceGovernor.detail}</p>
             <div className="governor-card-footer">
-              <span className="votes-verified">
-                <HugeiconsIcon icon={CheckmarkBadge01Icon} /> {viceGovernor.votes?.toLocaleString()} Certified Votes (COMELEC)
-              </span>
               <span className="view-profile-btn">
                 View Official Profile <HugeiconsIcon icon={ArrowRight01Icon} />
               </span>
@@ -364,9 +484,7 @@ function GovernmentOrgChart({initialOfficeKey,onSelectOffice}:{initialOfficeKey?
             <div className="person-info">
               <span className="person-role">{person.role}</span>
               <h3 className="person-name">{person.name}</h3>
-              <p className="person-detail-text">{person.detail}</p>
               <div className="rep-verification-row">
-                <span className="votes-verified"><HugeiconsIcon icon={CheckmarkBadge01Icon} /> {person.votes?.toLocaleString()} Votes</span>
                 <span className="view-profile-btn">Profile <HugeiconsIcon icon={ArrowRight01Icon} /></span>
               </div>
             </div>
@@ -409,123 +527,119 @@ function GovernmentOrgChart({initialOfficeKey,onSelectOffice}:{initialOfficeKey?
         </div>
       </section>
 
-      {/* 5. PROVINCIAL DEPARTMENTS */}
-      <div className="org-section-title">
-        <span>Provincial Operating Sectors</span>
-      </div>
-      <div className="department-workspace" id="departments">
-        <aside className="department-filter-sidebar">
-          <div><span>Department finder</span><h3>Browse offices</h3><p>Filter the complete provincial operating structure by sector or office name.</p></div>
-          <label><HugeiconsIcon icon={Search01Icon}/><input value={departmentQuery} onChange={(event)=>{setDepartmentQuery(event.target.value);setActiveDepartmentSector("all");setSelectedDepartmentKey(null);}} placeholder="Search departments…"/></label>
-          <nav className="department-tree" aria-label="Provincial department folders and office files">
-            {departmentFolders.map((folder)=>{
-              const isOpen=activeDepartmentSector===folder.id;
-              const folderEntries=isOpen?visibleDepartments:[];
-              return <div className={`department-tree-folder${isOpen?" open":""}`} key={folder.id}>
-                <button className="department-folder-row" type="button" aria-expanded={isOpen} onClick={()=>{setActiveDepartmentSector(folder.id);setSelectedDepartmentKey(null);setDepartmentDetailTab("overview");}}>
-                  <span className="department-folder-chevron"><HugeiconsIcon icon={ArrowRight01Icon}/></span>
-                  <HugeiconsIcon icon={Folder01Icon}/>
-                  <span>{folder.name}</span>
-                  <b>{folder.entries.length}</b>
-                </button>
-                {isOpen&&<div className="department-tree-files">
-                  {folderEntries.map((entry,index)=><button
-                    className={selectedDepartment?.key===entry.key?"active":""}
-                    type="button"
-                    onClick={()=>selectDepartment(entry.key)}
-                    aria-current={selectedDepartment?.key===entry.key?"page":undefined}
-                    key={entry.key}
-                  >
-                    <HugeiconsIcon icon={File01Icon}/>
-                    <span>{entry.office.name}</span>
-                    <b>{String(index+1).padStart(2,"0")}</b>
-                  </button>)}
-                  {!folderEntries.length&&<p className="department-tree-empty">No matching office</p>}
-                </div>}
-              </div>;
-            })}
-          </nav>
-        </aside>
-        <div className="department-directory-detailed">
-        {selectedDepartment&&selectedOffice&&<>
-          <header className="department-detail-header">
-            <div><span>Official office file</span><p>{selectedDepartment.sector}</p></div>
-            <b>{String(visibleDepartments.findIndex((entry)=>entry.key===selectedDepartment.key)+1).padStart(2,"0")} / {String(visibleDepartments.length).padStart(2,"0")}</b>
-          </header>
-          <article className="department-office-card department-office-detail" key={selectedDepartment.key}>
-              <div className="department-office-icon"><HugeiconsIcon icon={Building03Icon}/></div>
-              <h4>{selectedOffice.name}</h4>
-              <div className="department-detail-tabs" role="tablist" aria-label={`${selectedOffice.name} information`}>
-                {[
-                  {id:"overview",label:"Office overview",icon:Building03Icon},
-                  {id:"services",label:"Services & activities",icon:ChartBarLineIcon},
-                  {id:"charter",label:"Citizen’s Charter",icon:File01Icon},
-                ].map((tab)=><button
-                  type="button"
-                  role="tab"
-                  aria-selected={departmentDetailTab===tab.id}
-                  className={departmentDetailTab===tab.id?"active":""}
-                  onClick={()=>setDepartmentDetailTab(tab.id as "overview"|"services"|"charter")}
-                  key={tab.id}
-                ><HugeiconsIcon icon={tab.icon}/><span>{tab.label}</span></button>)}
-              </div>
-
-              {departmentDetailTab==="overview"&&<section className="department-tab-panel" role="tabpanel">
-                <header><span>Office profile</span><p>Official purpose, direction, mandate, and operating structure.</p></header>
-                <dl className="department-information-table">
-                  <div><dt><HugeiconsIcon icon={CheckmarkBadge01Icon}/><span>Vision</span></dt><dd>{selectedOffice.vision}</dd></div>
-                  <div><dt><HugeiconsIcon icon={ArrowRight01Icon}/><span>Mission</span></dt><dd>{selectedOffice.mission}</dd></div>
-                  <div><dt><HugeiconsIcon icon={Building03Icon}/><span>Mandate</span></dt><dd>{selectedOffice.mandate}</dd></div>
-                  <div><dt><HugeiconsIcon icon={ChartBarLineIcon}/><span>Organizational structure</span></dt><dd>{selectedOffice.organization}</dd></div>
-                </dl>
-              </section>}
-
-              {departmentDetailTab==="services"&&<section className="department-tab-panel" role="tabpanel">
-                <header><span>Core services &amp; activities</span><p>Primary public-service functions delivered by this provincial office.</p></header>
-                <div className="department-service-list"><ul>{selectedOffice.services?.map((service,index)=><li key={service}><b>{String(index+1).padStart(2,"0")}</b><span>{service}</span></li>)}</ul></div>
-                <div className="department-charter-intro"><small>Citizen’s Charter</small><p>{selectedOffice.citizensCharter}</p></div>
-              </section>}
-
-              {departmentDetailTab==="charter"&&<section className="department-tab-panel department-charter-panel" role="tabpanel">
-                <header><span>Citizen’s Charter</span><h5>{selectedOffice.charter.service}</h5><p>{selectedOffice.citizensCharter}</p></header>
-                <div className="office-charter-body">
-                  <dl>
-                    <div><dt>Office or division</dt><dd>{selectedOffice.charter.office}</dd></div>
-                    <div><dt>Classification</dt><dd>{selectedOffice.charter.classification}</dd></div>
-                    <div><dt>Type of transaction</dt><dd>{selectedOffice.charter.transaction}</dd></div>
-                    <div><dt>Who may avail</dt><dd>{selectedOffice.charter.eligible}</dd></div>
-                  </dl>
-                  <h5>Checklist of requirements</h5>
-                  <div className="charter-requirements">{selectedOffice.charter.requirements.map((requirement)=><div key={requirement.item}><span>{requirement.item}</span><small>{requirement.source}</small></div>)}</div>
-                  <h5>Client steps &amp; agency action</h5>
-                  <div className="charter-table-wrap"><table><thead><tr><th>Client step</th><th>Agency action</th><th>Fees</th><th>Processing time</th><th>Person responsible</th></tr></thead><tbody>{selectedOffice.charter.steps.map((step,index)=><tr key={`${step.client}-${index}`}><td>{step.client}</td><td>{step.agency}</td><td>{step.fees}</td><td>{step.time}</td><td>{step.responsible}</td></tr>)}</tbody></table></div>
-                  {selectedOffice.charter.note&&<p className="charter-note">{selectedOffice.charter.note}</p>}
-                </div>
-              </section>}
-              <address>{selectedOffice.address}</address>
-              <a className="department-office-source-note" href={selectedOffice.url} target="_blank" rel="noreferrer"><HugeiconsIcon icon={CheckmarkBadge01Icon}/><span>Verified by the official La Union government website</span><HugeiconsIcon icon={ArrowUpRight01Icon}/></a>
-          </article>
-        </>}
-        {!visibleDepartments.length&&<div className="department-empty"><b>No matching department</b><p>Clear the search or choose another operating sector.</p></div>}
-        </div>
-      </div>
-
-      <section className="provincial-news-section" id="latest-news">
-        <header>
-          <div><span>Official Provincial Updates</span><h3>Latest News from La Union</h3></div>
-          <a href="https://launion.gov.ph/current-news/" target="_blank" rel="noreferrer">View all news <HugeiconsIcon icon={ArrowUpRight01Icon}/></a>
-        </header>
-        <div className="provincial-news-grid">
-          {latestProvincialNews.map((story,index)=><a className="provincial-news-card" href={story.url} target="_blank" rel="noreferrer" key={story.title}>
-            <div><span>{String(index+1).padStart(2,"0")}</span><time>{story.date}</time></div>
-            <h4>{story.title}</h4>
-            <p>{story.excerpt}</p>
-            <b>Read official story <HugeiconsIcon icon={ArrowUpRight01Icon}/></b>
-          </a>)}
-        </div>
-      </section>
     </section>
   );
+}
+
+function ResizablePortalTable({table}:{table:NonNullable<PortalLink["table"]>}){
+  const [query,setQuery]=useState("");
+  const compactDocuments=table.columns.map((column)=>column.key).join(",")==="document,listed,size,download";
+  const initialWidths=useMemo(()=>Object.fromEntries(table.columns.map((column)=>[column.key,
+    column.key==="document"?360:
+    column.key==="listed"?126:
+    column.key==="size"?88:
+    column.key==="download"?116:
+    column.align==="right"?130:220
+  ])),[table.columns]);
+  const [widths,setWidths]=useState<Record<string,number>>(initialWidths);
+  const resizeRef=useRef<{key:string;startX:number;startWidth:number}|null>(null);
+
+  useEffect(()=>setWidths(initialWidths),[initialWidths]);
+  useEffect(()=>{
+    const move=(event:MouseEvent)=>{
+      const active=resizeRef.current;
+      if(!active)return;
+      const minimum=active.key==="document"?220:active.key==="listed"?105:active.key==="size"?72:active.key==="download"?104:120;
+      setWidths((current)=>({...current,[active.key]:Math.max(minimum,active.startWidth+event.clientX-active.startX)}));
+    };
+    const up=()=>{resizeRef.current=null;};
+    window.addEventListener("mousemove",move);
+    window.addEventListener("mouseup",up);
+    return()=>{window.removeEventListener("mousemove",move);window.removeEventListener("mouseup",up);};
+  },[]);
+
+  const startResize=(key:string,event:ReactMouseEvent<HTMLButtonElement>)=>{
+    event.preventDefault();
+    resizeRef.current={key,startX:event.clientX,startWidth:widths[key]};
+  };
+  const totalWidth=table.columns.reduce((sum,column)=>sum+(widths[column.key]||160),0);
+  const filteredRows=useMemo(()=>{
+    const term=query.trim().toLowerCase();
+    if(!term)return table.rows;
+    return table.rows.filter((row)=>table.columns.some((column)=>String(row[column.key]??"").toLowerCase().includes(term)));
+  },[query,table]);
+
+  return <div className="government-table-browser">
+    <label className="government-table-search"><HugeiconsIcon icon={Search01Icon}/><input value={query} onChange={(event)=>setQuery(event.target.value)} aria-label={`Search ${table.title}`} placeholder="Search documents, years, dates, or file sizes"/><b>{filteredRows.length} records</b></label>
+    <div className={`data-table-scroll-wrap ${compactDocuments?"compact-document-table":""}`}><table className="real-dataset-table resizable-government-table" style={{width:totalWidth}}><thead><tr>{table.columns.map((column)=><th key={column.key} className={column.align==="right"?"text-right":column.align==="center"?"text-center":"text-left"} style={{width:widths[column.key]}}><span>{column.label}</span><button type="button" className="table-column-resizer" aria-label={`Resize ${column.label} column`} onMouseDown={(event)=>startResize(column.key,event)} onDoubleClick={()=>setWidths((current)=>({...current,[column.key]:initialWidths[column.key]}))}/></th>)}</tr></thead><tbody>{filteredRows.map((row,rowIndex)=><tr key={rowIndex}>{table.columns.map((column)=>{const value=row[column.key];const isLink=column.key==="download"&&String(value||"").startsWith("http");return <td key={column.key} className={column.align==="right"?"text-right font-mono":column.align==="center"?"text-center":"text-left"} style={{width:widths[column.key]}}>{isLink?<a className="table-record-action" href={String(value)} target="_blank" rel="noreferrer">{String(value).toLowerCase().includes(".pdf")?"Download":"Open record"}<HugeiconsIcon icon={String(value).toLowerCase().includes(".pdf")?Download01Icon:ArrowUpRight01Icon}/></a>:value}</td>})}</tr>)}</tbody></table>{filteredRows.length===0&&<p className="government-table-empty">No published record matches “{query}”.</p>}</div>
+  </div>;
+}
+
+function TransparencyResourceBrowser({
+  section,
+  item,
+  onSelectResource,
+}:{
+  section:PortalSection;
+  item:PortalLink;
+  onSelectResource:(item:PortalLink)=>void;
+}){
+  const [query,setQuery]=useState("");
+  const isFloodControl=item.title==="La Union flood-control projects";
+  const isPhilGEPS=item.title==="PhilGEPS national notices";
+  const isInfrastructure=item.title==="La Union DPWH projects and budgets";
+  const isVerification=item.title==="Open-government data verification";
+  const isProvincialBudget=item.title==="Provincial Budget Explorer";
+  const filteredRecords=section.links.filter((record)=>`${record.title} ${record.tag} ${record.description}`.toLowerCase().includes(query.trim().toLowerCase()));
+
+  return <div className="official-department-browser transparency-official-browser">
+    <aside className="official-department-sidebar" aria-label="Full disclosure and budget records">
+      <div className="transparency-sidebar-heading">
+        <span>Full disclosure &amp; budgets</span>
+        <b>{section.links.length} public records</b>
+        <p>Official budgets, procurement plans, investment programs, audits, and legislative records.</p>
+      </div>
+      <div className="official-department-search">
+        <HugeiconsIcon icon={Search01Icon}/>
+        <input value={query} onChange={(event)=>setQuery(event.target.value)} placeholder="Find a public record" aria-label="Find a disclosure or budget record"/>
+      </div>
+      <p className="official-department-sidebar-label">Public record groups</p>
+      <nav className="transparency-record-nav">
+        {filteredRecords.map((record,index)=>{
+          const active=record.title===item.title;
+          return <button type="button" className={active?"active":""} onClick={()=>onSelectResource(record)} aria-current={active?"page":undefined} key={record.title}>
+            <b>{String(section.links.findIndex((entry)=>entry.title===record.title)+1).padStart(2,"0")}</b>
+            <span><strong>{record.title}</strong><small>{record.tag}</small></span>
+            <HugeiconsIcon icon={ArrowRight01Icon}/>
+          </button>;
+        })}
+      </nav>
+      {!filteredRecords.length&&<p className="official-department-empty">No public record matches “{query}”.</p>}
+    </aside>
+
+    <article className="official-department-detail transparency-record-detail">
+      <header>
+        <span><HugeiconsIcon icon={ChartBarLineIcon}/> Official government dataset</span>
+        <p>{item.tag}</p>
+        <h2>{isFloodControl?"Verified La Union flood-control package":item.title}</h2>
+        <div className="transparency-record-description">{item.description}</div>
+      </header>
+
+      {item.table&&<section className="transparency-table-section">
+        {isFloodControl&&<div className="transparency-flood-total"><span>DPWH Region I · reported 04 March 2025</span><strong>₱226.8M</strong><p>Combined reported value of the four projects listed below. This is not every historical or province-wide flood-control appropriation.</p></div>}
+        <div className="transparency-table-title">
+          <div><small>Published records</small><h3>{item.table.title}</h3></div>
+          {item.downloadUrl&&<a href={item.downloadUrl} target="_blank" rel="noreferrer"><HugeiconsIcon icon={Download01Icon}/>{item.downloadLabel||"Open official record"}</a>}
+        </div>
+        <ResizablePortalTable table={item.table}/>
+        {item.table.sourceNote&&<footer>Source: {item.table.sourceNote}</footer>}
+      </section>}
+      {isPhilGEPS&&<div className="transparency-inline-ledger"><ProcurementTransparencyLedger/></div>}
+      {isInfrastructure&&<div className="transparency-inline-ledger"><InfrastructureFiscalDashboard/></div>}
+      {isVerification&&<div className="transparency-inline-ledger"><BudgetDataProvenance/></div>}
+      {isProvincialBudget&&<div className="transparency-inline-ledger"><ProvincialBudgetDashboard/></div>}
+    </article>
+  </div>;
 }
 
 function PortalResourceView({
@@ -534,19 +648,25 @@ function PortalResourceView({
   sourceName,
   onBack,
   onSelectResource,
+  embedded = false,
 }: {
   section: PortalSection;
   item: PortalLink;
   sourceName: (href: string) => string;
   onBack: () => void;
   onSelectResource: (item: PortalLink) => void;
+  embedded?: boolean;
 }) {
   const [isSuggestionOpen, setIsSuggestionOpen] = useState(false);
   const steps = item.facts || [];
   const showCitizenRequirements = section.slug === "services" && steps.length > 0;
 
+  if(section.slug==="transparency"){
+    return <TransparencyResourceBrowser section={section} item={item} onSelectResource={onSelectResource}/>;
+  }
+
   return (
-    <section className="portal-resource-view-minimal">
+    <section className={`portal-resource-view-minimal ${section.slug === "transparency" ? "transparency-resource-browser" : ""}${embedded ? " embedded-document-browser" : ""}`}>
       {/* 21st.dev Style Sidebar Component */}
       <ModernSidebar
         section={section}
@@ -556,13 +676,13 @@ function PortalResourceView({
       />
 
       <div className="resource-main-content">
-        <nav className="resource-breadcrumbs">
+        {section.slug !== "transparency" && <nav className="resource-breadcrumbs">
           <button type="button" onClick={onBack}>
             {section.eyebrow}
           </button>
           <span>/</span>
           <strong>{item.title}</strong>
-        </nav>
+        </nav>}
 
         {/* Header Summary Card */}
         <article className="resource-header-card">
@@ -610,39 +730,7 @@ function PortalResourceView({
               )}
             </header>
 
-            <div className="data-table-scroll-wrap">
-              <table className="real-dataset-table">
-                <thead>
-                  <tr>
-                    {item.table.columns.map((col) => (
-                      <th
-                        key={col.key}
-                        className={col.align === "right" ? "text-right" : col.align === "center" ? "text-center" : "text-left"}
-                      >
-                        {col.label}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {item.table.rows.map((row, rIdx) => {
-                    const currentTable = item.table!;
-                    return (
-                      <tr key={rIdx}>
-                        {currentTable.columns.map((col) => (
-                          <td
-                            key={col.key}
-                            className={col.align === "right" ? "text-right font-mono" : col.align === "center" ? "text-center" : "text-left"}
-                          >
-                            {row[col.key]}
-                          </td>
-                        ))}
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+            <ResizablePortalTable table={item.table}/>
 
             {item.table.sourceNote && (
               <footer className="data-table-foot">
@@ -679,11 +767,11 @@ function PortalResourceView({
             </div>
           </article>}
 
-          <aside className="resource-meta-sidebar">
+          {section.slug !== "transparency" && <aside className="resource-meta-sidebar">
             <div className="meta-card">
               <small>Data Verification</small>
-              <h4>Public Citizen Charter</h4>
-              <p>Confirmed from published Provincial Government Citizen Charters and official department mandates.</p>
+              <h4>Official source record</h4>
+              <p>Use the linked government source to confirm current requirements, fees, processing times, eligibility, and service availability before applying.</p>
             </div>
 
             <div className="meta-card">
@@ -695,23 +783,11 @@ function PortalResourceView({
                 rel="noreferrer"
                 className="btn-open-official"
               >
-                Official Department Link <HugeiconsIcon icon={ArrowUpRight01Icon} />
+                Open official source <HugeiconsIcon icon={ArrowUpRight01Icon} />
               </a>
             </div>
 
-            <div className="meta-card suggestion-cta-card">
-              <small>Have an Idea or Inquiry?</small>
-              <h4>Citizen Suggestions</h4>
-              <p>Help improve frontline services and civic transparency in La Union.</p>
-              <button
-                type="button"
-                className="btn-open-suggestion w-full"
-                onClick={() => setIsSuggestionOpen(true)}
-              >
-                + Submit Suggestion / Feedback
-              </button>
-            </div>
-          </aside>
+          </aside>}
         </div>
       </div>
 

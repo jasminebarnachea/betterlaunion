@@ -5,7 +5,6 @@ import boundaries from "@/data/la-union-municipalities-simplified.json";
 import { municipalities, type Municipality } from "@/data/municipalities";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  Compass01Icon,
   Maximize01Icon,
   Layers01Icon,
 } from "@hugeicons/core-free-icons";
@@ -95,6 +94,8 @@ interface Province3DMapProps {
   onSelectTown?: (slug: string) => void;
   selectedFilter?: string;
   className?: string;
+  focusScale?: number;
+  focusLabel?: string;
 }
 
 export function Province3DMap({
@@ -105,17 +106,18 @@ export function Province3DMap({
   onSelectTown,
   selectedFilter: externalFilter,
   className = "",
+  focusScale = 1.035,
+  focusLabel,
 }: Province3DMapProps) {
   const [internalHovered, setInternalHovered] = useState<string | null>(null);
   const [internalFilter, setInternalFilter] = useState<string>("all");
   const [pitch, setPitch] = useState<number>(38); // 3D tilt pitch in degrees
   const [rotate, setRotate] = useState<number>(-12); // 3D rotation in degrees
   const [is3DMode, setIs3DMode] = useState<boolean>(true);
-  const [cursorPosition,setCursorPosition]=useState({x:0,y:0});
+  const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
 
-  const selectedActive = selectedSlug || externalHovered || null;
-  const focusedSlug = internalHovered || selectedActive;
-  const highlightedSlug = internalHovered || externalHovered || null;
+  const focusedSlug = selectedSlug || null;
+  const highlightedSlug = internalHovered || externalHovered || selectedSlug || null;
   const activeFilter = externalFilter !== undefined ? externalFilter : internalFilter;
 
   const handleHover = (slug: string | null) => {
@@ -154,80 +156,63 @@ export function Province3DMap({
   const currentPitch = is3DMode ? pitch : 0;
   const currentRotate = is3DMode ? rotate : 0;
   const focusedCenter = mapData.find(({ town }) => town.slug === focusedSlug)?.center;
-  const focusX = focusedCenter ? Math.max(-24, Math.min(24, (SVG_WIDTH / 2 - focusedCenter[0]) * 0.08)) : 0;
-  const focusY = focusedCenter ? Math.max(-22, Math.min(22, (SVG_HEIGHT / 2 - focusedCenter[1]) * 0.045)) : 0;
+  const focusX = focusedCenter ? Math.max(-45, Math.min(45, (SVG_WIDTH / 2 - focusedCenter[0]) * 0.18)) : 0;
+  const focusY = focusedCenter ? Math.max(-70, Math.min(70, (SVG_HEIGHT / 2 - focusedCenter[1]) * 0.12)) : 0;
+  const focusedTown=focusedSlug?municipalities.find((town)=>town.slug===focusedSlug):null;
+
+  const filterChips = [
+    { id: "all", label: "All", title: "All 20 LGUs" },
+    { id: "d1", label: "1st", title: "1st District (8)" },
+    { id: "d2", label: "2nd", title: "2nd District (12)" },
+    { id: "coastal", label: "Coast", title: "Coastal (11)" },
+    { id: "highland", label: "Highland", title: "Highland & Inland (9)" },
+  ];
 
   return (
     <div className={`province-3d-map-container ${className}`}>
-      {/* 3D Map Viewport Header / Controls */}
-      <div className="map-3d-controls-bar">
-        <div className="map-3d-title">
-          <span className="map-badge-live">
-            <span className="live-dot" />
-            3D Elevation Matrix
-          </span>
-          <span className="map-sub-coord">16.616° N · 120.317° E</span>
-        </div>
-
-        <div className="map-3d-actions">
-          <button
-            type="button"
-            className={`map-ctrl-btn ${is3DMode ? "active" : ""}`}
-            onClick={() => setIs3DMode(!is3DMode)}
-            title="Toggle 3D Perspective Tilt"
-          >
-            <HugeiconsIcon icon={Layers01Icon} />
-            <span>{is3DMode ? "3D Relief" : "2D Ortho"}</span>
-          </button>
-          {is3DMode && (
-            <>
+      <div className="map-3d-toolbar-compact">
+        <div className="map-3d-toolbar-actions">
+          <div className="map-3d-icon-group" role="group" aria-label="Map view controls">
+            <button
+              type="button"
+              className={`map-ctrl-btn map-ctrl-btn-icon ${is3DMode ? "active" : ""}`}
+              onClick={() => setIs3DMode(!is3DMode)}
+              title={is3DMode ? "Switch to 2D orthographic view" : "Switch to 3D relief view"}
+              aria-label={is3DMode ? "Switch to 2D orthographic view" : "Switch to 3D relief view"}
+            >
+              <HugeiconsIcon icon={Layers01Icon} />
+              <span className="map-ctrl-label">{is3DMode ? "3D" : "2D"}</span>
+            </button>
+            {is3DMode && (
               <button
                 type="button"
-                className="map-ctrl-btn"
-                onClick={() => {
-                  setPitch(pitch === 48 ? 25 : 48);
-                  setRotate(rotate === -18 ? 0 : -18);
-                }}
-                title="Rotate & Change Pitch"
-              >
-                <HugeiconsIcon icon={Compass01Icon} />
-                <span>{pitch}°</span>
-              </button>
-              <button
-                type="button"
-                className="map-ctrl-btn"
+                className="map-ctrl-btn map-ctrl-btn-icon"
                 onClick={() => {
                   setPitch(38);
                   setRotate(-12);
                 }}
-                title="Reset Camera"
+                title="Reset camera angle"
+                aria-label="Reset camera angle"
               >
                 <HugeiconsIcon icon={Maximize01Icon} />
-                <span>Reset</span>
               </button>
-            </>
-          )}
-        </div>
-      </div>
+            )}
+          </div>
 
-      {/* Filter Tabs */}
-      <div className="map-3d-filter-chips">
-        {[
-          { id: "all", label: "All 20 LGUs" },
-          { id: "d1", label: "1st District (8)" },
-          { id: "d2", label: "2nd District (12)" },
-          { id: "coastal", label: "Coastal (11)" },
-          { id: "highland", label: "Highland & Inland (9)" },
-        ].map((chip) => (
-          <button
-            key={chip.id}
-            type="button"
-            className={`filter-chip ${activeFilter === chip.id ? "active" : ""}`}
-            onClick={() => setInternalFilter(chip.id)}
-          >
-            {chip.label}
-          </button>
-        ))}
+          <div className="map-3d-filter-chips map-3d-filter-compact" role="group" aria-label="Municipality filters">
+            {filterChips.map((chip) => (
+              <button
+                key={chip.id}
+                type="button"
+                className={`filter-chip filter-chip-compact ${activeFilter === chip.id ? "active" : ""}`}
+                onClick={() => setInternalFilter(chip.id)}
+                title={chip.title}
+              >
+                {chip.label}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* 3D Map Viewport Area */}
@@ -241,11 +226,12 @@ export function Province3DMap({
           handleHover(null);
         }}
       >
+        {selectedSlug&&focusedTown&&focusLabel&&<div className="map-focused-destination" aria-live="polite"><small>Focused destination · {focusedTown.name}</small><strong>{focusLabel}</strong></div>}
         {/* Isometric 3D Layer Wrapper */}
         <div
           className="map-3d-isometric-wrapper"
           style={{
-            transform: `translate(${focusX}px, ${focusY}px) perspective(1100px) rotateX(${currentPitch}deg) rotateZ(${currentRotate}deg) scale(${focusedSlug ? 1.035 : 1}) translateZ(0)`,
+            transform: `translate(${focusX}px, ${focusY}px) perspective(1100px) rotateX(${currentPitch}deg) rotateZ(${currentRotate}deg) scale(${focusedSlug ? focusScale : 1}) translateZ(0)`,
             transition: "transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)",
           }}
         >
@@ -284,6 +270,10 @@ export function Province3DMap({
                 <stop offset="0%" stopColor="#10b981" stopOpacity="0.2" />
                 <stop offset="100%" stopColor="#059669" stopOpacity="0.08" />
               </linearGradient>
+              <pattern id="hospital-dot-pattern" width="8" height="8" patternUnits="userSpaceOnUse">
+                <rect width="8" height="8" fill="#f8fcff" />
+                <circle cx="2" cy="2" r="1.65" fill="#20aee9" />
+              </pattern>
               <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
                 <feGaussianBlur stdDeviation="6" result="blur" />
                 <feComposite in="SourceGraphic" in2="blur" operator="over" />
@@ -304,12 +294,13 @@ export function Province3DMap({
             <g className="map-polygon-group">
               {mapData.map(({ town, path }) => {
                 const isHovered = highlightedSlug === town.slug;
+                const isSelected = selectedSlug === town.slug;
                 const isMatched = isMatchedByFilter(town);
                 return (
                   <path
                     key={town.slug}
                     d={path}
-                    className={`map-town-polygon ${isHovered ? "active-polygon" : ""} ${
+                    className={`map-town-polygon ${isHovered ? "active-polygon" : ""} ${isSelected ? "selected-polygon" : ""} ${
                       isMatched ? "matched" : "dimmed"
                     }`}
                     tabIndex={0}
@@ -342,6 +333,7 @@ export function Province3DMap({
             <g className="map-label-group" aria-hidden="true">
               {mapData.map(({ town, center }) => {
                 const isHovered = highlightedSlug === town.slug;
+                const isSelected = selectedSlug === town.slug;
                 const isMatched = isMatchedByFilter(town);
                 const [cx, cy] = center;
                 const labelOffsetY =
@@ -357,7 +349,7 @@ export function Province3DMap({
                   <g
                     key={`lbl-${town.slug}`}
                     transform={`translate(${cx}, ${cy + labelOffsetY})`}
-                    className={`map-town-label-wrap ${isHovered ? "label-active" : ""} ${
+                    className={`map-town-label-wrap ${isHovered ? "label-active" : ""} ${isSelected ? "label-selected" : ""} ${
                       !isMatched ? "label-dimmed" : ""
                     }`}
                   >
