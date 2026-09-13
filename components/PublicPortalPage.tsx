@@ -8,7 +8,6 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEven
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowRight01Icon,
-  ArrowLeft01Icon,
   ArrowUpRight01Icon,
   Download01Icon,
   ChartBarLineIcon,
@@ -26,6 +25,7 @@ import {ProcurementTransparencyLedger} from "./ProcurementTransparencyLedger";
 import {BudgetDataProvenance} from "./BudgetDataProvenance";
 import {InfrastructureFiscalDashboard} from "./InfrastructureFiscalDashboard";
 import {ProvincialBudgetDashboard} from "./ProvincialBudgetDashboard";
+import {Breadcrumb8} from "./ui/breadcrumb-08";
 
 const Province3DMap = dynamic(
   () => import("./Province3DMap").then((module) => module.Province3DMap),
@@ -127,32 +127,6 @@ export function PublicPortalPage({
           ["Annual Investment Plan CY 2021","08 Nov 2021","49.4 MB","https://launion.gov.ph/wp-content/uploads/2022/02/AIP%202021.pdf"],
         ];
         return {...item, table:{title:"Published Annual Investment Plans",columns:[{key:"document",label:"Official document"},{key:"listed",label:"Date posted"},{key:"size",label:"File size",align:"right"},{key:"download",label:"PDF"}],rows:rows.map(([document,listed,size,download])=>({document,listed,size,download})),sourceNote:"Provincial Government of La Union Annual Investment Program index."},downloadUrl:item.href,downloadLabel:"Open AIP record page"};
-      }
-      if (section.slug === "transparency" && item.title === "La Union flood-control projects") {
-        return {
-          ...item,
-          table:{
-            title:"DPWH Region I four-project package reported 04 March 2025",
-            columns:[
-              {key:"project",label:"Project"},
-              {key:"location",label:"Barangay and municipality"},
-              {key:"scope",label:"Reported scope"},
-              {key:"amount",label:"Reported amount",align:"right"},
-            ],
-            rows:[
-              {project:"Baroro River slope protection",location:"Brgys. Bugbugcao and Pacpacac, San Gabriel",scope:"648.40 m concrete dike, dredging, revetment, riprap, and steel sheet piles",amount:"₱138.7M"},
-              {project:"Flood-control structure dike",location:"Brgy. Caarusipan, San Juan",scope:"Dredging, steel sheet piles, and capping beam",amount:"₱49.5M"},
-              {project:"Baroro River Control rehabilitation",location:"Brgy. Sta. Rosa, San Juan",scope:"321 m slope protection along the San Juan–San Gabriel road section",amount:"₱23.6M"},
-              {project:"Nagsabaran CIS slope protection",location:"Brgy. Nagsabaran, San Juan",scope:"120 m gabion revetment for erosion and flood control",amount:"₱15M"},
-            ],
-            sourceNote:"DPWH Region I project information reported by the Philippine News Agency on March 4, 2025. The ₱226.8 million combined value covers only these four projects; it is not an all-time total for La Union.",
-          },
-          downloadUrl:"https://www.pna.gov.ph/articles/1245345",
-          downloadLabel:"Open source report",
-        };
-      }
-      if (section.slug === "transparency" && item.title === "Legislative Information Search (OpenLGU)") {
-        return {...item,table:{title:"Official Legislative Information Search",columns:[{key:"record",label:"Public database"},{key:"download",label:"Action"}],rows:[{record:"Sangguniang Panlalawigan Legislative Information Search (LISearch)",download:"https://launion.gov.ph/knowledge-resources-hub/"}],sourceNote:"The official Knowledge Resources Hub provides a live keyword search for legislative documents."},downloadUrl:"https://launion.gov.ph/knowledge-resources-hub/",downloadLabel:"Open legislative search"};
       }
       if (section.slug === "transparency" && item.title === "Annual budget (Local Expenditure Program)") {
         return {
@@ -273,17 +247,21 @@ export function PublicPortalPage({
         />
       ) : !selectedItem ? (
         <>
-          <section className="portal-hero-minimal">
-            <div className="portal-hero-inner">
-              <div className="portal-breadcrumb">
-                <Link href="/">Overview</Link>
-                <span>/</span>
-                <span className="current-crumb">{section.eyebrow}</span>
+          {section.slug !== "tourism" && (
+            <section className="portal-hero-minimal">
+              <div className="portal-hero-inner">
+                <Breadcrumb8
+                  className="portal-breadcrumb"
+                  segments={[
+                    {label:"Overview",href:"/"},
+                    {label:section.eyebrow,current:true},
+                  ]}
+                />
+                <h1 className="portal-title">{selectedCategory?.name || section.title}</h1>
+                <p className="portal-desc">{section.description}</p>
               </div>
-              <h1 className="portal-title">{selectedCategory?.name || section.title}</h1>
-              <p className="portal-desc">{section.description}</p>
-            </div>
-          </section>
+            </section>
+          )}
 
           {section.slug === "tourism" && <TourismPlacesGallery />}
 
@@ -585,7 +563,6 @@ function TransparencyResourceBrowser({
   onSelectResource:(item:PortalLink)=>void;
 }){
   const [query,setQuery]=useState("");
-  const isFloodControl=item.title==="La Union flood-control projects";
   const isPhilGEPS=item.title==="PhilGEPS national notices";
   const isInfrastructure=item.title==="La Union DPWH projects and budgets";
   const isVerification=item.title==="Open-government data verification";
@@ -618,15 +595,14 @@ function TransparencyResourceBrowser({
     </aside>
 
     <article className="official-department-detail transparency-record-detail">
-      <header>
+      {!isProvincialBudget&&<header>
         <span><HugeiconsIcon icon={ChartBarLineIcon}/> Official government dataset</span>
         <p>{item.tag}</p>
-        <h2>{isFloodControl?"Verified La Union flood-control package":item.title}</h2>
+        <h2>{item.title}</h2>
         <div className="transparency-record-description">{item.description}</div>
-      </header>
+      </header>}
 
       {item.table&&<section className="transparency-table-section">
-        {isFloodControl&&<div className="transparency-flood-total"><span>DPWH Region I · reported 04 March 2025</span><strong>₱226.8M</strong><p>Combined reported value of the four projects listed below. This is not every historical or province-wide flood-control appropriation.</p></div>}
         <div className="transparency-table-title">
           <div><small>Published records</small><h3>{item.table.title}</h3></div>
           {item.downloadUrl&&<a href={item.downloadUrl} target="_blank" rel="noreferrer"><HugeiconsIcon icon={Download01Icon}/>{item.downloadLabel||"Open official record"}</a>}
@@ -676,13 +652,13 @@ function PortalResourceView({
       />
 
       <div className="resource-main-content">
-        {section.slug !== "transparency" && <nav className="resource-breadcrumbs">
-          <button type="button" onClick={onBack}>
-            {section.eyebrow}
-          </button>
-          <span>/</span>
-          <strong>{item.title}</strong>
-        </nav>}
+        {section.slug !== "transparency" && <Breadcrumb8
+          className="resource-breadcrumbs"
+          segments={[
+            {label:section.eyebrow,onClick:onBack},
+            {label:item.title,current:true},
+          ]}
+        />}
 
         {/* Header Summary Card */}
         <article className="resource-header-card">

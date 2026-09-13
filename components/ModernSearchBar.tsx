@@ -28,9 +28,11 @@ interface SearchResultItem {
 export function ModernSearchBar({
   onSelectTown,
   className = "",
+  placeholder = "Search 20 municipalities, public services, records, hotlines...",
 }: {
   onSelectTown?: (slug: string) => void;
   className?: string;
+  placeholder?: string;
 }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -199,7 +201,7 @@ export function ModernSearchBar({
           }}
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
-          placeholder="Search 20 municipalities, public services, records, hotlines..."
+          placeholder={placeholder}
           className="modern-search-input"
           aria-label="Search portal"
         />

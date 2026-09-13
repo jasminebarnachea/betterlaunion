@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import { motion } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Search01Icon,
@@ -22,6 +23,8 @@ import { BrandMark } from "./BrandMark";
 import { MegaNav } from "./MegaNav";
 import { ModernSearchBar } from "./ModernSearchBar";
 import {CurrencySwapCard} from "./CurrencySwapCard";
+import {ScrollIsland} from "./ui/scroll-island";
+import {Contact5} from "./ui/contact-5";
 
 const Province3DMap = dynamic(
   () => import("./Province3DMap").then((module) => module.Province3DMap),
@@ -33,6 +36,7 @@ const Province3DMap = dynamic(
 export function MunicipalityExplorer() {
   const [selectedTown, setSelectedTown] = useState<string | null>(null);
   const [directoryFilter, setDirectoryFilter] = useState<string>("all");
+  const [hoveredStat, setHoveredStat] = useState<number | null>(null);
 
   const filteredMunicipalities = useMemo(() => {
     if (directoryFilter === "1st-district") {
@@ -71,8 +75,18 @@ export function MunicipalityExplorer() {
         </div>
       </header>
 
+      <ScrollIsland topics={[
+        {id:"overview",title:"Province overview"},
+        {id:"municipalities",title:"City and municipalities"},
+        {id:"services",title:"Provincial frontline services"},
+        {id:"statistics",title:"La Union at a glance"},
+        {id:"leadership",title:"Provincial leadership"},
+        {id:"budget",title:"Public information"},
+        {id:"hotlines",title:"Emergency hotlines"},
+      ]}/>
+
       {/* 2. Hero Section with 3D Map on Right Side */}
-      <section className="elyu-hero-section-2col">
+      <section id="overview" className="elyu-hero-section-2col">
         <div className="hero-2col-container">
           {/* Left Column: Hero Content & Search Bar */}
           <div className="hero-left-column">
@@ -125,8 +139,6 @@ export function MunicipalityExplorer() {
           </div>
         </div>
       </section>
-
-      <CurrencySwapCard />
 
       {/* 3. 20 LGUs Municipality Directory Grid */}
       <section id="municipalities" className="elyu-directory-section">
@@ -236,7 +248,7 @@ export function MunicipalityExplorer() {
             {eyebrow:"Public records",title:"Knowledge Resources Hub",description:"Published provincial documents grouped by the official resource hub.",facts:[],route:"/official-directory/resources",icon:File01Icon},
             {eyebrow:"Public contact",title:"Provincial Contact Directory",description:"Official Provincial Capitol and emergency contact information.",facts:[],route:"/official-directory/contacts",icon:Call02Icon},
             {eyebrow:"Fiscal transparency",title:"Provincial Budget Records",description:"Annual Budget, Local Expenditure Program, and Special Education Fund records published by the Province of La Union.",facts:[],route:"/transparency?resource=annual-budget-local-expenditure-program",icon:File01Icon},
-          ].map((source)=><Link href={source.route} className="service-feature-card service-source-link" key={source.title}>
+          ].map((source,index)=><Link href={source.route} className={`service-feature-card service-source-link service-bento-card service-bento-${index + 1}`} key={source.title}>
             <div className="service-source-trigger">
               <div className="service-card-icon-slot"><HugeiconsIcon icon={source.icon}/></div>
               <div className="service-card-content">
@@ -244,14 +256,13 @@ export function MunicipalityExplorer() {
                 <h3 className="service-title">{source.title}</h3>
                 <p className="service-desc">{source.description}</p>
               </div>
-              <span className="service-source-chevron" aria-hidden="true">→</span>
             </div>
           </Link>)}
         </div>
       </section>
 
       {/* 5. Facts & Demographics Grid */}
-      <section className="elyu-numbers-section">
+      <section id="statistics" className="elyu-numbers-section">
         <div className="section-header-block">
           <span className="section-badge">Demographics</span>
           <h2 className="section-title">La Union at a Glance</h2>
@@ -260,32 +271,27 @@ export function MunicipalityExplorer() {
           </p>
         </div>
 
-        <div className="facts-data-grid">
-          <div className="fact-data-card">
-            <strong className="fact-value">825,072</strong>
-            <span className="fact-label">Total Population</span>
-            <small className="fact-note">2024 POPCEN Census</small>
-          </div>
-          <div className="fact-data-card">
-            <strong className="fact-value">1,493.09 km²</strong>
-            <span className="fact-label">Land Area</span>
-            <small className="fact-note">DENR Cadastral Survey</small>
-          </div>
-          <div className="fact-data-card">
-            <strong className="fact-value">576</strong>
-            <span className="fact-label">Barangays</span>
-            <small className="fact-note">Across 20 LGUs</small>
-          </div>
-          <div className="fact-data-card">
-            <strong className="fact-value">2</strong>
-            <span className="fact-label">Legislative Districts</span>
-            <small className="fact-note">PSA PSGC</small>
-          </div>
-          <div className="fact-data-card">
-            <strong className="fact-value">6</strong>
-            <span className="fact-label">Provincial Hospitals</span>
-            <small className="fact-note">LUMC + 5 District Hospitals</small>
-          </div>
+        <div className="facts-data-grid province-stats-bento">
+          {[
+            {value:"825,072",label:"Total Population",note:"2024 POPCEN Census"},
+            {value:"1,493.09 km²",label:"Land Area",note:"DENR Cadastral Survey"},
+            {value:"576",label:"Barangays",note:"Across 20 LGUs"},
+            {value:"2",label:"Legislative Districts",note:"PSA PSGC"},
+            {value:"6",label:"Provincial Hospitals",note:"LUMC + 5 District Hospitals"},
+          ].map((stat,index)=><motion.article
+            className={`fact-data-card province-stat-card province-stat-${index + 1}`}
+            key={stat.label}
+            onMouseEnter={()=>setHoveredStat(index)}
+            onMouseLeave={()=>setHoveredStat(null)}
+          >
+            {index===0&&<div className="province-stat-bars" aria-hidden="true">{[40,70,45,90,65,85,35,60,50,80,55,75].map((height,bar)=><motion.i key={bar} initial={{height:`${height}%`}} animate={hoveredStat===0?{height:[`${height}%`,`${Math.max(15,height-30)}%`,`${height}%`]}:{height:`${height}%`}} transition={{duration:2,repeat:hoveredStat===0?Infinity:0,delay:bar*.05,ease:"easeInOut"}}/>)}</div>}
+            <div className="province-stat-copy">
+              <strong className="fact-value">{stat.value}</strong>
+              <span className="fact-label">{stat.label}</span>
+              <small className="fact-note">{stat.note}</small>
+            </div>
+          </motion.article>)}
+          <CurrencySwapCard />
         </div>
       </section>
 
@@ -425,66 +431,48 @@ export function MunicipalityExplorer() {
         </aside>
       </section>
 
-      {/* 9. Emergency Hotlines (LIGHT/CLEAN - NO BLACK CARDS) */}
-      <section id="hotlines" className="elyu-hotlines-section">
-        <div className="section-header-block">
-          <span className="section-badge">Emergency Directory</span>
-          <h2 className="section-title">24/7 Provincial Assistance</h2>
-          <p className="section-description">
-            Immediate dispatch lines to police, medical rescue, disaster management, and provincial operations.
-          </p>
-        </div>
-
-        <div className="hotlines-cards-grid">
-          <a href="tel:911" className="hotline-card clean-priority">
-            <div className="hotline-icon-slot">
-              <HugeiconsIcon icon={Call02Icon} />
-            </div>
-            <div className="hotline-info">
-              <small>National Emergency Line</small>
-              <strong>911</strong>
-              <span>Police, Fire, and Ambulance Dispatch</span>
-            </div>
-            <span className="hotline-call-btn">Emergency 24/7</span>
-          </a>
-
-          <a href="tel:09985611519" className="hotline-card">
-            <div className="hotline-icon-slot">
-              <HugeiconsIcon icon={Call02Icon} />
-            </div>
-            <div className="hotline-info">
-              <small>La Union PDRRMO Hotline</small>
-              <strong>0998 561 1519</strong>
-              <span>Provincial Disaster Operations Center</span>
-            </div>
-            <span className="hotline-call-btn">Call Dispatch</span>
-          </a>
-
-          <a href="tel:0722425550" className="hotline-card">
-            <div className="hotline-icon-slot">
-              <HugeiconsIcon icon={Building03Icon} />
-            </div>
-            <div className="hotline-info">
-              <small>Provincial Capitol Trunkline</small>
-              <strong>(072) 242-5550</strong>
-              <span>Provincial Government Contact Desk</span>
-            </div>
-            <span className="hotline-call-btn">Call Desk</span>
-          </a>
-
-          <a href="tel:0726075541" className="hotline-card">
-            <div className="hotline-icon-slot">
-              <HugeiconsIcon icon={Hospital01Icon} />
-            </div>
-            <div className="hotline-info">
-              <small>La Union Medical Center (LUMC)</small>
-              <strong>(072) 607-5541</strong>
-              <span>Emergency Trauma &amp; Admissions</span>
-            </div>
-            <span className="hotline-call-btn">Call Hospital</span>
-          </a>
-        </div>
-      </section>
+      {/* 9. Emergency Hotlines */}
+      <Contact5
+        id="hotlines"
+        badge="Emergency Directory"
+        heading="24/7 Provincial Assistance"
+        description="Immediate dispatch lines to police, medical rescue, disaster management, and provincial operations."
+        contactMethods={[
+          {
+            id: "national-emergency",
+            icon: <HugeiconsIcon icon={Call02Icon} />,
+            title: "National Emergency Line",
+            description: "Police, fire, and ambulance dispatch anywhere in the province.",
+            details: "911",
+            href: "tel:911",
+          },
+          {
+            id: "pdrrmo",
+            icon: <HugeiconsIcon icon={Call02Icon} />,
+            title: "La Union PDRRMO",
+            description: "Provincial disaster operations center for rescue and calamity response.",
+            details: "0998 561 1519",
+            href: "tel:09985611519",
+          },
+          {
+            id: "capitol",
+            icon: <HugeiconsIcon icon={Building03Icon} />,
+            title: "Provincial Capitol Trunkline",
+            description: "Provincial Government contact desk for offices and public services.",
+            details: "(072) 242-5550",
+            href: "tel:0722425550",
+          },
+          {
+            id: "lumc",
+            icon: <HugeiconsIcon icon={Hospital01Icon} />,
+            title: "La Union Medical Center",
+            description: "Emergency trauma and admissions at the provincial medical center.",
+            details: "(072) 607-5541",
+            href: "tel:0726075541",
+          },
+        ]}
+        footerText="Hotlines are published by the Provincial Government of La Union. For life-threatening emergencies, call 911 first, then notify the local disaster office."
+      />
 
       {/* 10. Minimalist Footer */}
       <footer className="elyu-minimal-footer">

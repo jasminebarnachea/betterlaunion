@@ -1,4 +1,6 @@
 @import "./modern-minimal.css";
+@import "./service-cards.css";
+@import "./contact-directory.css";
 
 /* Base Resets */
 *, *::before, *::after {
@@ -105,6 +107,34 @@ a {
   .elyu-portal-home .map-ctrl-btn-icon,.elyu-portal-home .filter-chip-compact{min-width:72px;min-height:31px;padding:5px 8px;font-size:9px}
 }
 
+/* Municipality header must use the full available row beside the sidebar. */
+.municipality-profile-app .profile-sticky-nav{padding-right:16px}
+.municipality-profile-app .profile-nav-inner{width:100%;max-width:none;margin:0}
+
+/* Final map-directory state overrides. */
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item,
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item:hover,
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item.active{border:0;background:transparent!important;box-shadow:none}
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item:hover,
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item.active{color:#111}
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item.active .brgy-label-text{text-decoration:underline;text-decoration-color:#aaa;text-underline-offset:4px}
+.municipality-profile-app .municipality-tourist-list>button.active{background:#ecece8;color:#111}
+.municipality-profile-app .light-municipal-map .elyu-map-marker.active{z-index:4;border-color:#111;background:#111;color:#fff;transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.28)}
+
+/* Map directory controls: icon-and-label rows without tile backgrounds. */
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item,
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item:hover,
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item.active{
+  border:0;
+  background:transparent!important;
+  box-shadow:none;
+}
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item:hover,
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item.active{color:#111}
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item.active .brgy-label-text{text-decoration:underline;text-decoration-color:#aaa;text-underline-offset:4px}
+.municipality-profile-app .municipality-tourist-list>button.active{background:#ecece8;color:#111}
+.municipality-profile-app .light-municipal-map .elyu-map-marker.active{z-index:4;border-color:#111;background:#111;color:#fff;transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.28)}
+
 /* Give the province map more breathing room below the hero top edge. */
 .elyu-portal-home .hero-right-column{margin-top:-26px;padding-top:0}
 .elyu-portal-home .mega-nav-minimal.collapsed{margin-left:auto}
@@ -132,6 +162,9 @@ a {
   font-size:15px;
 }
 .municipality-profile-app::before{display:none!important}
+/* Anchor jumps (sidebar nav, breadcrumbs, "All Local Hotlines") must clear
+   the sticky header instead of landing flush under it. */
+.municipality-profile-app [id]{scroll-margin-top:74px}
 .municipality-profile-app ::selection{background:#0a0a0a;color:#fff}
 .municipality-profile-app .profile-sticky-nav{min-height:58px;padding:0 24px;border-bottom:1px solid #e9e9e9;background:rgba(255,255,255,.94);box-shadow:none;backdrop-filter:blur(12px)}
 .municipality-profile-app .profile-nav-inner{min-height:58px;max-width:896px}
@@ -144,7 +177,7 @@ a {
 .municipality-profile-app .hero-top-meta-row{padding:0 0 20px;border:0;border-bottom:1px solid #e9e9e9;border-radius:0;background:transparent}
 .municipality-profile-app .profile-breadcrumb-row,.municipality-profile-app .hero-badge-cluster{font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
 .municipality-profile-app .hero-district-pill,.municipality-profile-app .hero-class-pill{padding:3px 8px;border:1px solid #d4d4d4;border-radius:999px;background:#fff;color:#737373}
-.municipality-profile-app .hero-main-grid{position:relative;grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);gap:24px;padding:56px 0;border:0}
+.municipality-profile-app .hero-main-grid{position:relative;overflow:hidden;grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);gap:24px;padding:56px 0;border:0}
 .municipality-profile-app .hero-main-grid::after{content:"";position:absolute;z-index:0;top:16px;right:-28px;width:190px;height:150px;background-image:radial-gradient(circle,#0a0a0a 1px,transparent 1.2px);background-size:9px 9px;opacity:.1;mask-image:radial-gradient(circle at center,#000,transparent 72%);pointer-events:none}
 .municipality-profile-app .municipality-identity-card,.municipality-profile-app .municipality-description-card{position:relative;z-index:1;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 .municipality-profile-app .municipality-identity-card::before{display:none}
@@ -202,7 +235,146 @@ a {
 .municipality-profile-app .place-item-card:hover{transform:translateY(-2px);box-shadow:0 18px 36px -20px rgba(0,0,0,.4)}
 .municipality-profile-app .profile-footer-bar{border-top:1px solid #e9e9e9;background:#0a0a0a}
 
-@media(prefers-reduced-motion:reduce){.municipality-profile-app *,.municipality-profile-app *::before,.municipality-profile-app *::after{animation:none!important;transition:none!important}}
+/* On-page navigation sidebar — same directory language as the Citizen's
+   Charter sidebar (mono labels, pill-active rows), opened/closed with a
+   sliding transform so it can dock in the side gutter on wide screens. */
+.municipality-side-nav-toggle{position:fixed;top:50%;left:12px;z-index:110;display:grid;width:44px;height:44px;transform:translateY(-50%);place-items:center;border:1px solid #e9e9e9;border-radius:50%;background:#0a0a0a;color:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.45);cursor:pointer;transition:left .36s cubic-bezier(.4,0,.2,1),background .2s ease}
+.municipality-side-nav-toggle:hover{background:#262626}
+.municipality-side-nav-toggle svg{width:18px;height:18px;transition:transform .36s cubic-bezier(.4,0,.2,1)}
+.municipality-side-nav-toggle.open{left:calc(min(78vw,300px) + 12px)}
+.municipality-side-nav-toggle.docked{left:16px}
+.municipality-side-nav-toggle.open.docked{left:288px}
+.municipality-side-nav-toggle.open svg{transform:rotate(180deg)}
+/* Width/position: React measures the real rendered content gutter (it has
+   moved more than once) and toggles the "docked" class, rather than this
+   CSS guessing a viewport breakpoint that could drift out of sync with it. */
+.municipality-side-nav{position:fixed;top:59px;left:0;z-index:105;display:flex;width:min(78vw,300px);height:calc(100dvh - 59px);flex-direction:column;padding:24px 14px;border-right:1px solid #e9e9e9;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 28px 60px -30px rgba(0,0,0,.35);opacity:0;transform:translateX(-100%);transition:transform .38s cubic-bezier(.4,0,.2,1),opacity .28s ease,width .2s ease;pointer-events:none;overflow-y:auto}
+.municipality-side-nav.docked{width:272px}
+.municipality-side-nav.open{opacity:1;transform:translateX(0);pointer-events:auto}
+.municipality-side-nav-label{margin:0 0 12px;padding:0 10px;color:#a3a3a3;font-family:"Geist Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.municipality-side-nav nav{display:grid;gap:2px}
+.municipality-side-nav nav a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:9px;color:#525252;font-size:12px;font-weight:500;text-decoration:none;transition:background .18s ease,color .18s ease}
+.municipality-side-nav nav a:hover{background:#f5f5f5;color:#0a0a0a}
+.municipality-side-nav nav a.active{background:#0a0a0a;color:#fff}
+.municipality-side-nav nav a .nav-index{min-width:16px;color:#a3a3a3;font-family:"Geist Mono",ui-monospace,monospace;font-size:9px;font-weight:700}
+.municipality-side-nav nav a.active .nav-index{color:#fff}
+.municipality-side-nav-backdrop{position:fixed;inset:0;z-index:100;background:rgba(10,10,10,.35);opacity:0;pointer-events:none;transition:opacity .28s ease}
+.municipality-side-nav-backdrop.open{opacity:1;pointer-events:auto}
+.municipality-side-nav-backdrop.docked{display:none}
+
+/* The municipality navigator is a push drawer on desktop: opening it
+   reserves real layout space and closing it restores the full-width page. */
+.municipality-profile-app{box-sizing:border-box;padding-left:0;transition:padding-left .42s cubic-bezier(.16,1,.3,1)}
+@media(min-width:1101px){
+  .municipality-profile-app{padding-left:76px}
+  .municipality-profile-app.municipality-sidebar-open{padding-left:264px}
+  .municipality-side-nav-backdrop,.municipality-side-nav-backdrop.open{display:none;opacity:0;pointer-events:none}
+}
+@media(max-width:1100px){
+  .municipality-profile-app,.municipality-profile-app.municipality-sidebar-open{padding-left:0}
+}
+
+/* macOS-style municipality rail from the supplied component design. */
+.macos-municipality-sidebar,.macos-municipality-sidebar.open,.macos-municipality-sidebar.collapsed{top:71px;bottom:12px;left:12px;height:calc(100dvh - 83px);max-height:none;padding:8px;border:0;border-radius:24px;background:#e5e5e5;box-shadow:none;opacity:1;transform:translateX(0);pointer-events:auto;overflow:hidden;transition:background-color .9s ease-out}
+.macos-municipality-sidebar.open{background:#fff;box-shadow:0 18px 42px -30px rgba(0,0,0,.32)}
+.macos-municipality-sidebar.collapsed{background:#fff;box-shadow:0 10px 30px -22px rgba(0,0,0,.35)}
+.macos-sidebar-controls{display:flex;width:100%;min-height:48px;flex:0 0 auto;align-items:center;justify-content:center;padding:8px;color:#404040}
+.macos-sidebar-controls.open{justify-content:space-between;gap:12px}
+.macos-sidebar-title{min-width:0;overflow:hidden;color:#525252;font:700 9px/1.2 var(--font-mono);letter-spacing:.08em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
+.macos-sidebar-controls button{display:grid;flex:0 0 auto;width:32px;height:32px;place-items:center;border:0;border-radius:9px;background:transparent;color:inherit;cursor:pointer;transition:background .2s ease,color .2s ease}
+.macos-sidebar-controls button:hover{background:#d4d4d4;color:#111}
+.macos-sidebar-controls button svg{width:20px;height:20px}
+.macos-municipality-sidebar nav{position:relative;z-index:1;display:flex;width:100%;margin-top:16px;flex-direction:column;gap:8px;white-space:nowrap}
+.macos-municipality-sidebar .municipality-side-nav-label{margin:0;padding:0 12px 4px}
+.macos-municipality-sidebar nav a{position:relative;isolation:isolate;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;overflow:hidden;padding:12px 14px;border-radius:10px;background:transparent!important;color:#737373;font-size:12px;letter-spacing:-.01em}
+.macos-municipality-sidebar nav a:is(:hover,.active){color:#171717}
+.macos-municipality-sidebar nav a>*:not(.macos-sidebar-active):not(.macos-sidebar-hover){position:relative;z-index:2}
+.macos-municipality-sidebar .macos-sidebar-active,.macos-municipality-sidebar .macos-sidebar-hover{position:absolute;z-index:0;inset:0;border-radius:10px;background:#d4d4d4}
+.macos-municipality-sidebar .macos-sidebar-hover{background:rgba(212,212,212,.55)}
+.macos-municipality-sidebar nav a.active .nav-index{color:#525252}
+.macos-municipality-sidebar .nav-label{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1100px){.macos-municipality-sidebar,.macos-municipality-sidebar.open,.macos-municipality-sidebar.collapsed{top:71px;height:calc(100dvh - 83px)}}
+
+/* Rounded breadcrumb-08 treatment shared by municipality and portal pages. */
+.pill-breadcrumb{display:block!important;width:fit-content;max-width:100%;font-family:inherit!important;font-size:12px!important;letter-spacing:0!important;text-transform:none!important}
+.pill-breadcrumb ol{display:flex;min-height:36px;max-width:100%;align-items:center;gap:10px;margin:0;padding:0 15px;overflow:hidden;border:1px solid rgba(210,210,204,.78);border-radius:999px;background:#fff;color:#777;box-shadow:0 1px 2px rgba(0,0,0,.04);list-style:none}
+.pill-breadcrumb li{display:flex;min-width:0;align-items:center;gap:10px;white-space:nowrap}
+.pill-breadcrumb a,.pill-breadcrumb button,.pill-breadcrumb-current{overflow:hidden;color:#777!important;font:500 12px/1.2 inherit;text-decoration:none!important;text-overflow:ellipsis;white-space:nowrap}
+.pill-breadcrumb button{padding:0;border:0;background:transparent;cursor:pointer}
+.pill-breadcrumb a:hover,.pill-breadcrumb button:hover{color:#111!important}
+.pill-breadcrumb-home{display:grid!important;flex:0 0 auto;width:18px;height:18px;place-items:center;border-radius:4px}
+.pill-breadcrumb-home svg{width:14px;height:14px}
+.pill-breadcrumb-separator{color:#aaa}
+.pill-breadcrumb .pill-breadcrumb-current{color:#222!important;font-weight:600}
+.resource-breadcrumbs.pill-breadcrumb strong{max-width:none}
+@media(max-width:620px){.pill-breadcrumb ol{gap:7px;padding-inline:12px}.pill-breadcrumb li{gap:7px}.pill-breadcrumb a,.pill-breadcrumb button,.pill-breadcrumb-current{max-width:34vw;font-size:11px}}
+
+/* Municipality map directory: barangays left, boundary map center, tourism right. */
+.municipality-profile-app .municipality-map-explorer-modern{overflow:hidden}
+.municipality-profile-app .municipality-map-directory-layout{display:grid;height:620px;grid-template-columns:260px minmax(0,1fr) 280px;background:#fff}
+.municipality-profile-app .municipality-map-directory-layout>.modern-map-shell,.municipality-profile-app .municipality-map-directory-layout>.light-municipal-map{height:620px!important;min-height:620px!important;max-height:620px!important;border-inline:1px solid #e2e2dd}
+.municipality-profile-app .barangay-directory-card-clean,.municipality-profile-app .municipality-tourist-directory{min-width:0;max-height:none;padding:0;background:#fafaf8;overflow:hidden}
+.municipality-profile-app .map-directory-panel-header{padding:20px 18px 16px;border-bottom:1px solid #e2e2dd;background:#fff}
+.municipality-profile-app .map-directory-panel-header span{color:#888;font:700 8px var(--font-mono);letter-spacing:.1em;text-transform:uppercase}
+.municipality-profile-app .map-directory-panel-header h3{margin:7px 0 5px;color:#111;font-size:16px;letter-spacing:-.025em}
+.municipality-profile-app .map-directory-panel-header p,.municipality-profile-app .map-directory-panel-header em{display:block;margin:0;color:#888;font-size:9px;line-height:1.5;font-style:normal}
+.municipality-profile-app .barangay-directory-card-clean .barangays-clean-grid{display:flex;height:calc(100% - 93px);padding:10px;flex-direction:column;gap:3px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#bbb transparent}
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item{display:grid;flex:0 0 auto;width:100%;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:center;padding:10px 9px;border:0;border-radius:8px;background:transparent;color:#666;font-size:10px;font-weight:600;line-height:1.35;text-align:left;cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s ease}
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item .brgy-circle-badge{display:none}
+.municipality-profile-app .barangay-directory-card-clean .barangay-button-icon{width:14px;height:14px;color:#999}
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item:hover{background:#ecece8;color:#111;transform:translateX(2px)}
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item.active{background:#deded9;color:#111}
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item.active .barangay-button-icon{color:#111}
+.municipality-profile-app .municipality-tourist-directory{display:flex;flex-direction:column}
+.municipality-profile-app .municipality-tourist-list{display:flex;min-height:0;padding:10px;flex:1;flex-direction:column;gap:3px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#bbb transparent}
+.municipality-profile-app .municipality-tourist-list>button{display:grid;width:100%;grid-template-columns:25px minmax(0,1fr) 15px;gap:8px;align-items:start;padding:12px 9px;border:0;border-radius:9px;background:transparent;color:#666;text-align:left;cursor:pointer}
+.municipality-profile-app .municipality-tourist-list>button:hover{background:#e7e7e3;color:#111}
+.municipality-profile-app .municipality-tourist-list>button>b{color:#999;font:700 8px var(--font-mono)}
+.municipality-profile-app .municipality-tourist-list>button>span{display:grid;min-width:0;gap:4px}
+.municipality-profile-app .municipality-tourist-list strong{color:#222;font-size:10px;line-height:1.4}
+.municipality-profile-app .municipality-tourist-list small{overflow:hidden;color:#888;font-size:8px;line-height:1.45;text-overflow:ellipsis}
+.municipality-profile-app .municipality-tourist-list svg{width:13px;height:13px}
+.municipality-profile-app .map-toolbar-copy>small{display:block;margin-top:3px;color:#888;font-size:8px;font-weight:500}
+.municipality-map-explorer-modern.municipality-map-fullscreen{position:fixed!important;z-index:9999;inset:0;display:grid;width:100vw;height:100dvh;padding:16px;grid-template-rows:auto minmax(0,1fr);gap:10px;background:#f7f7f5}
+.municipality-map-fullscreen .municipality-map-directory-layout{height:100%;min-height:0}
+.municipality-map-fullscreen .municipality-map-directory-layout>.modern-map-shell,.municipality-map-fullscreen .municipality-map-directory-layout>.light-municipal-map{height:100%!important;min-height:0!important;max-height:none!important}
+@media(max-width:1100px){.municipality-profile-app .municipality-map-directory-layout{grid-template-columns:220px minmax(0,1fr) 230px}}
+@media(max-width:850px){.municipality-profile-app .municipality-map-directory-layout{height:auto;grid-template-columns:1fr 1fr;grid-template-areas:"map map" "barangays tourism"}.municipality-profile-app .municipality-map-directory-layout>.modern-map-shell{grid-area:map;height:500px!important;min-height:500px!important;max-height:500px!important;border:0;border-bottom:1px solid #e2e2dd}.municipality-profile-app .barangay-directory-card-clean{grid-area:barangays;height:420px;border-right:1px solid #e2e2dd}.municipality-profile-app .municipality-tourist-directory{grid-area:tourism;height:420px}.municipality-map-fullscreen .municipality-map-directory-layout{height:100%;grid-template-rows:minmax(0,1fr) 260px}.municipality-map-fullscreen .municipality-map-directory-layout>.modern-map-shell{height:100%!important;min-height:0!important;max-height:none!important}.municipality-map-fullscreen .barangay-directory-card-clean,.municipality-map-fullscreen .municipality-tourist-directory{height:260px}}
+@media(max-width:560px){.municipality-profile-app .municipality-map-directory-layout{grid-template-columns:1fr;grid-template-areas:"map" "barangays" "tourism"}.municipality-profile-app .municipality-map-directory-layout>.modern-map-shell{height:420px!important;min-height:420px!important;max-height:420px!important}.municipality-profile-app .barangay-directory-card-clean,.municipality-profile-app .municipality-tourist-directory{height:340px;border-right:0;border-bottom:1px solid #e2e2dd}.municipality-map-explorer-modern.municipality-map-fullscreen{padding:8px}.municipality-map-fullscreen .municipality-map-directory-layout{overflow-y:auto;grid-template-rows:420px 300px 300px}.municipality-map-fullscreen .municipality-map-directory-layout>.modern-map-shell{height:420px!important;min-height:420px!important}}
+.municipality-profile-app .weather-only-grid{display:block;max-width:760px;margin-inline:auto}
+
+/* Province statistics — supplied animated bento-card language. */
+.elyu-portal-home .elyu-numbers-section{width:100%;max-width:1200px;margin-right:auto;margin-left:auto;padding-right:24px;padding-left:24px}
+.elyu-portal-home .province-stats-bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.elyu-portal-home .province-stat-card{position:relative;display:flex;min-height:260px;padding:24px;justify-content:flex-end;overflow:hidden;border:0;border-radius:16px;background:#f1f1ef;box-shadow:inset 0 0 2px 2px #fff,inset 0 0 0 1px rgba(0,0,0,.2),0 0 0 1px rgba(0,0,0,.08),0 1px 2px -1px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.06);transition:transform .3s ease}
+.elyu-portal-home .province-stat-card:hover{border-color:transparent;transform:translateY(-3px)}
+.elyu-portal-home .province-stat-1{grid-column:span 2;min-height:320px}
+.province-stat-copy{position:relative;z-index:2;display:flex;flex-direction:column}
+.elyu-portal-home .province-stat-card .fact-value{margin-bottom:7px;color:#171717;font-family:var(--font-sans);font-size:clamp(28px,3vw,42px);font-weight:700;letter-spacing:-.045em}
+.elyu-portal-home .province-stat-card .fact-label{color:#222;font-size:17px;font-weight:600}
+.elyu-portal-home .province-stat-card .fact-note{margin-top:5px;color:#777;font-size:12px;line-height:1.5}
+.province-stat-bars{position:absolute;z-index:1;top:28px;right:24px;left:24px;display:flex;height:120px;align-items:flex-end;gap:7px;overflow:hidden}
+.province-stat-bars i{display:block;width:100%;border-radius:3px 3px 0 0;background:#171717}
+@media(max-width:800px){.elyu-portal-home .province-stats-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.elyu-portal-home .province-stat-1{grid-column:span 2}}
+@media(max-width:540px){.elyu-portal-home .province-stats-bento{grid-template-columns:1fr}.elyu-portal-home .province-stat-1{grid-column:1}.elyu-portal-home .province-stat-card{min-height:230px}}
+
+/* Floating scroll island for homepage section navigation. */
+.homepage-scroll-island{position:fixed;z-index:9997;top:88px;right:0;left:0;display:flex;width:100%;justify-content:center;pointer-events:none}
+.scroll-island-shell{flex:0 0 auto;width:210px;pointer-events:auto;overflow:hidden;border:1px solid #deded9;background:#fff;color:#171717;box-shadow:0 16px 42px -24px rgba(0,0,0,.32)}
+.scroll-island-trigger{display:grid;width:100%;height:44px;padding:0 11px;grid-template-columns:24px auto 16px 1fr;gap:7px;align-items:center;border:0;background:transparent;color:#171717;cursor:pointer;text-align:left}
+.scroll-island-progress{position:relative;width:24px;height:24px;border-radius:50%}
+.scroll-island-progress i{position:absolute;inset:3px;border-radius:50%;background:#fff}
+.scroll-island-trigger strong{font-size:14px;font-weight:600}
+.scroll-island-trigger>span:nth-of-type(2){display:grid;place-items:center;color:#737373}
+.scroll-island-trigger svg{width:16px;height:16px}
+.scroll-island-trigger>b{justify-self:end;padding:3px 7px;border-radius:999px;background:#f0f0ed;color:#525252;font-size:12px;font-variant-numeric:tabular-nums}
+.scroll-island-shell nav{max-height:52vh;padding:4px 10px 10px;overflow-y:auto;border-top:1px solid #e7e7e2}
+.scroll-island-shell nav button{display:block;width:100%;overflow:hidden;padding:8px 7px;border:0;border-radius:8px;background:transparent;color:#737373;font-size:12px;text-align:left;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.scroll-island-shell nav button:hover{background:#f0f0ed;color:#111}
+.scroll-island-backdrop{position:fixed;z-index:9996;inset:0;border:0;background:rgba(255,255,255,.35);backdrop-filter:blur(5px)}
+@media(max-width:600px){.homepage-scroll-island{top:76px}.scroll-island-shell{max-width:calc(100vw - 28px)}}
+
+@media(prefers-reduced-motion:reduce){.municipality-profile-app,.municipality-profile-app *,.municipality-profile-app *::before,.municipality-profile-app *::after{animation:none!important;transition:none!important}}
 @media(max-width:900px){.municipality-profile-app .hero-main-grid{grid-template-columns:1fr}.municipality-profile-app .municipality-description-card{padding-top:18px;border-top:1px solid #e9e9e9}.municipality-profile-app .profile-hero-metrics-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.municipality-profile-app .profile-hero-modern-container,.municipality-profile-app .profile-section,.municipality-profile-app .profile-emergency-strip{width:calc(100% - 28px)}.municipality-profile-app .profile-hero-modern-container{padding-top:34px}.municipality-profile-app .profile-jump-links{display:none}.municipality-profile-app .hero-main-grid{padding:38px 0}.municipality-profile-app .hero-town-headline{font-size:48px}.municipality-profile-app .profile-section{padding-top:54px;padding-bottom:54px}.municipality-profile-app .emergency-strip-inner{grid-template-columns:1fr}.municipality-profile-app .flood-resource-project-grid{grid-template-columns:1fr}}
 
@@ -954,9 +1126,10 @@ a {
 /* Tourism combines destination discovery and map focus in one directory panel. */
 .tourism-destination-map{width:min(1120px,calc(100% - 48px));margin:0 auto 72px}.tourism-destination-map>header{padding:34px 0 24px;border-bottom:1px solid #e4e4df}.tourism-destination-map>header span{color:#888!important;font:700 8px var(--font-mono)!important;letter-spacing:.09em}.tourism-destination-map>header h2{font-size:clamp(34px,5vw,62px)!important}.tourism-map-directory{display:grid;grid-template-columns:minmax(0,1fr) 340px;overflow:hidden;margin-top:24px;border:1px solid #e2e2dd;border-radius:16px;background:#fff}.tourism-map-directory .tourism-map-shell{height:940px;border:0;border-radius:0}.tourism-map-directory .tourism-map-shell .province-3d-map-container{display:block;height:100%}.tourism-map-directory .tourism-map-shell .map-3d-stage{height:100%}.tourism-place-sidebar{max-height:940px;padding:12px;border-left:1px solid #e2e2dd;background:#fafaf8;overflow-y:auto}.tourism-place-sidebar>span{display:block;padding:9px 8px 13px;color:#888;font:700 8px var(--font-mono);letter-spacing:.09em;text-transform:uppercase}.tourism-place-sidebar>div{display:grid;gap:3px}.tourism-place-sidebar article{overflow:hidden;border-radius:9px}.tourism-place-sidebar article.active{border:1px solid #d9d9d4;background:#fff}.tourism-place-sidebar article>button{display:grid;width:100%;grid-template-columns:25px minmax(0,1fr) 14px;align-items:center;gap:8px;padding:12px 10px;border:0;border-radius:8px;background:transparent;color:#666;text-align:left;cursor:pointer}.tourism-place-sidebar article:not(.active)>button:hover{background:#ecece8;color:#111}.tourism-place-sidebar article>button>b{color:#999;font:700 8px var(--font-mono)}.tourism-place-sidebar article>button span{display:grid;gap:3px}.tourism-place-sidebar article>button small{color:#999;font:700 7px var(--font-mono);letter-spacing:.06em;text-transform:uppercase}.tourism-place-sidebar article>button strong{color:#111;font-size:10px;line-height:1.35}.tourism-place-sidebar article>button svg{width:12px;height:12px;transition:transform .2s ease}.tourism-place-sidebar article.active>button svg{transform:rotate(90deg)}.tourism-place-expanded{padding:0 18px 15px 43px}.tourism-place-expanded p{margin:0 0 12px;color:#70706b;font-size:9px;line-height:1.6}.tourism-place-expanded a{display:inline-flex;align-items:center;gap:5px;color:#111;font:700 8px var(--font-mono);text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px}.tourism-place-expanded a svg{width:11px;height:11px}.public-portal-app .tourism-places-gallery{display:none}
 .tourism-map-directory .map-town-polygon.active-polygon{fill:#111!important;stroke:#111!important;filter:drop-shadow(0 8px 16px rgba(0,0,0,.22))!important}.tourism-map-directory .map-town-label-wrap.label-active :is(.label-marker-dot,.map-town-text){fill:#111!important}.map-focused-destination{position:absolute;top:18px;left:18px;z-index:25;display:grid;gap:5px;max-width:min(330px,calc(100% - 36px));padding:11px 13px;border:1px solid #d8d8d2;border-radius:9px;background:rgba(255,255,255,.96);box-shadow:0 12px 30px -20px rgba(0,0,0,.35);pointer-events:none}.map-focused-destination small{color:#777;font:700 7px var(--font-mono);letter-spacing:.07em;text-transform:uppercase}.map-focused-destination strong{color:#111;font-size:11px;line-height:1.35}
-.tourism-map-directory{position:relative;display:block}.tourism-map-directory .tourism-map-shell{width:100%}.tourism-place-sidebar{position:absolute;top:16px;right:16px;z-index:30;width:320px;max-height:calc(100% - 32px);border:1px solid #deded8;border-radius:12px;background:rgba(250,250,248,.96);box-shadow:0 22px 52px -38px rgba(0,0,0,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tourism-map-directory{position:relative;display:block}.tourism-map-directory .tourism-map-shell{width:100%}.tourism-place-sidebar{position:absolute;top:52px;right:16px;z-index:30;width:320px;max-height:calc(100% - 68px);border:1px solid #deded8;border-radius:12px;background:rgba(250,250,248,.96);box-shadow:0 22px 52px -38px rgba(0,0,0,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 @media(max-width:900px){.tourism-map-directory .tourism-map-shell{height:840px}.tourism-place-sidebar{position:relative;top:auto;right:auto;width:auto;max-height:none;border:0;border-top:1px solid #e2e2dd;border-radius:0;box-shadow:none;backdrop-filter:none}.tourism-place-sidebar>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.tourism-destination-map{width:calc(100% - 28px)}.tourism-destination-map>header{align-items:flex-start;flex-direction:column}.tourism-map-directory .tourism-map-shell{height:760px}.tourism-place-sidebar>div{grid-template-columns:1fr}}
+.public-portal-app>.portal-main-header+.tourism-destination-map{padding-top:18px}.public-portal-app>.portal-main-header+.tourism-destination-map>header{padding-top:12px}
 
 .governance-directory-hero{max-width:1120px;margin:0 auto;padding:72px 28px 44px;border-bottom:1px solid #e3e3de}.governance-directory-hero>span{color:#888;font:700 9px var(--font-mono);letter-spacing:.1em;text-transform:uppercase}.governance-directory-hero h1{max-width:850px;margin:14px 0 16px;font-size:clamp(42px,7vw,84px);line-height:.94;letter-spacing:-.06em}.governance-directory-hero p{max-width:690px;margin:0;color:#666;font-size:13px;line-height:1.7}
 
@@ -983,7 +1156,7 @@ a {
 .portal-header-container{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 .portal-header-balance{min-width:1px;justify-self:end}
 .mega-nav-minimal.collapsed{position:fixed;top:12px;right:24px;z-index:120}
-.municipality-profile-app .profile-nav-inner{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);width:min(1320px,100%);max-width:1320px}
+.municipality-profile-app .profile-nav-inner{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);width:100%;max-width:none;margin:0}
 .municipality-profile-app .profile-nav-brand{justify-self:start}.municipality-profile-app .mega-nav-minimal{justify-self:center}.municipality-profile-app .profile-nav-actions{justify-self:end}
 @media(max-width:768px){.mega-nav-minimal.collapsed{right:14px}.municipality-profile-app .profile-nav-inner{grid-template-columns:minmax(0,1fr) auto}.municipality-profile-app .profile-nav-actions{grid-column:2}}
 
@@ -999,21 +1172,20 @@ a {
 .transparency-table-section .compact-document-table .table-record-action svg{width:12px;height:12px;flex-basis:12px}
 
 /* Raise the tourism province drawing so the southern boundary remains visible. */
-.tourism-map-directory .tourism-map-shell .map-3d-isometric-wrapper{top:-92px}
-@media(max-width:900px){.tourism-map-directory .tourism-map-shell .map-3d-isometric-wrapper{top:-70px}}
-@media(max-width:600px){.tourism-map-directory .tourism-map-shell .map-3d-isometric-wrapper{top:-48px}}
+.tourism-map-directory .tourism-map-shell .map-3d-isometric-wrapper{top:-330px}
+@media(max-width:900px){.tourism-map-directory .tourism-map-shell .map-3d-isometric-wrapper{top:-270px}}
+@media(max-width:600px){.tourism-map-directory .tourism-map-shell .map-3d-isometric-wrapper{top:-210px}}
 
 /* Verified La Union LEP dashboard. */
-.provincial-budget-dashboard{width:100%;color:#171717}.provincial-budget-dashboard>header{display:flex;justify-content:space-between;gap:28px;align-items:flex-end;padding:30px;border-bottom:1px solid #deded9;background:#111;color:#fff}.provincial-budget-dashboard>header span,.provincial-budget-dashboard article>header span{color:#e8788b;font:700 8px var(--font-mono);letter-spacing:.08em;text-transform:uppercase}.provincial-budget-dashboard>header h2{margin:10px 0 8px;font-size:clamp(30px,4vw,48px);letter-spacing:-.05em}.provincial-budget-dashboard>header p{max-width:620px;margin:0;color:#bbb;font-size:10px;line-height:1.65}.provincial-budget-dashboard>header>div:last-child{display:grid;gap:10px;justify-items:end}.provincial-budget-dashboard>header small{color:#aaa;font:700 8px var(--font-mono);text-transform:uppercase}.provincial-budget-dashboard>header nav{display:flex;gap:5px}.provincial-budget-dashboard>header button{padding:9px 12px;border:1px solid #555;border-radius:8px;background:transparent;color:#bbb;font:700 8px var(--font-mono);cursor:pointer}.provincial-budget-dashboard>header button.active{border-color:#fff;background:#fff;color:#111}.provincial-budget-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #deded9}.provincial-budget-metrics article{padding:20px;border-right:1px solid #deded9}.provincial-budget-metrics article:last-child{border-right:0}.provincial-budget-metrics span{color:#777;font:700 7px var(--font-mono);text-transform:uppercase}.provincial-budget-metrics strong{display:block;margin:9px 0;font:750 clamp(18px,2.2vw,28px) var(--font-mono);letter-spacing:-.04em}.provincial-budget-metrics p{margin:0;color:#888;font-size:8px;line-height:1.5}.provincial-budget-charts{display:grid;grid-template-columns:1fr 1fr}.provincial-budget-charts>article{min-width:0;padding:24px;border-right:1px solid #deded9;border-bottom:1px solid #deded9}.provincial-budget-charts>article:last-child{border-right:0}.provincial-budget-dashboard article>header h3{margin:7px 0 0;font-size:18px}.budget-chart-body{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;align-items:center;margin-top:22px}.provincial-budget-donut{position:relative;width:180px;height:180px}.provincial-budget-donut svg{width:100%;height:100%;overflow:visible;transform:rotate(-90deg)}.provincial-budget-donut svg circle{fill:none;stroke:#ecece8;stroke-width:22}.provincial-budget-donut svg circle:not(:first-child){cursor:pointer;transition:stroke-width .2s,filter .2s}.provincial-budget-donut svg circle:not(:first-child):hover{stroke-width:27;filter:drop-shadow(0 0 4px rgba(0,0,0,.2))}.provincial-budget-donut>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}.provincial-budget-donut small{margin:0;color:#888;font:700 7px var(--font-mono);text-transform:uppercase}.provincial-budget-donut strong{margin-top:4px;font:750 15px var(--font-mono)}.provincial-budget-legend{display:grid;gap:8px}.provincial-budget-legend>div{display:grid;grid-template-columns:8px minmax(0,1fr) auto 28px;gap:7px;align-items:center;padding-bottom:7px;border-bottom:1px solid #ededeb}.provincial-budget-legend i{width:7px;height:7px;border-radius:2px}.provincial-budget-legend span{font-size:8px}.provincial-budget-legend strong{font:700 8px var(--font-mono);white-space:nowrap}.provincial-budget-legend small{margin:0;text-align:right;font:700 7px var(--font-mono)}.provincial-budget-trend{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:center;padding:26px 30px;border-bottom:1px solid #deded9}.provincial-budget-trend header p{margin:8px 0 0;color:#777;font-size:9px}.provincial-budget-line{min-width:0}.provincial-budget-line svg{width:100%;height:auto}.provincial-budget-line line{stroke:#deded9;stroke-width:1}.provincial-budget-line path{fill:none;stroke:#b5122b;stroke-width:3}.provincial-budget-line circle{fill:#fff;stroke:#b5122b;stroke-width:3}.provincial-budget-line text{fill:#555;font:700 10px var(--font-mono);text-anchor:middle}.provincial-budget-dashboard>footer{padding:16px 20px;background:#fafaf8;color:#777;font:700 8px/1.6 var(--font-mono);text-transform:uppercase}
-@media(max-width:1050px){.provincial-budget-metrics{grid-template-columns:1fr 1fr}.provincial-budget-metrics article:nth-child(2){border-right:0}.provincial-budget-charts{grid-template-columns:1fr}.provincial-budget-charts>article{border-right:0}.budget-chart-body{grid-template-columns:200px minmax(0,1fr)}}
-@media(max-width:650px){.provincial-budget-dashboard>header{align-items:flex-start;flex-direction:column}.provincial-budget-dashboard>header>div:last-child{justify-items:start}.provincial-budget-metrics{grid-template-columns:1fr}.provincial-budget-metrics article{border-right:0}.budget-chart-body,.provincial-budget-trend{grid-template-columns:1fr}.provincial-budget-donut{margin:0 auto}.provincial-budget-trend{padding:22px}}
+.provincial-budget-dashboard{width:100%;color:#171717}.provincial-budget-dashboard>header{display:flex;justify-content:space-between;gap:28px;align-items:flex-end;padding:30px;border-bottom:1px solid #deded9;background:#111;color:#fff}.provincial-budget-dashboard>header span,.provincial-budget-dashboard article>header span{color:#e8788b;font:700 8px var(--font-mono);letter-spacing:.08em;text-transform:uppercase}.provincial-budget-dashboard>header h2{margin:10px 0 8px;font-size:clamp(30px,4vw,48px);letter-spacing:-.05em}.provincial-budget-dashboard>header p{max-width:620px;margin:0;color:#bbb;font-size:10px;line-height:1.65}.provincial-budget-dashboard>header>div:last-child{display:grid;gap:10px;justify-items:end}.provincial-budget-dashboard>header small{color:#aaa;font:700 8px var(--font-mono);text-transform:uppercase}.provincial-budget-dashboard>header nav{display:flex;gap:5px}.provincial-budget-dashboard>header button{padding:9px 12px;border:1px solid #555;border-radius:8px;background:transparent;color:#bbb;font:700 8px var(--font-mono);cursor:pointer}.provincial-budget-dashboard>header button.active{border-color:#fff;background:#fff;color:#111}.provincial-budget-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #deded9}.provincial-budget-metrics article{padding:20px;border-right:1px solid #deded9}.provincial-budget-metrics article:last-child{border-right:0}.provincial-budget-metrics span{color:#777;font:700 7px var(--font-mono);text-transform:uppercase}.provincial-budget-metrics strong{display:block;margin:9px 0;font:750 clamp(18px,2.2vw,28px) var(--font-mono);letter-spacing:-.04em}.provincial-budget-metrics p{margin:0;color:#888;font-size:8px;line-height:1.5}.provincial-budget-charts,.provincial-budget-reference-charts{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #deded9;background:#fff}.provincial-budget-charts>article,.provincial-budget-reference-charts>.budget-reference-card{min-width:0;padding:28px;border-right:1px solid #deded9;background:#fff}.provincial-budget-charts>article:last-child,.provincial-budget-reference-charts>.budget-reference-card:last-child{border-right:0}.budget-reference-heading span{color:#777;font:700 8px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;display:block}.budget-reference-heading h3{margin:6px 0 0;font-size:18px;font-weight:700;color:#111}.budget-donut-stage{position:relative;display:flex;justify-content:center;align-items:center;margin:24px 0 20px}.budget-donut-center-copy{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.budget-donut-center-copy p{margin:0;color:#888;font:700 8px var(--font-mono);text-transform:uppercase}.budget-donut-center-copy strong{margin:4px 0 2px;font:750 16px var(--font-mono);color:#111;letter-spacing:-.02em}.budget-donut-center-copy b{color:#b5122b;font:750 9px var(--font-mono)}.budget-reference-legend{display:grid;gap:8px;border-top:1px solid #ededeb;padding-top:16px}.budget-reference-legend-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 8px;border-radius:6px;border-bottom:1px solid #f5f5f3;cursor:pointer;transition:background .15s ease}.budget-reference-legend-row:hover,.budget-reference-legend-row.is-active{background:#f4f4f1}.budget-reference-legend-row>div{display:flex;align-items:center;gap:8px}.budget-reference-legend-row i{width:8px;height:8px;border-radius:2px;display:inline-block;flex-shrink:0}.budget-reference-legend-row span{font-size:9px;color:#333}.budget-reference-legend-row strong{font:700 9px var(--font-mono);color:#111;white-space:nowrap}.budget-reference-legend-row small{margin-left:4px;color:#777;font:700 8px var(--font-mono)}.budget-line-card{padding:28px 30px;border-bottom:1px solid #deded9;background:#fff;border-radius:0}.budget-line-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}.budget-line-header h3{margin:0;font-size:16px;font-weight:700;color:#111}.budget-line-header strong{font:750 18px var(--font-mono);color:#111;margin-right:8px}.budget-line-header span{font:700 9px var(--font-mono);color:#059669}.budget-line-header span em{font-style:normal;color:#888}.budget-line-stats{display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#777;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #f0f0ed}.budget-line-stats strong{font:700 9px var(--font-mono);color:#111;margin-left:4px}.budget-line-stats .positive{color:#059669;font:700 8px var(--font-mono);margin-left:8px}.budget-line-stats b{font:700 9px var(--font-mono);color:#111}.budget-reference-line-chart{width:100%;height:240px}.budget-reference-tooltip{display:grid;gap:3px;padding:8px 10px;border:1px solid #deded9;border-radius:8px;background:#fff;box-shadow:0 9px 22px rgba(17,17,17,.12);text-align:center}.budget-reference-tooltip small{margin:0;color:#888;font:700 7px var(--font-mono)}.budget-reference-tooltip strong{font:750 10px var(--font-mono)}.budget-reference-tooltip span{color:#888;font:700 7px var(--font-mono);text-transform:uppercase}.provincial-budget-dashboard>footer{padding:16px 20px;background:#fafaf8;color:#777;font:700 8px/1.6 var(--font-mono);text-transform:uppercase}@media(max-width:1050px){.provincial-budget-metrics{grid-template-columns:1fr 1fr}.provincial-budget-metrics article:nth-child(2){border-right:0}.provincial-budget-charts,.provincial-budget-reference-charts{grid-template-columns:1fr}.provincial-budget-charts>article,.provincial-budget-reference-charts>.budget-reference-card{border-right:0;border-bottom:1px solid #deded9}}@media(max-width:650px){.provincial-budget-dashboard>header{align-items:flex-start;flex-direction:column}.provincial-budget-dashboard>header>div:last-child{justify-items:start}.provincial-budget-metrics{grid-template-columns:1fr}.provincial-budget-metrics article{border-right:0}.budget-chart-body,.provincial-budget-trend{grid-template-columns:1fr}}
 
 /* Hospital directory controls stay compact so the province remains visible. */
 .hospital-map-stage .map-town-polygon.selected-polygon{fill:url(#hospital-dot-pattern)!important;stroke:#159ed8!important;stroke-width:2.5!important;filter:drop-shadow(0 7px 13px rgba(21,158,216,.2))!important}
 .hospital-map-stage .map-town-label-wrap.label-selected :is(.label-marker-dot,.map-town-text){fill:#075985!important}
-.hospital-map-sidebar{width:286px;padding:9px}.hospital-map-sidebar>header{padding:7px 7px 10px}
+.hospital-map-sidebar{top:96px;width:286px;padding:9px}.hospital-map-sidebar>header{padding:7px 7px 10px}
 .hospital-map-list{gap:2px;padding-top:6px}.hospital-map-list>button{display:grid;width:100%;grid-template-columns:25px minmax(0,1fr);align-items:center;gap:7px;padding:9px 8px;border:0;border-radius:7px;background:transparent;color:#666;text-align:left;cursor:pointer}.hospital-map-list>button:hover{background:#ecece8}.hospital-map-list>button.active{background:#111;color:#fff}.hospital-map-list>button>b{color:inherit;font:700 8px var(--font-mono)}.hospital-map-list>button>span{display:grid;min-width:0;gap:2px}.hospital-map-list>button small{color:inherit;font:700 7px var(--font-mono);letter-spacing:.06em}.hospital-map-list>button strong{overflow:hidden;color:inherit;font-size:9px;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
 .hospital-map-sidebar>.hospital-contact-panel{margin-top:7px;padding:11px 9px 8px;border-top:1px solid #deded8}.hospital-map-sidebar>.hospital-contact-panel>a{font-size:8px}
+@media(max-width:800px){.hospital-map-sidebar{top:auto}}
 
 /* Interactive chart effects from the supplied donut and line references. */
 .provincial-budget-donut>div b{display:block;margin-top:3px;color:#b5122b;font:750 9px var(--font-mono)}
@@ -1024,3 +1196,402 @@ a {
 .provincial-budget-line .budget-hit-point{fill:transparent;stroke:none;cursor:pointer}
 .budget-line-tooltip{display:grid;gap:3px;padding:8px 10px;border:1px solid #deded9;border-radius:8px;background:#fff;box-shadow:0 9px 22px rgba(17,17,17,.12);text-align:center}
 .budget-line-tooltip small{margin:0;color:#888;font:700 7px var(--font-mono)}.budget-line-tooltip strong{font:750 10px var(--font-mono)}
+
+/* Supplied donut and line-chart component styling. */
+.ui-card{box-sizing:border-box}.ui-card-content{width:100%}.donut-chart-root{position:relative;display:flex;align-items:center;justify-content:center}.donut-chart-svg{overflow:visible;transform:rotate(-90deg)}.donut-chart-center{position:absolute;display:flex;align-items:center;justify-content:center;pointer-events:none}.donut-chart-segment{transform-origin:center;transition:filter .2s ease-out,transform .2s ease-out}.donut-chart-segment.is-interactive{cursor:pointer}.chart-container{display:flex;width:100%;justify-content:center;font-size:12px}.chart-container .recharts-surface,.chart-container .recharts-layer{outline:none}.budget-line-header svg,.budget-line-stats svg{display:inline-block;width:13px;height:13px;vertical-align:-2px}.budget-line-stats>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.provincial-budget-dashboard>header h2{color:#f5d36a}.budget-reference-card{border-radius:0;box-shadow:0 12px 30px rgba(17,17,17,.06)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.transparency-record-detail{animation:budget-content-enter .42s cubic-bezier(.22,1,.36,1) both}@keyframes budget-content-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+
+/* Dark budget trend treatment from the supplied visual reference. */
+.budget-line-card-dark{position:relative;overflow:hidden;border:0!important;background:#090909!important;color:#fff!important}
+.budget-line-card-dark:after{content:"";position:absolute;z-index:0;inset:auto 0 0;height:55%;background:linear-gradient(to bottom,transparent,#050505 85%);pointer-events:none}
+.budget-line-card-dark .ui-card-content{position:relative;z-index:1}
+.budget-line-card-dark .budget-line-header h3,.budget-line-card-dark .budget-line-header strong,.budget-line-card-dark .budget-line-stats strong,.budget-line-card-dark .budget-line-stats b{color:#fff!important}
+.budget-line-card-dark .budget-line-header span,.budget-line-card-dark .budget-line-stats .positive{color:#d7f7df!important}
+.budget-line-card-dark .budget-line-header span em,.budget-line-card-dark .budget-line-stats,.budget-line-card-dark .budget-line-stats span{color:#9b9b9b!important}
+.budget-line-card-dark .budget-line-stats{border-bottom-color:#292929!important}
+.budget-line-card-dark .budget-reference-line-chart{height:330px;border:1px solid #171717;border-radius:4px;background:linear-gradient(180deg,#0b0b0b 0%,#090909 62%,#050505 100%)}
+.budget-line-card-dark .recharts-wrapper,.budget-line-card-dark .recharts-surface{overflow:visible}
+.budget-line-year-labels{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 22px 0;color:#858585;font:700 8px var(--font-mono);letter-spacing:.08em}.budget-line-year-labels small{color:#656565;font:600 7px var(--font-mono);letter-spacing:.03em;text-align:center}
+.budget-line-card-dark .budget-reference-tooltip{border-color:#333;background:#111;color:#fff}
+.budget-line-card-dark .budget-reference-tooltip strong{color:#fff}
+@media(max-width:650px){.budget-line-card-dark .budget-reference-line-chart{height:250px}.budget-line-card-dark .budget-line-header,.budget-line-card-dark .budget-line-stats{align-items:flex-start;flex-direction:column;gap:10px}}
+
+/* Municipality Citizen's Charter: native rendering of the supplied How It Works design. */
+.citizen-charter-section{box-sizing:border-box;width:100%;padding:34px;border:1px solid #deded8;border-radius:24px;background:rgba(255,255,255,.94);color:#171717;box-shadow:0 24px 60px -48px rgba(0,0,0,.35)}
+.citizen-charter-header{display:flex;flex-direction:column;gap:12px;margin-bottom:28px;padding-bottom:26px;border-bottom:1px solid #e3e3de}.citizen-charter-header>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.citizen-charter-header>div:first-child>div:first-child{display:flex;align-items:center;gap:8px}.citizen-charter-header>div:first-child span{font:700 9px var(--font-mono);letter-spacing:.04em}.citizen-charter-header>div:nth-child(2){margin-top:8px}.citizen-charter-header h2{margin:0;font-size:clamp(28px,4vw,44px);line-height:1;letter-spacing:-.045em}.citizen-charter-header p{max-width:760px;margin:10px 0 0;color:#696965;font-size:11px;line-height:1.7}
+.citizen-how-shell{margin:0 0 34px;padding:28px;border:1px solid #e3e3de;border-radius:18px;background:#fafaf8}.how-it-works{width:100%;padding:10px 0}.how-it-works-inner{width:100%;max-width:1040px;margin:0 auto}.how-it-works-header{max-width:760px;margin:0 auto 38px;text-align:center}.how-it-works-header h3{margin:0;color:#171717;font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.035em}.how-it-works-header p{margin:10px 0 0;color:#71716d;font-size:11px;line-height:1.65}
+.how-step-indicators{position:relative;max-width:900px;margin:0 auto 22px;padding:0 16px}.how-step-line{position:absolute;top:50%;left:16.6667%;width:66.6667%;height:1px;background:#d5d5cf;transform:translateY(-50%)}.how-step-numbers{position:relative;display:grid;grid-template-columns:repeat(3,1fr)}.how-step-number{display:grid;width:32px;height:32px;margin:auto;place-items:center;border:4px solid #fafaf8;border-radius:50%;background:#e7e7e2;color:#222;font:700 10px var(--font-mono);box-shadow:0 0 0 1px #d5d5cf}
+.how-step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.how-step-card{position:relative;box-sizing:border-box;min-width:0;padding:24px;border:1px solid #deded8;border-radius:16px;background:#fff;color:#171717;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}.how-step-card:hover{z-index:2;transform:translateY(-5px);border-color:#aaa;box-shadow:0 20px 40px -28px rgba(0,0,0,.35)}.how-step-icon{display:grid;width:48px;height:48px;margin-bottom:20px;place-items:center;border-radius:11px;background:#eeeeea;color:#b5122b}.how-step-icon svg{width:23px;height:23px}.how-step-title{margin:0 0 9px;font-size:17px;line-height:1.3;letter-spacing:-.025em}.how-step-description{min-height:66px;margin:0 0 20px;color:#6f6f6a;font-size:10px;line-height:1.65}.how-step-benefits{display:grid;gap:10px;margin:0;padding:17px 0 0;border-top:1px solid #ecece8;list-style:none}.how-step-benefits li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:9px;align-items:start;color:#686864;font-size:9px;line-height:1.55}.how-step-benefits li>div{display:grid;width:10px;height:10px;margin-top:2px;place-items:center;border-radius:50%;background:#f0c7cd}.how-step-benefits li>div>div{width:4px;height:4px;border-radius:50%;background:#b5122b}
+.citizen-service-toolbar{display:flex;flex-direction:column;gap:14px;margin-bottom:25px}.citizen-service-toolbar>div:first-child{display:flex;gap:12px;align-items:center}.citizen-service-toolbar input,.citizen-service-toolbar select{box-sizing:border-box;min-height:44px;border:1px solid #dcdcd6;border-radius:12px;background:#fff;color:#222;font-size:10px;outline:none}.citizen-service-toolbar input{width:100%;padding:10px 58px 10px 40px}.citizen-service-toolbar select{padding:10px 14px}.citizen-service-toolbar button{border:1px solid #deded8;border-radius:9px;background:#fff;color:#555;cursor:pointer}.citizen-service-list{display:grid;gap:14px}.citizen-service-list>div{overflow:hidden;border:1px solid #deded8;border-radius:16px;background:#fff;box-shadow:none}.citizen-service-list>div:hover{border-color:#aaa}.citizen-service-list>div>div:first-child{box-sizing:border-box;padding:24px;cursor:pointer}.citizen-service-list h3{margin:5px 0 0;font-size:17px}.citizen-service-list p{color:#6f6f6a;font-size:10px;line-height:1.65}
+@media(max-width:800px){.citizen-charter-section{padding:22px}.citizen-how-shell{padding:22px 16px}.how-step-grid{grid-template-columns:1fr}.how-step-indicators{display:none}.how-step-description{min-height:0}.citizen-service-toolbar>div:first-child{align-items:stretch;flex-direction:column}}
+
+/* Complete official LGU PDF-to-text reader, following the provincial services browser. */
+.official-lgu-document{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:690px;overflow:hidden;border:1px solid #deded8;border-radius:16px;background:#fff}.official-lgu-document>aside{display:flex;min-height:0;flex-direction:column;padding:12px;border-right:1px solid #deded8;background:#fafaf8}.official-lgu-document-label{display:flex;justify-content:space-between;gap:10px;padding:8px 7px 14px}.official-lgu-document-label span,.official-lgu-document-label strong{color:#777;font:700 8px var(--font-mono);letter-spacing:.06em;text-transform:uppercase}.official-lgu-document>aside label{display:grid;grid-template-columns:17px minmax(0,1fr);align-items:center;gap:8px;padding:10px;border:1px solid #deded8;border-radius:9px;background:#fff}.official-lgu-document>aside label svg{width:14px;height:14px;color:#777}.official-lgu-document>aside input{min-width:0;border:0;outline:0;background:transparent;font-size:9px}.official-lgu-document>aside>p{margin:12px 7px 7px;color:#888;font:700 8px var(--font-mono);text-transform:uppercase}.official-lgu-document>aside nav{display:grid;gap:2px;max-height:590px;overflow-y:auto}.official-lgu-document>aside button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;width:100%;padding:9px;border:0;border-radius:7px;background:transparent;color:#666;text-align:left;cursor:pointer}.official-lgu-document>aside button:hover,.official-lgu-document>aside button.active{background:#e8e8e4;color:#111}.official-lgu-document>aside button b{color:#999;font:700 8px var(--font-mono)}.official-lgu-document>aside button span{font-size:9px}.official-lgu-document>article{display:grid;grid-template-rows:auto 1fr auto;min-width:0}.official-lgu-document>article>header{padding:27px 30px;border-bottom:1px solid #e3e3de}.official-lgu-document>article>header span{color:#b5122b;font:700 8px var(--font-mono);letter-spacing:.07em;text-transform:uppercase}.official-lgu-document>article>header h3{margin:8px 0;font-size:21px;letter-spacing:-.03em}.official-lgu-document>article>header p{margin:0;color:#777;font-size:9px;line-height:1.6}.official-lgu-page{min-height:0;padding:26px 30px}.official-lgu-page>small{display:block;margin-bottom:18px;color:#999;font:700 8px var(--font-mono);text-transform:uppercase}.official-lgu-page pre{max-width:100%;margin:0;color:#333;font:500 10px/1.75 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}.official-lgu-document>article>footer{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-top:1px solid #e3e3de;background:#fafaf8}.official-lgu-document>article>footer span{color:#777;font:700 8px var(--font-mono)}.official-lgu-document>article>footer button{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid #d8d8d2;border-radius:8px;background:#fff;color:#111;font:700 8px var(--font-mono);cursor:pointer}.official-lgu-document>article>footer button:disabled{opacity:.35;cursor:not-allowed}.official-lgu-document>article>footer svg{width:12px;height:12px}.official-lgu-document-state{display:grid;justify-items:center;gap:8px;padding:60px 20px;border:1px solid #deded8;border-radius:16px;background:#fafaf8;text-align:center}.official-lgu-document-state svg{width:28px;height:28px}.official-lgu-document-state p{margin:0;color:#777;font-size:9px}
+@media(max-width:800px){.official-lgu-document{grid-template-columns:1fr}.official-lgu-document>aside{border-right:0;border-bottom:1px solid #deded8}.official-lgu-document>aside nav{display:flex;max-height:none;overflow-x:auto}.official-lgu-document>aside nav button{flex:0 0 125px}.official-lgu-document>article>header,.official-lgu-page{padding:22px}}
+
+/* Five-record municipal Citizen's Charter table. */
+.official-lgu-table{overflow:hidden;border:1px solid #deded8;border-radius:16px;background:#fff}.official-lgu-table>header{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;padding:27px 30px;border-bottom:1px solid #deded8}.official-lgu-table>header span{color:#b5122b;font:700 8px var(--font-mono);letter-spacing:.07em;text-transform:uppercase}.official-lgu-table>header h3{margin:8px 0;font-size:22px;letter-spacing:-.03em}.official-lgu-table>header p{max-width:680px;margin:0;color:#777;font-size:9px;line-height:1.6}.official-lgu-table>header>b{font:700 10px var(--font-mono);white-space:nowrap}.official-lgu-table-search{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:9px;margin:16px 18px;padding:11px 13px;border:1px solid #deded8;border-radius:9px;background:#fafaf8}.official-lgu-table-search svg{width:15px;height:15px;color:#777}.official-lgu-table-search input{min-width:0;border:0;outline:0;background:transparent;font-size:10px}.official-lgu-table-search strong{color:#777;font:700 8px var(--font-mono);text-transform:uppercase}.official-lgu-table-scroll{overflow-x:auto;border-top:1px solid #e4e4df}.official-lgu-table table{width:100%;min-width:850px;border-collapse:collapse;table-layout:fixed}.official-lgu-table th,.official-lgu-table td{padding:14px 16px;border-right:1px solid #e8e8e3;border-bottom:1px solid #e8e8e3;text-align:left;vertical-align:top}.official-lgu-table th:last-child,.official-lgu-table td:last-child{border-right:0}.official-lgu-table th{background:#f5f5f3;color:#777;font:700 8px var(--font-mono);letter-spacing:.05em;text-transform:uppercase}.official-lgu-table th:nth-child(1){width:70px}.official-lgu-table th:nth-child(2){width:24%}.official-lgu-table th:nth-child(3){width:22%}.official-lgu-table th:nth-child(4){width:14%}.official-lgu-table tbody tr:not(.official-lgu-expanded-row){cursor:pointer}.official-lgu-table tbody tr:not(.official-lgu-expanded-row):hover,.official-lgu-table tbody tr.active{background:#fafaf8}.official-lgu-table td{color:#666;font-size:9px;line-height:1.55}.official-lgu-table td:first-child{color:#999;font:700 9px var(--font-mono)}.official-lgu-table td strong{color:#111;font-size:10px}.official-lgu-table td button{padding:7px 9px;border:1px solid #d8d8d2;border-radius:7px;background:#111;color:#fff;font:700 8px var(--font-mono);cursor:pointer}.official-lgu-expanded-row td{padding:0!important;background:#f8f8f5}.official-lgu-expanded-row pre{max-height:520px;overflow:auto;margin:0;padding:25px 30px;color:#333;font:500 10px/1.75 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}.official-lgu-table>footer{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 18px;background:#fafaf8}.official-lgu-table>footer>span{color:#777;font:700 8px var(--font-mono)}.official-lgu-table>footer nav{display:flex;align-items:center;gap:4px}.official-lgu-table>footer button{display:flex;min-width:30px;height:30px;align-items:center;justify-content:center;gap:5px;padding:0 8px;border:1px solid transparent;border-radius:7px;background:transparent;color:#555;font:700 8px var(--font-mono);cursor:pointer}.official-lgu-table>footer button:hover,.official-lgu-table>footer button.active{border-color:#d5d5cf;background:#fff;color:#111}.official-lgu-table>footer button:disabled{opacity:.3;cursor:not-allowed}.official-lgu-table>footer svg{width:12px;height:12px}.official-lgu-table>footer i{color:#999;font-style:normal}
+@media(max-width:700px){.official-lgu-table>header{align-items:flex-start;flex-direction:column;padding:22px}.official-lgu-table-search{grid-template-columns:18px minmax(0,1fr)}.official-lgu-table-search strong{grid-column:2}.official-lgu-table>footer{align-items:flex-start;flex-direction:column}.official-lgu-table>footer nav{max-width:100%;overflow-x:auto}}
+
+.municipal-official-charter{margin-top:0}.municipal-charter-support{padding:18px;border-top:1px solid #deded9}.municipal-charter-support dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 18px;border:1px solid #deded9;border-radius:10px;overflow:hidden}.municipal-charter-support dl>div{padding:12px;border-right:1px solid #deded9}.municipal-charter-support dl>div:last-child{border-right:0}.municipal-charter-support dt{color:#888;font:700 7px var(--font-mono);letter-spacing:.06em;text-transform:uppercase}.municipal-charter-support dd{margin:5px 0 0;color:#333;font-size:9px;line-height:1.5}.municipal-charter-support h4{margin:18px 0 8px;color:#111;font-size:10px}.municipal-charter-support pre{max-height:430px;overflow:auto;margin:0;padding:15px;border:1px solid #e4e4df;border-radius:9px;background:#fff;color:#444;font:500 9px/1.7 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){.municipal-charter-support dl{grid-template-columns:1fr}.municipal-charter-support dl>div{border-right:0;border-bottom:1px solid #deded9}.municipal-charter-support dl>div:last-child{border-bottom:0}}
+.municipal-requirements-list{display:grid;gap:0;margin:0;padding:0;border:1px solid #e4e4df;border-radius:10px;background:#fff;list-style:none;counter-reset:municipal-requirement;overflow:hidden}.municipal-requirements-list li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px 14px;border-bottom:1px solid #e8e8e3;color:#444;font-size:9px;line-height:1.65;counter-increment:municipal-requirement}.municipal-requirements-list li:last-child{border-bottom:0}.municipal-requirements-list li::before{content:counter(municipal-requirement,decimal-leading-zero);color:#999;font:700 8px var(--font-mono)}
+
+/* Structured municipal Citizen's Charter requirements and process metadata. */
+.municipal-requirements-table-wrap{width:100%;overflow-x:auto;border:1px solid #deded9;border-radius:10px;background:#fff}
+.municipal-requirements-table{width:100%;min-width:640px;border-collapse:collapse;table-layout:fixed}
+.municipal-requirements-table th,.municipal-requirements-table td{padding:12px 14px;border-right:1px solid #e5e5e0;border-bottom:1px solid #e5e5e0;text-align:left;vertical-align:top}
+.municipal-requirements-table th:last-child,.municipal-requirements-table td:last-child{border-right:0}.municipal-requirements-table tbody tr:last-child td{border-bottom:0}
+.municipal-requirements-table th{background:#f1f1ed;color:#777;font:750 8px/1.4 var(--font-mono);letter-spacing:.07em;text-transform:uppercase}
+.municipal-requirements-table th:first-child{width:64%}.municipal-requirements-table td{color:#555;font-size:9px;line-height:1.65}
+.municipal-requirements-table td:first-child{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px}.municipal-requirements-table td:first-child>b{color:#999;font:750 8px var(--font-mono)}
+.charter-step-meta{display:grid;gap:9px;margin:0;padding:15px 0 0;border-top:1px solid #e5e5e1}
+.charter-step-meta>div{display:grid;grid-template-columns:60px minmax(0,1fr);gap:8px;font-size:8px;line-height:1.45}
+.charter-step-meta dt{color:#777;font:750 7px var(--font-mono);text-transform:uppercase}.charter-step-meta dd{margin:0;color:#333;overflow-wrap:anywhere}
+.municipal-charter-partial,.municipal-charter-no-steps{margin:0;padding:13px 18px;border-bottom:1px solid #deded9;background:#fff8e8;color:#66552d;font-size:9px;line-height:1.6}
+.municipal-charter-no-steps{border:1px solid #deded9;border-radius:10px;background:#fafaf8;color:#777}
+@media(max-width:760px){.municipal-requirements-table th:first-child{width:58%}}
+.municipality-profile-app .municipality-description-card .municipality-overview-context{margin-top:12px;color:#777;font-size:13px;line-height:1.7}
+
+/* Municipality photo masthead — image-led identity treatment. */
+.municipality-profile-app .municipality-photo-hero{position:relative;isolation:isolate;min-height:clamp(360px,44vw,520px);overflow:hidden;margin-top:24px;border:1px solid #d8d8d2;border-radius:18px;background:#252525;box-shadow:0 22px 46px -32px rgba(0,0,0,.55)}
+.municipality-profile-app .municipality-photo-hero-image{z-index:-3;object-fit:cover;object-position:center;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.municipality-profile-app .municipality-photo-hero:hover .municipality-photo-hero-image{transform:scale(1.025)}
+.municipality-profile-app .municipality-photo-hero-shade{position:absolute;z-index:-2;inset:0;background:linear-gradient(90deg,rgba(5,18,13,.9) 0%,rgba(5,18,13,.72) 34%,rgba(5,18,13,.16) 69%,rgba(5,18,13,.08) 100%)}
+.municipality-profile-app .municipality-photo-hero-shade::after{content:"";position:absolute;inset:auto 0 0;height:48%;background:linear-gradient(0deg,rgba(0,0,0,.52),transparent)}
+.municipality-profile-app .municipality-photo-hero-copy{position:absolute;left:clamp(28px,5vw,58px);bottom:clamp(34px,6vw,64px);max-width:min(620px,70%);color:#fff}
+.municipality-profile-app .municipality-photo-hero .hero-eyebrow-mono{display:flex;align-items:center;gap:9px;color:rgba(255,255,255,.82);font-size:10px;letter-spacing:.2em}
+.municipality-profile-app .municipality-photo-hero .hero-eyebrow-mono::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.municipality-profile-app .municipality-photo-hero .hero-town-headline{margin:22px 0 12px;color:#fff;font-size:clamp(58px,9vw,104px);line-height:.86;text-shadow:0 3px 30px rgba(0,0,0,.25)}
+.municipality-profile-app .municipality-photo-hero .hero-town-headline i{color:rgba(255,255,255,.7);font-style:normal}
+.municipality-profile-app .municipality-photo-hero .hero-town-tagline{color:rgba(255,255,255,.84);font-size:clamp(14px,1.7vw,18px);font-style:normal}
+.municipality-profile-app .municipality-photo-hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px;color:rgba(255,255,255,.8);font-size:11px}
+.municipality-profile-app .municipality-photo-hero-meta span,.municipality-profile-app .municipality-photo-caption{display:flex;align-items:center;gap:7px}.municipality-profile-app .municipality-photo-hero-meta svg,.municipality-profile-app .municipality-photo-caption svg{width:16px;height:16px}
+.municipality-profile-app .municipality-photo-caption{position:absolute;right:22px;bottom:20px;max-width:38%;padding:8px 11px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(0,0,0,.26);color:rgba(255,255,255,.85);font:600 9px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;backdrop-filter:blur(8px)}
+.municipality-profile-app .municipality-overview-after-hero{display:grid;grid-template-columns:minmax(180px,.36fr) minmax(0,1fr);gap:40px;margin-top:34px;padding:30px 0;border-top:1px solid #e3e3de;border-bottom:1px solid #e3e3de}
+.municipality-profile-app .municipality-overview-after-hero .hero-town-description{max-width:720px}
+@media(max-width:700px){.municipality-profile-app .municipality-photo-hero{min-height:430px;margin-top:18px;border-radius:14px}.municipality-profile-app .municipality-photo-hero-shade{background:linear-gradient(0deg,rgba(5,18,13,.88),rgba(5,18,13,.08) 90%)}.municipality-profile-app .municipality-photo-hero-copy{right:24px;bottom:34px;left:24px;max-width:none}.municipality-profile-app .municipality-photo-hero .hero-town-headline{font-size:clamp(48px,16vw,72px)}.municipality-profile-app .municipality-photo-caption{display:none}.municipality-profile-app .municipality-photo-hero-meta{gap:10px;margin-top:22px;flex-direction:column}.municipality-profile-app .municipality-overview-after-hero{grid-template-columns:1fr;gap:12px;margin-top:24px;padding:24px 0}}
+@media(prefers-reduced-motion:reduce){.municipality-profile-app .municipality-photo-hero-image{transition:none}.municipality-profile-app .municipality-photo-hero:hover .municipality-photo-hero-image{transform:none}}
+
+/* Compact wide municipality layout: use the viewport and reduce scroll length. */
+.municipality-profile-app .profile-nav-inner{width:min(1500px,calc(100% - 32px));max-width:1500px}
+.municipality-profile-app .profile-hero-modern-container,
+.municipality-profile-app .profile-section,
+.municipality-profile-app .profile-emergency-strip{width:min(1500px,calc(100% - 32px));max-width:1500px}
+.municipality-profile-app .profile-hero-modern-container{padding-top:28px}
+.municipality-profile-app .profile-hero-content-clean{width:100%;max-width:none;margin-inline:0;padding:20px}
+.municipality-profile-app .hero-top-meta-row{padding:11px 14px}
+.municipality-profile-app .municipality-photo-hero{min-height:clamp(340px,32vw,450px);margin-top:14px}
+.municipality-profile-app .municipality-overview-after-hero{grid-template-columns:220px minmax(0,1fr);gap:28px;margin-top:20px;padding:22px 4px}
+.municipality-profile-app .municipality-overview-after-hero>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.municipality-profile-app .municipality-overview-after-hero .municipality-overview-context{margin-top:0}
+.municipality-profile-app .profile-hero-metrics-strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:16px;border:1px solid #e5e5e0;border-radius:12px;overflow:hidden}
+.municipality-profile-app .metric-stat-item,
+.municipality-profile-app .metric-stat-item:last-child{min-height:92px;padding:16px 18px;border:0;border-right:1px solid #e5e5e0;border-radius:0;background:#fff;box-shadow:none}
+.municipality-profile-app .metric-stat-item:last-child{border-right:0}
+.municipality-profile-app .metric-stat-item::after{display:none!important}
+.municipality-profile-app .metric-stat-item dd{font-size:20px}
+.municipality-profile-app .profile-emergency-strip{margin-top:18px;margin-bottom:0}
+.municipality-profile-app .emergency-strip-inner{padding:18px 22px}
+.municipality-profile-app .profile-section{padding-top:48px;padding-bottom:48px}
+.municipality-profile-app .section-title-line{grid-template-columns:130px minmax(0,1fr);max-width:none;margin-bottom:24px}
+.municipality-profile-app .section-title-line h2{font-size:clamp(25px,2.6vw,36px)}
+.municipality-profile-app .profile-map-container,
+.municipality-profile-app .brylim-timeline-container,
+.municipality-profile-app .org-chart-tree-container{padding:22px}
+.municipality-profile-app .citizen-charter-section{padding:24px;border-radius:18px}
+.municipality-profile-app .citizen-charter-header{margin-bottom:20px;padding-bottom:20px}
+.municipality-profile-app .official-charter-browser{grid-template-columns:290px minmax(0,1fr);gap:16px}
+.municipality-profile-app .official-charter-sidebar{top:78px}
+.municipality-profile-app .places-weather-grid{gap:18px}
+
+@media(min-width:1180px){
+  .municipality-profile-app .departments-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .municipality-profile-app .places-weather-grid{grid-template-columns:minmax(0,1.35fr) minmax(320px,.65fr)}
+}
+@media(max-width:900px){
+  .municipality-profile-app .profile-hero-modern-container,
+  .municipality-profile-app .profile-section,
+  .municipality-profile-app .profile-emergency-strip{width:calc(100% - 28px)}
+  .municipality-profile-app .profile-hero-content-clean{padding:14px}
+  .municipality-profile-app .municipality-overview-after-hero{grid-template-columns:1fr}
+  .municipality-profile-app .municipality-overview-after-hero>div{grid-template-columns:1fr 1fr}
+  .municipality-profile-app .profile-section{padding-top:40px;padding-bottom:40px}
+  .municipality-profile-app .official-charter-browser{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .municipality-profile-app .municipality-photo-hero{min-height:390px}
+  .municipality-profile-app .municipality-overview-after-hero>div{grid-template-columns:1fr;gap:12px}
+  .municipality-profile-app .profile-hero-metrics-strip{grid-template-columns:1fr 1fr}
+  .municipality-profile-app .metric-stat-item:nth-child(2){border-right:0}
+  .municipality-profile-app .metric-stat-item:nth-child(-n+2){border-bottom:1px solid #e5e5e0}
+  .municipality-profile-app .profile-section{padding-top:34px;padding-bottom:34px}
+  .municipality-profile-app .section-title-line{margin-bottom:18px}
+}
+
+/* Final header-width override: later than the compact-layout rules above. */
+.municipality-profile-app .profile-sticky-nav{padding-right:16px}
+.municipality-profile-app .profile-nav-inner{width:100%;max-width:none;margin:0}
+
+/* Full map canvas with floating directories. The barangay directory has no
+   enclosing card: only its transparent icon buttons remain visible. */
+.municipality-profile-app .municipality-map-directory-layout{position:relative;display:block;height:620px;overflow:hidden;background:transparent}
+.municipality-profile-app .municipality-map-directory-layout>.modern-map-shell,
+.municipality-profile-app .municipality-map-directory-layout>.light-municipal-map{position:absolute;z-index:1;inset:0;width:100%;border:0}
+.municipality-profile-app .barangay-directory-card-clean{position:absolute;z-index:30;top:16px;bottom:16px;left:16px;width:230px;overflow:visible;padding:0;border:0!important;background:transparent!important;box-shadow:none!important;pointer-events:none}
+.municipality-profile-app .barangay-directory-card-clean .map-directory-panel-header{display:none}
+.municipality-profile-app .barangay-directory-card-clean .barangays-clean-grid{height:100%;padding:0 8px 0 0;gap:2px;overflow-y:auto;pointer-events:auto;scrollbar-color:#aaa transparent}
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item,
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item:hover,
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item.active{width:max-content;max-width:100%;padding:8px 10px;border:0!important;border-radius:8px;background:transparent!important;box-shadow:none!important;text-shadow:0 1px 3px #fff,0 0 8px #fff}
+.municipality-profile-app .municipality-tourist-directory{position:absolute;z-index:35;top:16px;right:16px;bottom:16px;width:280px;overflow:hidden;border:1px solid rgba(210,210,205,.92);border-radius:12px;background:rgba(255,255,255,.94);box-shadow:0 18px 44px -30px rgba(0,0,0,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.municipality-profile-app .municipality-tourist-directory .map-directory-panel-header{background:transparent}
+.municipality-profile-app .municipality-tourist-list{position:relative;z-index:2}
+.municipality-map-fullscreen .barangay-directory-card-clean{top:12px;bottom:12px;left:12px}
+.municipality-map-fullscreen .municipality-tourist-directory{top:12px;right:12px;bottom:12px}
+@media(max-width:800px){
+  .municipality-profile-app .barangay-directory-card-clean{width:190px}
+  .municipality-profile-app .municipality-tourist-directory{width:240px}
+}
+@media(max-width:600px){
+  .municipality-profile-app .municipality-map-directory-layout{display:grid;height:auto;grid-template-areas:"map" "barangays" "tourism";grid-template-rows:420px 300px 300px;overflow:visible}
+  .municipality-profile-app .municipality-map-directory-layout>.modern-map-shell,
+  .municipality-profile-app .municipality-map-directory-layout>.light-municipal-map{position:relative;grid-area:map}
+  .municipality-profile-app .barangay-directory-card-clean,
+  .municipality-profile-app .municipality-tourist-directory{position:relative;inset:auto;width:auto;border-radius:0;box-shadow:none}
+  .municipality-profile-app .barangay-directory-card-clean{grid-area:barangays;padding:12px;background:#fafaf8!important;pointer-events:auto}
+  .municipality-profile-app .municipality-tourist-directory{grid-area:tourism}
+}
+
+/* Rounded floating barangay buttons; scrolling stays enabled without a rail. */
+.municipality-profile-app .barangay-directory-card-clean .barangays-clean-grid{
+  padding-right:0;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.municipality-profile-app .barangay-directory-card-clean .barangays-clean-grid::-webkit-scrollbar{display:none;width:0;height:0}
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item,
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item:hover,
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item.active{
+  padding:9px 13px;
+  border:1px solid rgba(215,215,210,.95)!important;
+  border-radius:999px;
+  background:rgba(255,255,255,.94)!important;
+  box-shadow:0 7px 18px -13px rgba(0,0,0,.45)!important;
+  text-shadow:none;
+}
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item:hover,
+.municipality-profile-app .barangay-directory-card-clean .barangay-clean-item.active{border-color:#aaa!important;background:#fff!important}
+
+/* Explore Places uses the same rounded controls and invisible scroll rail. */
+.municipality-profile-app .municipality-tourist-list{
+  gap:7px;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.municipality-profile-app .municipality-tourist-list::-webkit-scrollbar{display:none;width:0;height:0}
+.municipality-profile-app .municipality-tourist-list>button,
+.municipality-profile-app .municipality-tourist-list>button:hover,
+.municipality-profile-app .municipality-tourist-list>button.active{
+  padding:10px 12px;
+  border:1px solid rgba(215,215,210,.95);
+  border-radius:999px;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 7px 18px -13px rgba(0,0,0,.45);
+}
+.municipality-profile-app .municipality-tourist-list>button:hover,
+.municipality-profile-app .municipality-tourist-list>button.active{border-color:#aaa;background:#fff;color:#111}
+
+/* Remove the Explore Places container card; retain only its floating pills. */
+.municipality-profile-app .municipality-tourist-directory{
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  pointer-events:none;
+}
+.municipality-profile-app .municipality-tourist-directory .map-directory-panel-header{display:none}
+.municipality-profile-app .municipality-tourist-list{padding:0;pointer-events:auto}
+
+/* Responsive Citizen's Charter provenance breadcrumb (breadcrumb-01). */
+.breadcrumb-01{width:100%;max-width:100%;font-family:var(--font-mono)}
+.breadcrumb-01 ol{display:flex;width:fit-content;max-width:100%;align-items:center;justify-content:flex-start;gap:8px;margin:0;padding:7px 12px;overflow:hidden;border:1px solid #e2e2dd;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04);list-style:none}
+.breadcrumb-01 li{display:flex;min-width:0;align-items:center;gap:8px;color:#737373;font-size:9px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.breadcrumb-01 li:last-child{min-width:0;color:#171717}
+.breadcrumb-01 li span,.breadcrumb-01 li a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.breadcrumb-01 li a:hover{color:#111;text-decoration:underline;text-underline-offset:2px}
+.breadcrumb-01 li i{color:#b5b5b0;font-style:normal}
+.charter-provenance-breadcrumb{flex:1}
+@media(max-width:700px){.breadcrumb-01 ol{width:100%;border-radius:14px;flex-wrap:wrap}.breadcrumb-01 li:last-child{width:100%}.breadcrumb-01 li:nth-last-child(2) i{display:none}}
+
+/* The live peso converter now belongs to the demographics dashboard. */
+.elyu-portal-home .elyu-numbers-section>.currency-swap-card{width:100%;margin:18px 0 0;padding:24px;border-color:#e5e5e0;border-radius:32px;background:#fefefe;box-shadow:0 32px 47px -26px rgba(0,0,0,.16);backdrop-filter:none}
+.elyu-portal-home .elyu-numbers-section>.currency-swap-card .currency-field>div{border-radius:18px;background:#f6f5fa}
+.elyu-portal-home .elyu-numbers-section>.currency-swap-card .currency-swap-line i{border-radius:50%}
+
+/* Compact Find control in municipality navigation. */
+.municipality-profile-app .profile-nav-actions{display:flex;justify-content:flex-end;min-width:220px}
+.municipality-profile-app .profile-town-find .muni-dialog-trigger{min-height:40px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+@media(max-width:900px){.municipality-profile-app .profile-nav-actions{min-width:auto}.municipality-profile-app .mega-nav-minimal{display:none}}
+
+/* Demographics shares the exact footprint and rhythm of the seven service cards. */
+.elyu-portal-home .province-stats-bento{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.elyu-portal-home .province-stat-card,
+.elyu-portal-home .province-stat-1,
+.elyu-portal-home .elyu-numbers-section .currency-swap-card{
+  grid-column:auto;
+  min-width:0;
+  min-height:230px;
+  margin:0;
+  padding:24px;
+  border:0;
+  border-radius:24px;
+  background:#f1f1ef;
+  box-shadow:inset 0 0 2px 2px #fff,inset 0 0 0 1px rgba(0,0,0,.2),0 0 0 1px rgba(0,0,0,.08),0 1px 2px -1px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.06);
+}
+.elyu-portal-home .province-stat-card{justify-content:flex-end}
+.elyu-portal-home .province-stat-card .fact-value{font-size:clamp(25px,2.4vw,34px);line-height:1.05;overflow-wrap:anywhere}
+.elyu-portal-home .province-stat-card .fact-label{font-size:16px}
+.elyu-portal-home .province-stat-bars{top:24px;height:72px}
+.elyu-portal-home .elyu-numbers-section .currency-swap-card{display:flex;width:auto;max-width:none;align-items:stretch;justify-content:space-between;gap:10px;backdrop-filter:none}
+.elyu-portal-home .elyu-numbers-section .currency-card-head h2{max-width:250px;font-size:17px;line-height:1.3}
+.elyu-portal-home .elyu-numbers-section .currency-field>span,
+.elyu-portal-home .elyu-numbers-section .currency-result>span{margin-bottom:5px}
+.elyu-portal-home .elyu-numbers-section .currency-field>div{border-radius:12px;background:#fff}
+.elyu-portal-home .elyu-numbers-section .currency-field input,
+.elyu-portal-home .elyu-numbers-section .currency-field select{padding:10px;font-size:12px}
+.elyu-portal-home .elyu-numbers-section .currency-swap-line{display:none}
+.elyu-portal-home .elyu-numbers-section .currency-result strong{font-size:clamp(18px,2vw,25px)}
+@media(max-width:900px){.elyu-portal-home .province-stats-bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.elyu-portal-home .province-stats-bento{grid-template-columns:1fr;gap:16px}.elyu-portal-home .province-stat-card,.elyu-portal-home .province-stat-1,.elyu-portal-home .elyu-numbers-section .currency-swap-card{min-height:220px}}
+
+/* Floating tubelight navigation used only by municipality profiles. */
+.tubelight-navbar{position:fixed;z-index:120;top:12px;left:50%;transform:translateX(-50%)}
+.tubelight-navbar-track{display:flex;align-items:center;gap:3px;padding:4px;border:1px solid #deded9;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:0 14px 34px -24px rgba(0,0,0,.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.municipality-profile-app .profile-nav-actions{grid-column:3}
+.tubelight-navbar-item{position:relative;isolation:isolate;display:flex;min-height:38px;align-items:center;justify-content:center;padding:8px 16px;border-radius:999px;color:#737373;font-size:11px;font-weight:650;white-space:nowrap;transition:color .2s ease}
+.tubelight-navbar-item:hover,.tubelight-navbar-item.active{color:#0a0a0a}
+.tubelight-navbar-item.active{background:#f5f5f5}
+.tubelight-navbar-icon{display:none}
+.tubelight-lamp{position:absolute;z-index:-1;inset:0;border-radius:999px;background:rgba(10,10,10,.025)}
+.tubelight-lamp>i{position:absolute;top:-7px;left:50%;width:32px;height:3px;transform:translateX(-50%);border-radius:3px 3px 0 0;background:#0a0a0a;box-shadow:0 0 12px rgba(10,10,10,.25)}
+.tubelight-lamp b{position:absolute;display:block;border-radius:999px;background:rgba(10,10,10,.12);filter:blur(7px)}
+.tubelight-lamp b:nth-child(1){top:-7px;left:-8px;width:48px;height:22px}.tubelight-lamp b:nth-child(2){top:-4px;left:0;width:32px;height:20px}.tubelight-lamp b:nth-child(3){top:0;left:8px;width:16px;height:14px;filter:blur(4px)}
+@media(max-width:900px){
+  .municipality-profile-app .profile-nav-actions{grid-column:2}
+  .profile-tubelight-navbar{top:auto;bottom:18px}
+  .tubelight-navbar-track{max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+  .tubelight-navbar-track::-webkit-scrollbar{display:none}
+  .tubelight-navbar-item{width:auto;padding:9px 12px;font-size:9px}
+  .tubelight-navbar-label{display:inline}
+  .tubelight-navbar-icon{display:none}
+  .tubelight-lamp>i{top:auto;bottom:-7px;transform:translateX(-50%) rotate(180deg)}
+}
+@media(prefers-reduced-motion:reduce){.tubelight-navbar *{transition:none!important}}
+
+/* Municipality desktop header: logo left, tubelight exactly centered, search right. */
+@media(min-width:901px){
+  .municipality-profile-app .profile-nav-inner{
+    display:grid;
+    grid-template-columns:minmax(250px,1fr) auto minmax(250px,1fr);
+    gap:20px;
+    align-items:center;
+  }
+  .municipality-profile-app .profile-nav-brand{grid-column:1;justify-self:start;min-width:0}
+  .municipality-profile-app .profile-tubelight-navbar{position:relative;z-index:1;top:auto;left:auto;grid-column:2;justify-self:center;transform:none}
+  .municipality-profile-app .profile-nav-actions{grid-column:3;justify-self:end;min-width:0}
+}
+
+/* Municipality header lock: keep brand, navigation, and search in three
+   independent columns even when older shared header rules are present. */
+@media(min-width:901px){
+  .municipality-profile-app .profile-sticky-nav{
+    width:100%!important;
+    padding:0 24px!important;
+  }
+  .municipality-profile-app .profile-nav-inner{
+    display:grid!important;
+    width:100%!important;
+    max-width:none!important;
+    min-height:76px!important;
+    grid-template-columns:minmax(260px,1fr) auto minmax(260px,1fr)!important;
+    align-items:center!important;
+    gap:24px!important;
+    margin:0!important;
+  }
+  .municipality-profile-app .profile-nav-brand{
+    grid-column:1!important;
+    justify-self:start!important;
+    min-width:0!important;
+  }
+  .municipality-profile-app .profile-tubelight-navbar{
+    position:relative!important;
+    z-index:1!important;
+    top:auto!important;
+    right:auto!important;
+    bottom:auto!important;
+    left:auto!important;
+    display:block!important;
+    grid-column:2!important;
+    justify-self:center!important;
+    transform:none!important;
+  }
+  .municipality-profile-app .profile-tubelight-navbar .tubelight-navbar-track{
+    display:flex!important;
+    align-items:center!important;
+    gap:3px!important;
+    padding:4px!important;
+    border:1px solid #deded9!important;
+    border-radius:999px!important;
+    background:rgba(255,255,255,.96)!important;
+    box-shadow:0 14px 34px -24px rgba(0,0,0,.42)!important;
+  }
+  .municipality-profile-app .profile-tubelight-navbar .tubelight-navbar-item{
+    display:flex!important;
+    min-height:38px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    padding:8px 16px!important;
+    border-radius:999px!important;
+    font-size:11px!important;
+    line-height:1!important;
+    white-space:nowrap!important;
+  }
+  .municipality-profile-app .profile-tubelight-navbar .tubelight-navbar-label{display:inline!important}
+  .municipality-profile-app .profile-nav-actions{
+    display:flex!important;
+    grid-column:3!important;
+    justify-self:end!important;
+    min-width:0!important;
+  }
+  .municipality-profile-app .profile-town-find{width:220px!important;max-width:220px!important}
+  .municipality-profile-app .profile-town-find .modern-search-bar{
+    position:relative!important;
+    display:grid!important;
+    width:100%!important;
+    height:42px!important;
+    min-height:42px!important;
+    grid-template-columns:20px minmax(0,1fr) auto!important;
+    align-items:center!important;
+    gap:8px!important;
+    padding:0 12px!important;
+    border-radius:12px!important;
+  }
+  .municipality-profile-app .profile-town-find .modern-search-input{
+    width:100%!important;
+    min-width:0!important;
+    padding:0!important;
+    font-size:12px!important;
+  }
+  .municipality-profile-app .profile-town-find .search-shortcut-badge{position:static!important}
+}
+
+@media(min-width:901px) and (max-width:1180px){
+  .municipality-profile-app .profile-nav-inner{
+    grid-template-columns:auto 1fr!important;
+    gap:18px!important;
+  }
+  .municipality-profile-app .profile-tubelight-navbar{grid-column:2!important;justify-self:end!important}
+  .municipality-profile-app .profile-nav-actions{display:none!important}
+}

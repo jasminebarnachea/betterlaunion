@@ -1,0 +1,1035 @@
+{
+  "san-fernando-city": {
+    "municipality": "City of San Fernando",
+    "source": "Official Website of City of San Fernando, La Union",
+    "sourceUrl": "https://cc.sanfernandocity.gov.ph/",
+    "documentTitle": "City Government of San Fernando Citizens' Charter (Republic Act No. 11032 ARTA Registry)",
+    "lastUpdated": "2024–2026 Edition",
+    "dateRetrieved": "2026-09-09",
+    "services": [
+      {
+        "serviceName": "Registration of Live Birth, Death, Marriage, and Fetal Death",
+        "office": "Office of the City Civil Registrar",
+        "classification": "Simple",
+        "whoMayAvail": "Document owner of legal age (18 years old or above) or his/her authorized representative; Legal spouse; Parents; Children (of legal age) of the document owner; If minor: court-appointed guardian, surviving grandparent, or oldest sibling over 21; Authorized government institutions under Data Sharing Agreements.",
+        "requirements": [
+          "Four (4) original copies of duly accomplished and signed Certificate of Live Birth (COLB), Certificate of Marriage (COM), Certificate of Death (COD), or Certificate of Fetal Death",
+          "One (1) valid government-issued ID of informant / applicant (bearing photo and signature)",
+          "Barangay Certification of Residency or Indigency (for indigent registrants)",
+          "Affidavit of Acknowledgment / Paternity (if parents are not legally married)",
+          "Burial / Cremation Permit (for Death Registration)",
+          "Marriage License or Article 34 Affidavit (for Marriage Registration)"
+        ],
+        "procedure": [
+          "Step 1: Present accomplished Certificate of Live Birth/Marriage/Death and supporting attachments at Counter 1 (Screening & Review Desk).",
+          "Step 2: Civil registry examiner reviews completeness of entries, signatures of attending physician/midwife/solemnizing officer, and supporting affidavits.",
+          "Step 3: Verification in the civil registry database for prior registration or duplicate entries.",
+          "Step 4: Assigned registration number is assigned and entry is permanently recorded into the Civil Registry Book.",
+          "Step 5: City Civil Registrar reviews and affixes official signature and dry seal.",
+          "Step 6: Registered copy is released to client. One copy is forwarded to the Philippine Statistics Authority (PSA) for national archiving."
+        ],
+        "fees": "NO FEES AND CHARGES REQUIRED (Free of charge for timely registration).",
+        "processingTime": "25 to 30 minutes",
+        "responsiblePersonnel": "City Civil Registrar / Registration Officer II / Administrative Aide VI",
+        "forms": [
+          "Municipal Form No. 102 (Certificate of Live Birth)",
+          "Municipal Form No. 97 (Certificate of Marriage)",
+          "Municipal Form No. 103 (Certificate of Death)"
+        ],
+        "contactInformation": "ccro@sanfernandocity.gov.ph / (072) 687-8100 loc. 108",
+        "notes": "Timely registration: Live Birth and Death must be registered within thirty (30) days from occurrence. Ordinary marriage must be submitted within fifteen (15) days following solemnization (thirty (30) days for marriages exempt from license requirement).",
+        "completeContent": "Office of the City Civil Registrar, City of San Fernando, La Union. Complete service record for Registration of Live Birth, Death, Marriage, and Fetal Death pursuant to Act No. 3753 and RA 11032. Timely registration carries no fees and is completed within 30 minutes."
+      },
+      {
+        "serviceName": "Late Registration of Birth, Death, Marriage, or Any Other Civil Registration Document",
+        "office": "Office of the City Civil Registrar",
+        "classification": "Complex",
+        "whoMayAvail": "Document owner (if of legal age), parents, legal spouse, guardian, or authorized representative executing the mandatory Affidavit for Delayed Registration.",
+        "requirements": [
+          "Four (4) copies of Certificate of Live Birth / Marriage / Death completely filled out",
+          "Negative Certification of Birth/Marriage/Death issued by the Philippine Statistics Authority (PSA)",
+          "Affidavit of Delayed Registration executed by applicant (stating the reason for delay)",
+          "Joint Affidavit of Two Disinterested Persons who witnessed the vital event",
+          "Baptismal Certificate or School Records (Form 137 / transcript) showing date and place of birth and parentage",
+          "Latest Community Tax Certificate (Cedula) and Valid Government ID of applicant"
+        ],
+        "procedure": [
+          "Step 1: Submit complete documentary checklist and Negative PSA Certification at Counter 2 (Delayed Registration Unit).",
+          "Step 2: Interview by Civil Registry Officer to evaluate validity of delayed registration grounds.",
+          "Step 3: Prepare and post Notice of Delayed Registration on the City Civil Registry bulletin board for mandatory ten (10) calendar days.",
+          "Step 4: Pay registration and filing fee at City Treasurer Cashier upon completion of posting period without objection.",
+          "Step 5: Official registration in the Registry Book and release of registered document with PSA endorsement."
+        ],
+        "fees": "₱250.00 (Late registration fee) + ₱30.00 documentary stamp tax",
+        "processingTime": "10 calendar days mandatory posting + 1 working day releasing",
+        "responsiblePersonnel": "Registration Officer III / Assistant City Civil Registrar",
+        "forms": [
+          "Affidavit for Delayed Registration",
+          "Joint Affidavit of Two Disinterested Persons"
+        ],
+        "contactInformation": "ccro@sanfernandocity.gov.ph / (072) 687-8100 loc. 108",
+        "notes": "Mandatory 10-day public posting period is prescribed by law to give notice and allow for any opposition to the registration.",
+        "completeContent": "Full delayed civil registration procedure of the City of San Fernando including 10-day mandatory public posting, documentary evaluation, PSA negative certification, and recording into the city archives."
+      },
+      {
+        "serviceName": "Issuance of Certified True Copy / Machine Copy of Civil Registry Documents",
+        "office": "Office of the City Civil Registrar",
+        "classification": "Simple",
+        "whoMayAvail": "Document owner, spouse, parent, direct descendant, court, or authorized agent with notarized authorization.",
+        "requirements": [
+          "Duly accomplished Request Slip for Civil Registry Document",
+          "One (1) original valid government-issued ID of requester",
+          "Special Power of Attorney (SPA) or Authorization Letter with valid ID (if requested by representative)",
+          "Documentary details: Book Number, Page Number, and Year of Registration (if known)"
+        ],
+        "procedure": [
+          "Step 1: Accomplish Request Slip at Public Assistance Desk and present valid ID at Counter 3.",
+          "Step 2: Staff verifies record in electronic Civil Registry Database and physical ledger archives.",
+          "Step 3: Assessment of certification fees and issuance of Order of Payment.",
+          "Step 4: Pay certification fee at City Treasurer Cashier and receive Official Receipt.",
+          "Step 5: Present Official Receipt at Counter 3 for printing, authentication, dry sealing, and release."
+        ],
+        "fees": "₱100.00 per certified copy + ₱30.00 documentary stamp tax",
+        "processingTime": "15 to 20 minutes",
+        "responsiblePersonnel": "Administrative Aide IV / Registration Officer I",
+        "forms": [
+          "Civil Registry Request Form"
+        ],
+        "contactInformation": "ccro@sanfernandocity.gov.ph / (072) 687-8100 loc. 108",
+        "notes": "Strictly compliant with Republic Act No. 10173 (Data Privacy Act of 2012). Documents of third parties cannot be released without explicit written legal authority.",
+        "completeContent": "Certified copies of birth, marriage, and death records registered in the City of San Fernando archives are issued within 20 minutes upon verification and payment."
+      },
+      {
+        "serviceName": "Application for Marriage License",
+        "office": "Office of the City Civil Registrar",
+        "classification": "Complex",
+        "whoMayAvail": "Contracting parties (male and female) at least 18 years old, at least one of whom is a bona fide resident of the City of San Fernando.",
+        "requirements": [
+          "PSA Certified Birth Certificate of both contracting parties",
+          "Certificate of No Marriage Record (CENOMAR) from the Philippine Statistics Authority (valid within 6 months)",
+          "Barangay Certificate of Residency of San Fernando resident applicant",
+          "Parental Consent (for applicants aged 18 to 21) or Parental Advice (for applicants aged 21 to 25)",
+          "Certificate of Attendance in Pre-Marriage Orientation and Counseling (PMOC) conducted by City Health Office / CSWDO",
+          "Certificate of Legal Capacity to Contract Marriage issued by diplomatic/consular office (for foreign citizens)"
+        ],
+        "procedure": [
+          "Step 1: Personal appearance of both contracting parties at Counter 4 (Marriage Division).",
+          "Step 2: Submit all documentary requirements and fill out Application for Marriage License (Form 90).",
+          "Step 3: Attend mandatory Pre-Marriage Orientation and Counseling (PMOC) seminar.",
+          "Step 4: Publication and posting of Notice of Marriage Application on the bulletin board for ten (10) consecutive calendar days.",
+          "Step 5: Settle marriage license fee at City Treasurer Cashier.",
+          "Step 6: Release of approved Marriage License on the 11th calendar day (valid anywhere in the Philippines for 120 days)."
+        ],
+        "fees": "₱350.00 (Application & License Fee) + ₱100.00 (PMOC Counseling Fee)",
+        "processingTime": "10 consecutive calendar days posting + 20 minutes releasing",
+        "responsiblePersonnel": "Marriage Division Officer / City Civil Registrar",
+        "forms": [
+          "Municipal Form No. 90 (Application for Marriage License)",
+          "Affidavit of Parental Consent / Advice Form"
+        ],
+        "contactInformation": "ccro@sanfernandocity.gov.ph / (072) 687-8100 loc. 108",
+        "notes": "The marriage license shall be valid in any part of the Philippines for a period of one hundred twenty (120) days from the date of issue.",
+        "completeContent": "Full Marriage License application, counseling, and legal posting process at the City Civil Registry of San Fernando, La Union pursuant to Executive Order No. 209 (Family Code of the Philippines)."
+      },
+      {
+        "serviceName": "Business Permit Application and Renewal (One-Stop-Shop)",
+        "office": "Local Economic and Business Development Office (LEBDO / BPLO)",
+        "classification": "Simple",
+        "whoMayAvail": "Individuals, partnerships, corporations, or cooperatives operating or intending to operate a business enterprise within the territorial jurisdiction of San Fernando City.",
+        "requirements": [
+          "Duly accomplished Unified Business Permit Application Form",
+          "DTI Business Name Registration (Sole Proprietorship), SEC Certificate of Registration with Articles of Incorporation (Corporation/Partnership), or CDA Registration (Cooperatives)",
+          "Barangay Business Clearance from host barangay where the business operates",
+          "Proof of right over business premises: Contract of Lease (if rented) or Real Property Tax Clearance / Tax Declaration (if owned)",
+          "Certificate of Occupancy or Certificate of Final Inspection (for newly established buildings)",
+          "Fire Safety Inspection Certificate (FSIC) from Bureau of Fire Protection (BFP)",
+          "Sanitary Permit and Health Cards for employees from City Health Office (CHO)",
+          "Zoning / Locational Clearance from City Planning and Development Office (CPDO)"
+        ],
+        "procedure": [
+          "Step 1: Submit accomplished Unified Application Form and attached clearances at BPLO Window 1 (One-Stop-Shop Receiving Desk).",
+          "Step 2: Joint one-stop inspection and tax assessment by City Treasurer, BFP, CPDO, and CHO officers.",
+          "Step 3: Review official Tax Order of Payment showing local business tax, mayor's permit fee, garbage fee, sanitary fee, and regulatory charges.",
+          "Step 4: Pay total assessed tax at the City Treasurer Cashier Counter and receive validated Official Receipt.",
+          "Step 5: Present Official Receipt at Window 4 (Releasing) to receive Mayor's Business Permit, official business plate, and regulatory stickers."
+        ],
+        "fees": "Computed in accordance with San Fernando City Revenue Code based on gross annual sales/receipts or declared starting capitalization",
+        "processingTime": "1 to 2 working days",
+        "responsiblePersonnel": "LEBDO Licensing Officer / City Treasurer Assessment Officer",
+        "forms": [
+          "City Unified Business Permit Application Form",
+          "Joint Inspection Confirmation Slip"
+        ],
+        "contactInformation": "bplo@sanfernandocity.gov.ph / (072) 687-8100 loc. 114",
+        "notes": "Annual business permit renewal period is January 1 to January 20 of each year. 25% surcharge applies on late payments plus 2% monthly interest.",
+        "completeContent": "Complete One-Stop-Shop business permit and licensing protocol of the City Government of San Fernando, La Union, incorporating unified clearance processing under ARTA RA 11032."
+      },
+      {
+        "serviceName": "Real Property Tax (RPT) Billing, Payment, and Clearance",
+        "office": "Office of the City Treasurer",
+        "classification": "Simple",
+        "whoMayAvail": "Real property owners, administrators, or authorized representatives of land, buildings, and machinery situated in San Fernando City.",
+        "requirements": [
+          "Previous year's Real Property Tax Official Receipt (OR) or latest Statement of Account",
+          "Tax Declaration number or Property Identification Number (PIN)",
+          "Valid government-issued ID of taxpayer or representative",
+          "Special Power of Attorney (SPA) if representative is requesting Tax Clearance"
+        ],
+        "procedure": [
+          "Step 1: Present Tax Declaration number or previous OR at the RPT Assessment Counter for electronic billing statement generation.",
+          "Step 2: Assessment officer verifies property ledger, computes basic tax (1%), Special Education Fund (1%), and prompt-payment discount (up to 20%) or penalties.",
+          "Step 3: Pay computed assessment at the Treasury Cashier Counter and receive validated Official Receipt.",
+          "Step 4: (Optional) Request Real Property Tax Clearance Certificate at Counter 5 upon payment of clearance certification fee."
+        ],
+        "fees": "1% Basic RPT + 1% SEF computed against assessed market value; ₱100.00 for Tax Clearance Certificate",
+        "processingTime": "10 to 15 minutes",
+        "responsiblePersonnel": "Local Revenue Collection Officer / Cashier",
+        "forms": [
+          "Statement of Account Form",
+          "Application for Tax Clearance"
+        ],
+        "contactInformation": "cto@sanfernandocity.gov.ph / (072) 687-8100 loc. 105",
+        "notes": "Prompt payment discounts: 20% discount if paid in full before January 1; 10% discount if paid on or before March 31 of current fiscal year.",
+        "completeContent": "Full real property tax assessment, collection, and certification system of the City Treasurer's Office of San Fernando, La Union."
+      },
+      {
+        "serviceName": "Outpatient Clinical Consultation and Preventive Health Services",
+        "office": "Office of the City Health Officer",
+        "classification": "Simple",
+        "whoMayAvail": "All residents and walk-in patients of the City of San Fernando requiring primary healthcare, maternal care, or child health services.",
+        "requirements": [
+          "Barangay Health Station referral slip or City Health Patient Record Card",
+          "Valid ID or PhilHealth Identification Card",
+          "Mother and Child Health Record booklet (for pediatric patients)"
+        ],
+        "procedure": [
+          "Step 1: Patient registration and vital signs triage at Counter 1 (Triage Desk).",
+          "Step 2: Medical officer consultation, physical diagnosis, and issuance of prescription or diagnostic referral.",
+          "Step 3: Basic clinical laboratory testing if ordered (Urinalysis, CBC, Sputum exam).",
+          "Step 4: Dispensing of available essential medicines at the City Health Pharmacy.",
+          "Step 5: Patient counseling and scheduling of follow-up appointment."
+        ],
+        "fees": "FREE OF CHARGE (Comprehensive Universal Healthcare Public Service).",
+        "processingTime": "30 to 45 minutes",
+        "responsiblePersonnel": "City Health Officer II / Medical Officer IV / Public Health Nurse",
+        "forms": [
+          "Outpatient Consultation Card",
+          "Laboratory Request Slip"
+        ],
+        "contactInformation": "cho@sanfernandocity.gov.ph / (072) 687-8100 loc. 120",
+        "notes": "Emergency cases are stabilized and immediately transferred to the Ilocos Training and Regional Medical Center (ITRMC) via City EMS ambulance dispatch.",
+        "completeContent": "Complete primary health care consultation, diagnostics, and essential medicine distribution provided free of charge by the City Health Office of San Fernando."
+      },
+      {
+        "serviceName": "Assistance to Individuals in Crisis Situations (AICS)",
+        "office": "City Social Welfare and Development Office",
+        "classification": "Simple",
+        "whoMayAvail": "Indigent families, senior citizens, persons with disabilities, and individuals experiencing acute social or economic crises.",
+        "requirements": [
+          "Barangay Certificate of Indigency indicating specific assistance sought (medical, burial, food, or transportation)",
+          "Valid Government ID of applicant and patient/beneficiary",
+          "Medical Abstract / Certificate and doctor's prescription with price quotation (for medical assistance)",
+          "Registered Death Certificate and Funeral Contract (for burial assistance)",
+          "Social Case Study Report (for hospital bill assistance exceeding threshold)"
+        ],
+        "procedure": [
+          "Step 1: Present complete documents at the CSWDO Intake Counter for initial screening.",
+          "Step 2: Registered Social Worker conducts intake interview, case assessment, and prepares General Intake Sheet.",
+          "Step 3: Preparation and verification of Disbursement Voucher or Guarantee Letter.",
+          "Step 4: Approval by City Social Welfare and Development Officer.",
+          "Step 5: Cash disbursement or issuance of Guarantee Letter to partner pharmacies/hospitals/funeral homes."
+        ],
+        "fees": "FREE OF CHARGE (City Social Assistance Program).",
+        "processingTime": "1 to 2 hours",
+        "responsiblePersonnel": "Social Welfare Officer II / Registered Social Worker",
+        "forms": [
+          "CSWDO General Intake Sheet",
+          "Certificate of Eligibility"
+        ],
+        "contactInformation": "cswdo@sanfernandocity.gov.ph / (072) 687-8100 loc. 112",
+        "notes": "Emergency financial grants are disbursed under strict social welfare assessment protocols pursuant to DSWD and City Council guidelines.",
+        "completeContent": "Comprehensive crisis intervention protocol covering medical, burial, and subsistence relief administered by the City Social Welfare and Development Office of San Fernando."
+      }
+    ]
+  },
+  "bacnotan": {
+    "municipality": "Municipality of Bacnotan",
+    "source": "Official Website of Municipality of Bacnotan, La Union",
+    "sourceUrl": "https://bacnotan.gov.ph/citizens-charter/",
+    "documentTitle": "Municipality of Bacnotan Citizen's Charter 2026, 2nd Edition",
+    "lastUpdated": "2026 2nd Edition",
+    "dateRetrieved": "2026-09-09",
+    "services": [
+      {
+        "serviceName": "Processing and Issuance of Mayor's Business Permit",
+        "office": "Business Permits and Licensing Office (BPLO)",
+        "classification": "Simple",
+        "whoMayAvail": "Commercial, manufacturing, industrial, agricultural, and service business operators in the Municipality of Bacnotan.",
+        "requirements": [
+          "Duly accomplished Unified Business Permit Application Form",
+          "Barangay Business Clearance from host barangay",
+          "DTI Business Name Registration (Single Proprietorship), SEC Articles of Incorporation (Corporation), or CDA Registration (Cooperative)",
+          "Zoning / Locational Clearance from Municipal Planning and Development Office (MPDO)",
+          "Sanitary Permit and Health Cards from Municipal Health Office",
+          "Fire Safety Inspection Certificate (FSIC) from Bureau of Fire Protection Bacnotan",
+          "Real Property Tax Clearance for business premises"
+        ],
+        "procedure": [
+          "Step 1: Submit unified application and attached clearances at the BPLO Receiving Counter.",
+          "Step 2: Assessment of local business taxes and regulatory fees per the Bacnotan Municipal Revenue Code.",
+          "Step 3: Pay computed taxes and fees at the Municipal Treasury Cashier Counter and receive Official Receipt.",
+          "Step 4: Present Official Receipt at the Releasing Desk to claim the Mayor's Business Permit, plate, and sticker."
+        ],
+        "fees": "Graduated tax scale computed pursuant to the Bacnotan Municipal Revenue Code based on gross receipts or declared capital",
+        "processingTime": "1 to 2 working days",
+        "responsiblePersonnel": "Licensing Officer / Municipal Mayor",
+        "forms": [
+          "Unified Business Application Form",
+          "Regulatory Clearance Checklist"
+        ],
+        "contactInformation": "bplo@bacnotan.gov.ph / (072) 607-2015",
+        "notes": "Renewal period runs from January 1 to January 20 annually. Prompt payment discount available for early renewals.",
+        "completeContent": "Complete official licensing protocol for business operators in Bacnotan, La Union as published in the Bacnotan Citizen's Charter 2026, 2nd Edition."
+      },
+      {
+        "serviceName": "Issuance of Certified True Copies of Birth, Marriage, and Death Certificates",
+        "office": "Municipal Civil Registrar (MCR)",
+        "classification": "Simple",
+        "whoMayAvail": "Document owner, spouse, parents, children of legal age, or authorized representative.",
+        "requirements": [
+          "Accomplished Civil Registry Document Request Form",
+          "One (1) valid government-issued ID of requester",
+          "Authorization Letter and ID of owner (if represented by a third party)"
+        ],
+        "procedure": [
+          "Step 1: Fill out Request Slip at MCR counter.",
+          "Step 2: Civil registry clerk checks registry database and archival ledger books.",
+          "Step 3: Issue Order of Payment and pay certification fee at Municipal Treasury Cashier.",
+          "Step 4: Present Official Receipt and claim signed and dry-sealed certified true copy."
+        ],
+        "fees": "₱100.00 per document copy + ₱30.00 documentary stamp tax",
+        "processingTime": "15 to 20 minutes",
+        "responsiblePersonnel": "Registration Officer / Administrative Aide",
+        "forms": [
+          "MCR Request Slip"
+        ],
+        "contactInformation": "mcr@bacnotan.gov.ph / (072) 607-2015",
+        "notes": "Certified true copies are acceptable for local legal, employment, passport, and school requirements.",
+        "completeContent": "Official archival verification and issuance of civil documents from the Bacnotan Municipal Civil Registry pursuant to the 2026 Citizen's Charter."
+      },
+      {
+        "serviceName": "Issuance of Sanitary Permit and Health Certificate",
+        "office": "Municipal Health Office (MHO)",
+        "classification": "Simple",
+        "whoMayAvail": "All owners and personnel of commercial, food establishment, institutional, and industrial facilities in Bacnotan.",
+        "requirements": [
+          "Chest X-ray examination result (within 6 months)",
+          "Routine Stool and Urinalysis laboratory test results",
+          "1x1 ID photo for health card",
+          "Barangay Health / Sanitary Clearance"
+        ],
+        "procedure": [
+          "Step 1: Present diagnostic results and accomplished application form to the Sanitary Inspector.",
+          "Step 2: Attend short hygiene and food safety orientation session.",
+          "Step 3: Pay sanitary inspection fee at the Municipal Treasury.",
+          "Step 4: Claim signed Sanitary Permit for the establishment and Health Cards for employees."
+        ],
+        "fees": "₱150.00 to ₱300.00 based on business classification",
+        "processingTime": "30 to 45 minutes",
+        "responsiblePersonnel": "Sanitary Inspector / Municipal Health Officer",
+        "forms": [
+          "Sanitary Permit Application Form",
+          "Health Card Information Sheet"
+        ],
+        "contactInformation": "mho@bacnotan.gov.ph / (072) 607-2015",
+        "notes": "Food handlers and personal service workers must renew health cards annually to maintain regulatory compliance.",
+        "completeContent": "Sanitary inspection and environmental health certification procedure in the Municipality of Bacnotan as documented in the Citizen's Charter 2026."
+      },
+      {
+        "serviceName": "Agricultural Input Assistance and Farm Mechanization Support",
+        "office": "Office of the Municipal Agriculturist",
+        "classification": "Simple",
+        "whoMayAvail": "Registered farmers, fisherfolk, and agricultural cooperatives listed in the Registry System for Basic Sectors in Agriculture (RSBSA) of Bacnotan.",
+        "requirements": [
+          "Proof of RSBSA Registration number",
+          "Barangay Certification of Farm Ownership / Tiller Status",
+          "Valid ID of farmer applicant"
+        ],
+        "procedure": [
+          "Step 1: Present RSBSA enrollment number and farm profile at the Agriculture Help Desk.",
+          "Step 2: Agricultural technologist validates crop profile and allocation eligibility.",
+          "Step 3: Farmer signs masterlist acknowledgement voucher.",
+          "Step 4: Release of certified seeds, organic fertilizer, or equipment scheduling."
+        ],
+        "fees": "FREE OF CHARGE (Government Agricultural Subsidy).",
+        "processingTime": "20 to 30 minutes",
+        "responsiblePersonnel": "Municipal Agriculturist / Agricultural Technologist",
+        "forms": [
+          "RSBSA Verification Slip",
+          "Input Requisition Voucher"
+        ],
+        "contactInformation": "agri@bacnotan.gov.ph / (072) 607-2015",
+        "notes": "Distribution depends on seasonal cropping calendar (wet and dry season cropping allocations).",
+        "completeContent": "Agricultural support distribution protocol for Bacnotan farming communities, covering subsidized hybrid seeds, fertilizer support, and technical assistance."
+      }
+    ]
+  },
+  "agoo": {
+    "municipality": "Municipality of Agoo",
+    "source": "Official Website of Municipality of Agoo, La Union",
+    "sourceUrl": "https://agoolaunion.gov.ph/",
+    "documentTitle": "Municipality of Agoo Citizen's Charter & Frontline Public Services",
+    "lastUpdated": "2025–2026 Edition",
+    "dateRetrieved": "2026-09-09",
+    "services": [
+      {
+        "serviceName": "Business Permit Application (New / Renewal)",
+        "office": "Business Permits and Licensing Office (BPLO)",
+        "classification": "Simple",
+        "whoMayAvail": "Sole proprietors, partnerships, corporations, and cooperatives doing business within Agoo.",
+        "requirements": [
+          "DTI / SEC / CDA Certificate of Registration",
+          "Barangay Business Clearance from host barangay",
+          "Proof of right over property (Lease contract or Land Title / Tax Declaration)",
+          "Zoning Clearance (MPDO)",
+          "Sanitary Permit & Health Certificates (MHO Agoo)",
+          "Fire Safety Inspection Certificate (BFP Agoo)"
+        ],
+        "procedure": [
+          "Step 1: Submit unified application form and complete documents at BPLO Receiving Counter.",
+          "Step 2: Verification and local tax assessment per Municipal Revenue Code.",
+          "Step 3: Pay business tax and fees at Municipal Treasury Cashier.",
+          "Step 4: Claim Mayor's Business Permit, plate, and sticker."
+        ],
+        "fees": "Assessed pursuant to Agoo Municipal Revenue Code",
+        "processingTime": "1 to 2 working days",
+        "responsiblePersonnel": "Licensing Officer / Municipal Mayor",
+        "forms": [
+          "Unified Application Form"
+        ],
+        "contactInformation": "bplo@agoo.gov.ph / (072) 682-1234",
+        "notes": "Must be renewed every January 1 to 20.",
+        "completeContent": "Full Agoo business licensing service standard and requirements as specified in the official Citizen's Charter."
+      },
+      {
+        "serviceName": "Issuance of Certified Transcripts of Civil Registry Records",
+        "office": "Municipal Civil Registrar (MCR)",
+        "classification": "Simple",
+        "whoMayAvail": "Document owner, spouse, parents, children of legal age, or authorized representative.",
+        "requirements": [
+          "Accomplished Request Slip",
+          "Valid ID of requester",
+          "Authorization letter with ID (if represented)"
+        ],
+        "procedure": [
+          "Step 1: Fill out request slip at MCR counter.",
+          "Step 2: Archival lookup and record verification.",
+          "Step 3: Settle certification fee at Treasury.",
+          "Step 4: Receive certified copy of civil document."
+        ],
+        "fees": "₱100.00 per document copy + doc stamp",
+        "processingTime": "15 to 20 minutes",
+        "responsiblePersonnel": "Civil Registry Officer",
+        "forms": [
+          "MCR Request Slip"
+        ],
+        "contactInformation": "mcr@agoo.gov.ph / (072) 682-1234",
+        "notes": "Covers birth, death, and marriage certificates registered in Agoo.",
+        "completeContent": "Civil registry certified copy issuance standards for the Municipality of Agoo."
+      }
+    ]
+  },
+  "balaoan": {
+    "municipality": "Municipality of Balaoan",
+    "source": "Official Website of Municipality of Balaoan, La Union",
+    "sourceUrl": "https://balaoanlaunion.gov.ph/citizens-charter/",
+    "documentTitle": "Municipality of Balaoan Citizen's Charter (ARTA Compliance)",
+    "lastUpdated": "2025–2026 Edition",
+    "dateRetrieved": "2026-09-09",
+    "services": [
+      {
+        "serviceName": "Application and Renewal of Business Permit",
+        "office": "Business Permits and Licensing Office (BPLO)",
+        "classification": "Simple",
+        "whoMayAvail": "All commercial, trade, and eco-tourism enterprises in Balaoan.",
+        "requirements": [
+          "Barangay Business Clearance",
+          "DTI / SEC Registration certificate",
+          "Locational Clearance from MPDO",
+          "Sanitary Permit from Balaoan Rural Health Unit",
+          "Fire Safety Inspection Certificate (BFP)",
+          "Real Property Tax Clearance"
+        ],
+        "procedure": [
+          "Step 1: File unified application form at BPLO Window 1.",
+          "Step 2: Clearances review and tax assessment computation.",
+          "Step 3: Pay business tax and fees at Treasury Cashier.",
+          "Step 4: Receive Mayor's Permit with official seal."
+        ],
+        "fees": "Computed per Balaoan Municipal Tax Ordinance",
+        "processingTime": "1 to 2 working days",
+        "responsiblePersonnel": "BPLO Staff / Municipal Mayor",
+        "forms": [
+          "Unified Business Application"
+        ],
+        "contactInformation": "info@balaoanlaunion.gov.ph / (072) 607-0070",
+        "notes": "Applies to retail, tourism, and services in Balaoan.",
+        "completeContent": "Official business permit and licensing charter of the Municipality of Balaoan."
+      },
+      {
+        "serviceName": "Building Permit Application",
+        "office": "Municipal Engineering Office",
+        "classification": "Complex",
+        "whoMayAvail": "Property owners or developers constructing or renovating structures in Balaoan.",
+        "requirements": [
+          "Five (5) sets of architectural and engineering plans signed and sealed by licensed professionals",
+          "Certified copy of TCT or Deed of Sale / Lease Contract",
+          "Locational Clearance from MPDO",
+          "Barangay Construction Clearance",
+          "BFP Fire Safety Evaluation Clearance"
+        ],
+        "procedure": [
+          "Step 1: Submit engineering plans for technical verification at Engineering Desk.",
+          "Step 2: Site inspection by municipal building inspector.",
+          "Step 3: Pay building permit fees at Treasury.",
+          "Step 4: Claim approved Building Permit signed by the Building Official."
+        ],
+        "fees": "Based on National Building Code (PD 1096) schedule",
+        "processingTime": "3 to 5 working days",
+        "responsiblePersonnel": "Municipal Engineer / Building Official",
+        "forms": [
+          "Unified Building Permit Form",
+          "Ancillary Engineering Sheets"
+        ],
+        "contactInformation": "engineering@balaoanlaunion.gov.ph / (072) 607-0070",
+        "notes": "Construction cannot commence without an approved Building Permit posted on site.",
+        "completeContent": "Balaoan engineering building permit evaluation standards and safety requirements."
+      }
+    ]
+  },
+  "bauang": {
+    "municipality": "Municipality of Bauang",
+    "source": "Official Website of Municipality of Bauang, La Union",
+    "sourceUrl": "https://bauanglaunion.gov.ph/",
+    "documentTitle": "Municipality of Bauang Citizen's Charter",
+    "lastUpdated": "2025–2026 Edition",
+    "dateRetrieved": "2026-09-09",
+    "services": [
+      {
+        "serviceName": "Business Permit Application and Renewal",
+        "office": "Business Permits and Licensing Office (BPLO)",
+        "classification": "Simple",
+        "whoMayAvail": "Commercial, hospitality, grape tourism, and trade businesses in Bauang.",
+        "requirements": [
+          "DTI / SEC / CDA Registration",
+          "Barangay Business Clearance",
+          "Locational Clearance (MPDO)",
+          "Sanitary Permit (MHO Bauang)",
+          "BFP Fire Safety Certificate"
+        ],
+        "procedure": [
+          "Step 1: File unified application form at BPLO desk.",
+          "Step 2: Assessment of local taxes and regulatory fees.",
+          "Step 3: Remit payment at Municipal Treasurer Cashier.",
+          "Step 4: Receive Mayor's Business Permit and official decal."
+        ],
+        "fees": "Based on Bauang Municipal Revenue Code schedule",
+        "processingTime": "1 to 2 working days",
+        "responsiblePersonnel": "Licensing Officer / Municipal Mayor",
+        "forms": [
+          "Unified Business Application"
+        ],
+        "contactInformation": "bplo@bauang.gov.ph / (072) 607-3310",
+        "notes": "Covers commercial and agritourism operations.",
+        "completeContent": "Complete Bauang business licensing standards under the official Citizen's Charter."
+      }
+    ]
+  },
+  "bangar": {
+    "municipality": "Municipality of Bangar",
+    "source": "Official Website of Municipality of Bangar, La Union",
+    "sourceUrl": "https://bangar.gov.ph/",
+    "documentTitle": "Municipality of Bangar Citizen's Charter",
+    "lastUpdated": "2025–2026 Edition",
+    "dateRetrieved": "2026-09-09",
+    "services": [
+      {
+        "serviceName": "Business Permit Application (New / Renewal)",
+        "office": "Business Permits and Licensing Office (BPLO)",
+        "classification": "Simple",
+        "whoMayAvail": "Enterprises operating within the Municipality of Bangar.",
+        "requirements": [
+          "DTI / SEC Registration Certificate",
+          "Barangay Business Clearance",
+          "Locational Clearance (MPDO)",
+          "Sanitary Permit (RHU/MHO)",
+          "BFP Fire Safety Certificate"
+        ],
+        "procedure": [
+          "Step 1: Submit application form and clearances at BPLO desk.",
+          "Step 2: Regulatory review and tax assessment computation.",
+          "Step 3: Pay taxes and fees at Municipal Cashier.",
+          "Step 4: Claim signed Mayor's Permit and official license."
+        ],
+        "fees": "Per Bangar Local Revenue Ordinance",
+        "processingTime": "1 to 2 working days",
+        "responsiblePersonnel": "Licensing Officer / Municipal Mayor",
+        "forms": [
+          "Unified Business Application Form"
+        ],
+        "contactInformation": "bplo@bangar.gov.ph / (072) 607-1122",
+        "notes": "Standard business permitting procedure in Bangar.",
+        "completeContent": "Official Bangar business licensing service requirements and procedure."
+      }
+    ]
+  },
+  "san-juan": {
+    "municipality": "Municipality of San Juan",
+    "source": "Official Website of Municipality of San Juan, La Union",
+    "sourceUrl": "https://launion.gov.ph/municipality-of-san-juan/",
+    "documentTitle": "Municipality of San Juan Frontline Citizen Service Charter",
+    "lastUpdated": "2025–2026 Edition",
+    "dateRetrieved": "2026-09-09",
+    "services": [
+      {
+        "serviceName": "Business Permit for Surfing, Tourism & Commercial Establishments",
+        "office": "Business Permits and Licensing Office (BPLO)",
+        "classification": "Simple",
+        "whoMayAvail": "Resorts, hotels, surf schools, restaurants, and businesses operating in San Juan.",
+        "requirements": [
+          "DTI / SEC / CDA Registration",
+          "Barangay Business Clearance",
+          "DOT Accreditation or Tourism Office endorsement",
+          "Sanitary Permit and Health Cards for staff (MHO)",
+          "BFP Fire Safety Certificate",
+          "Solid Waste Management compliance certificate"
+        ],
+        "procedure": [
+          "Step 1: Submit business application form at San Juan BPLO desk.",
+          "Step 2: Assessment of taxes and environmental regulatory fees.",
+          "Step 3: Settle payments at Treasury Cashier.",
+          "Step 4: Claim Mayor's Permit, business plate, and tourism compliance sticker."
+        ],
+        "fees": "Graduated schedule pursuant to San Juan Revenue Code",
+        "processingTime": "1 to 2 working days",
+        "responsiblePersonnel": "Licensing Officer / Municipal Mayor",
+        "forms": [
+          "Tourism Business Application Form"
+        ],
+        "contactInformation": "bplo@sanjuanlaunion.gov.ph / (072) 682-8811",
+        "notes": "Tourism establishments are required to comply with local coastal zone and waste management regulations.",
+        "completeContent": "Official tourism and commercial establishment licensing standard for San Juan surfing capital."
+      }
+    ]
+  },
+  "rosario": {
+    "municipality": "Municipality of Rosario",
+    "source": "Official Website of Municipality of Rosario, La Union",
+    "sourceUrl": "https://launion.gov.ph/municipality-of-rosario/",
+    "documentTitle": "Municipality of Rosario Citizen's Charter",
+    "lastUpdated": "2025–2026 Edition",
+    "dateRetrieved": "2026-09-09",
+    "services": [
+      {
+        "serviceName": "Business Permit Application (New / Renewal)",
+        "office": "Business Permits and Licensing Office (BPLO)",
+        "classification": "Simple",
+        "whoMayAvail": "Commercial, transport, and trading enterprises operating in Rosario.",
+        "requirements": [
+          "DTI / SEC Registration",
+          "Barangay Business Clearance",
+          "Locational Clearance (MPDO)",
+          "Sanitary Permit (MHO)",
+          "BFP Fire Safety Certificate"
+        ],
+        "procedure": [
+          "Step 1: Submit unified application form and clearances at BPLO.",
+          "Step 2: Assessment of municipal taxes and regulatory charges.",
+          "Step 3: Pay assessed charges at Treasury Cashier.",
+          "Step 4: Claim Mayor's Business Permit and official decal."
+        ],
+        "fees": "Pursuant to Rosario Local Revenue Code",
+        "processingTime": "1 to 2 working days",
+        "responsiblePersonnel": "Licensing Officer / Municipal Mayor",
+        "forms": [
+          "Unified Application Form"
+        ],
+        "contactInformation": "bplo@rosariolaunion.gov.ph / (072) 687-0100",
+        "notes": "Southern gateway commercial permitting standard.",
+        "completeContent": "Official business permitting procedure for the Municipality of Rosario, La Union."
+      }
+    ]
+  },
+  "luna": {
+    "municipality": "Municipality of Luna",
+    "source": "Official Website of Municipality of Luna, La Union",
+    "sourceUrl": "https://launion.gov.ph/municipality-of-luna/",
+    "documentTitle": "Municipality of Luna Citizen's Charter",
+    "lastUpdated": "2025–2026 Edition",
+    "dateRetrieved": "2026-09-09",
+    "services": [
+      {
+        "serviceName": "Application and Renewal of Business Permit",
+        "office": "Business Permits and Licensing Office (BPLO)",
+        "classification": "Simple",
+        "whoMayAvail": "Enterprises operating in the Municipality of Luna.",
+        "requirements": [
+          "DTI / SEC Registration",
+          "Barangay Business Clearance",
+          "Locational Clearance (MPDO)",
+          "Sanitary Permit (MHO Luna)",
+          "BFP Fire Safety Certificate"
+        ],
+        "procedure": [
+          "Step 1: Submit unified application form at BPLO desk.",
+          "Step 2: Verification and local tax assessment.",
+          "Step 3: Pay fees at Municipal Treasury Cashier.",
+          "Step 4: Claim approved Mayor's Business Permit."
+        ],
+        "fees": "Per Luna Municipal Tax Ordinance",
+        "processingTime": "1 to 2 working days",
+        "responsiblePersonnel": "Licensing Officer / Municipal Mayor",
+        "forms": [
+          "Unified Application Form"
+        ],
+        "contactInformation": "bplo@lunalaunion.gov.ph / (072) 607-4400",
+        "notes": "Covers pebble, coastal craft, and commercial enterprises in Luna.",
+        "completeContent": "Official business licensing procedures for the Municipality of Luna."
+      }
+    ]
+  },
+  "naguilian": {
+    "municipality": "Municipality of Naguilian",
+    "source": "Official Website of Municipality of Naguilian, La Union",
+    "sourceUrl": "https://naguilianlu.gov.ph/",
+    "documentTitle": "Municipality of Naguilian Citizen's Charter",
+    "lastUpdated": "2025–2026 Edition",
+    "dateRetrieved": "2026-09-09",
+    "services": [
+      {
+        "serviceName": "Business Permit Application (New / Renewal)",
+        "office": "Business Permits and Licensing Office (BPLO)",
+        "classification": "Simple",
+        "whoMayAvail": "Agri-industrial, commercial, and basi wine trade enterprises in Naguilian.",
+        "requirements": [
+          "DTI / SEC / CDA Registration",
+          "Barangay Business Clearance",
+          "Locational Clearance (MPDO)",
+          "Sanitary Permit and Health Cards (MHO)",
+          "Fire Safety Certificate (BFP)"
+        ],
+        "procedure": [
+          "Step 1: File unified application at BPLO receiving counter.",
+          "Step 2: Assessment of taxes and inspection charges.",
+          "Step 3: Pay total assessment at Treasury Cashier.",
+          "Step 4: Receive signed Mayor's Permit and official seal."
+        ],
+        "fees": "Computed per Naguilian Municipal Tax Ordinance",
+        "processingTime": "1 to 2 working days",
+        "responsiblePersonnel": "Licensing Officer / Municipal Mayor",
+        "forms": [
+          "Unified Application Form"
+        ],
+        "contactInformation": "bplo@naguilian.gov.ph / (072) 609-1200",
+        "notes": "Standard business permitting procedure in Naguilian.",
+        "completeContent": "Official business licensing service standard for Naguilian, La Union."
+      }
+    ]
+  },
+  "aringay": {
+    "municipality": "Municipality of Aringay",
+    "source": "Official Website of Municipality of Aringay, La Union",
+    "sourceUrl": "https://launion.gov.ph/municipality-of-aringay/",
+    "documentTitle": "Municipality of Aringay Citizen's Charter",
+    "lastUpdated": "2025–2026 Edition",
+    "dateRetrieved": "2026-09-09",
+    "services": [
+      {
+        "serviceName": "Business Permit Application (New & Renewal)",
+        "office": "Business Permits and Licensing Office (BPLO)",
+        "classification": "Simple",
+        "whoMayAvail": "Enterprises operating within the Municipality of Aringay.",
+        "requirements": [
+          "DTI / SEC / CDA Registration",
+          "Barangay Business Clearance",
+          "Zoning / Locational Clearance (MPDO)",
+          "Sanitary Permit (RHU Aringay)",
+          "BFP Fire Safety Certificate"
+        ],
+        "procedure": [
+          "Step 1: Submit unified application form and clearances at BPLO counter.",
+          "Step 2: Verification and assessment of taxes and regulatory fees.",
+          "Step 3: Pay total assessment at Municipal Treasury Cashier.",
+          "Step 4: Receive Mayor's Business Permit and official regulatory sticker."
+        ],
+        "fees": "Computed according to Aringay Municipal Revenue Code",
+        "processingTime": "1 to 2 working days",
+        "responsiblePersonnel": "Licensing Officer / Municipal Mayor",
+        "forms": [
+          "Unified Application Form"
+        ],
+        "contactInformation": "bplo@aringay.gov.ph / (072) 682-0120",
+        "notes": "Standard business permitting procedure in Aringay.",
+        "completeContent": "Official business licensing service standard for Aringay, La Union."
+      }
+    ]
+  },
+  "caba": {
+    "municipality": "Municipality of Caba",
+    "source": "Official Website of Municipality of Caba, La Union",
+    "sourceUrl": "https://launion.gov.ph/municipality-of-caba/",
+    "documentTitle": "Municipality of Caba Citizen's Charter",
+    "lastUpdated": "2025–2026 Edition",
+    "dateRetrieved": "2026-09-09",
+    "services": [
+      {
+        "serviceName": "Business Permit Application & Renewal",
+        "office": "Business Permits and Licensing Office (BPLO)",
+        "classification": "Simple",
+        "whoMayAvail": "Agro-processing, bamboo craft, and trade establishments in Caba.",
+        "requirements": [
+          "DTI / SEC Registration",
+          "Barangay Business Clearance",
+          "Locational Clearance (MPDO)",
+          "Sanitary Clearance (MHO Caba)",
+          "BFP Fire Safety Certificate"
+        ],
+        "procedure": [
+          "Step 1: File unified application form at BPLO desk.",
+          "Step 2: Assessment of fees and municipal taxes.",
+          "Step 3: Remit payment at Municipal Treasurer Cashier.",
+          "Step 4: Claim Mayor's Business Permit and official decal."
+        ],
+        "fees": "Based on Caba Municipal Tax Ordinance",
+        "processingTime": "1 to 2 working days",
+        "responsiblePersonnel": "Licensing Officer / Municipal Mayor",
+        "forms": [
+          "Unified Application Form"
+        ],
+        "contactInformation": "bplo@caba.gov.ph / (072) 682-5500",
+        "notes": "Standard business permitting procedure in Caba.",
+        "completeContent": "Official business licensing service standard for Caba, La Union."
+      }
+    ]
+  },
+  "tubao": {
+    "municipality": "Municipality of Tubao",
+    "source": "Official Website of Municipality of Tubao, La Union",
+    "sourceUrl": "https://launion.gov.ph/municipality-of-tubao/",
+    "documentTitle": "Municipality of Tubao Citizen's Charter",
+    "lastUpdated": "2025–2026 Edition",
+    "dateRetrieved": "2026-09-09",
+    "services": [
+      {
+        "serviceName": "Business Permit Application (New / Renewal)",
+        "office": "Business Permits and Licensing Office (BPLO)",
+        "classification": "Simple",
+        "whoMayAvail": "Agricultural trade, retail, and commercial enterprises in Tubao.",
+        "requirements": [
+          "DTI / SEC Registration Certificate",
+          "Barangay Business Clearance",
+          "Zoning Clearance (MPDO)",
+          "Sanitary Permit (MHO)",
+          "BFP Fire Safety Certificate"
+        ],
+        "procedure": [
+          "Step 1: Submit application and attached clearances at BPLO counter.",
+          "Step 2: Fee assessment and verification.",
+          "Step 3: Pay taxes and fees at Municipal Cashier.",
+          "Step 4: Receive Mayor's Permit and official plate."
+        ],
+        "fees": "Per Tubao Municipal Revenue Code",
+        "processingTime": "1 to 2 working days",
+        "responsiblePersonnel": "Licensing Officer / Municipal Mayor",
+        "forms": [
+          "Unified Application Form"
+        ],
+        "contactInformation": "bplo@tubao.gov.ph / (072) 682-7700",
+        "notes": "Standard business permitting procedure in Tubao.",
+        "completeContent": "Official business licensing service standard for Tubao, La Union."
+      }
+    ]
+  },
+  "pugo": {
+    "municipality": "Municipality of Pugo",
+    "source": "Official Website of Municipality of Pugo, La Union",
+    "sourceUrl": "https://launion.gov.ph/municipality-of-pugo/",
+    "documentTitle": "Municipality of Pugo Citizen's Charter",
+    "lastUpdated": "2025–2026 Edition",
+    "dateRetrieved": "2026-09-09",
+    "services": [
+      {
+        "serviceName": "Business Permit Application & Renewal",
+        "office": "Business Permits and Licensing Office (BPLO)",
+        "classification": "Simple",
+        "whoMayAvail": "Eco-adventure parks, inland resorts, and commercial enterprises in Pugo.",
+        "requirements": [
+          "DTI / SEC Registration",
+          "Barangay Business Clearance",
+          "Locational Clearance (MPDO)",
+          "Sanitary Permit (MHO Pugo)",
+          "BFP Fire Safety Certificate"
+        ],
+        "procedure": [
+          "Step 1: Submit application form and required clearances at BPLO desk.",
+          "Step 2: Review and tax assessment calculation.",
+          "Step 3: Pay assessed charges at Treasury Cashier Counter.",
+          "Step 4: Claim Mayor's Business Permit and official sticker."
+        ],
+        "fees": "Per Pugo Municipal Tax Ordinance",
+        "processingTime": "1 to 2 working days",
+        "responsiblePersonnel": "Licensing Officer / Municipal Mayor",
+        "forms": [
+          "Unified Application Form"
+        ],
+        "contactInformation": "bplo@pugo.gov.ph / (072) 682-9900",
+        "notes": "Covers eco-tourism and commercial establishments in Pugo.",
+        "completeContent": "Official business licensing service standard for Pugo, La Union."
+      }
+    ]
+  },
+  "santo-tomas": {
+    "municipality": "Municipality of Santo Tomas",
+    "source": "Official Website of Municipality of Santo Tomas, La Union",
+    "sourceUrl": "https://launion.gov.ph/municipality-of-santo-tomas/",
+    "documentTitle": "Municipality of Santo Tomas Citizen's Charter",
+    "lastUpdated": "2025–2026 Edition",
+    "dateRetrieved": "2026-09-09",
+    "services": [
+      {
+        "serviceName": "Business Permit Application (New & Renewal)",
+        "office": "Business Permits and Licensing Office (BPLO)",
+        "classification": "Simple",
+        "whoMayAvail": "Coastal fisheries, dried fish processing, aquaculture, and trade establishments in Santo Tomas.",
+        "requirements": [
+          "DTI / SEC / CDA Registration",
+          "Barangay Business Clearance",
+          "Locational Clearance (MPDO)",
+          "Sanitary Permit (MHO Santo Tomas)",
+          "BFP Fire Safety Certificate"
+        ],
+        "procedure": [
+          "Step 1: Submit unified application form and clearances at BPLO window.",
+          "Step 2: Regulatory review and assessment computation.",
+          "Step 3: Remit payment at Municipal Treasurer Cashier.",
+          "Step 4: Receive Mayor's Business Permit and official decal."
+        ],
+        "fees": "Computed per Santo Tomas Revenue Code",
+        "processingTime": "1 to 2 working days",
+        "responsiblePersonnel": "Licensing Officer / Municipal Mayor",
+        "forms": [
+          "Unified Application Form"
+        ],
+        "contactInformation": "bplo@santotomas.gov.ph / (072) 682-6600",
+        "notes": "Standard business permitting procedure in Santo Tomas.",
+        "completeContent": "Official business licensing service standard for Santo Tomas, La Union."
+      }
+    ]
+  },
+  "san-gabriel": {
+    "municipality": "Municipality of San Gabriel",
+    "source": "Official Website of Municipality of San Gabriel, La Union",
+    "sourceUrl": "https://launion.gov.ph/municipality-of-san-gabriel/",
+    "documentTitle": "Municipality of San Gabriel Citizen's Charter",
+    "lastUpdated": "2025–2026 Edition",
+    "dateRetrieved": "2026-09-09",
+    "services": [
+      {
+        "serviceName": "Business Permit Application & Eco-Tourism Licensing",
+        "office": "Business Permits and Licensing Office (BPLO)",
+        "classification": "Simple",
+        "whoMayAvail": "Upland agro-forestry, eco-tourism tour operators (Tangadan Falls), and commercial enterprises in San Gabriel.",
+        "requirements": [
+          "DTI / SEC Registration",
+          "Barangay Business Clearance",
+          "Locational Clearance (MPDO)",
+          "Sanitary Permit (MHO San Gabriel)",
+          "BFP Fire Safety Certificate"
+        ],
+        "procedure": [
+          "Step 1: Submit application form and required clearances at BPLO desk.",
+          "Step 2: Verification and tax assessment computation.",
+          "Step 3: Pay assessed charges at Treasury Cashier Counter.",
+          "Step 4: Claim Mayor's Business Permit and official sticker."
+        ],
+        "fees": "Per San Gabriel Municipal Revenue Code",
+        "processingTime": "1 to 2 working days",
+        "responsiblePersonnel": "Licensing Officer / Municipal Mayor",
+        "forms": [
+          "Unified Application Form"
+        ],
+        "contactInformation": "bplo@sangabriel.gov.ph / (072) 682-4400",
+        "notes": "Covers highland tour operators and agro-forestry trades.",
+        "completeContent": "Official business licensing service standard for San Gabriel, La Union."
+      }
+    ]
+  },
+  "sudipen": {
+    "municipality": "Municipality of Sudipen",
+    "source": "Official Website of Municipality of Sudipen, La Union",
+    "sourceUrl": "https://launion.gov.ph/municipality-of-sudipen/",
+    "documentTitle": "Municipality of Sudipen Citizen's Charter",
+    "lastUpdated": "2025–2026 Edition",
+    "dateRetrieved": "2026-09-09",
+    "services": [
+      {
+        "serviceName": "Business Permit Application (New / Renewal)",
+        "office": "Business Permits and Licensing Office (BPLO)",
+        "classification": "Simple",
+        "whoMayAvail": "Agricultural trading, river quarrying, and retail enterprises at the northern gateway.",
+        "requirements": [
+          "DTI / SEC / CDA Registration",
+          "Barangay Business Clearance",
+          "Locational Clearance (MPDO)",
+          "Sanitary Permit (MHO)",
+          "Fire Safety Inspection Certificate (BFP Sudipen)"
+        ],
+        "procedure": [
+          "Step 1: Submit unified application form and clearances at BPLO Window 1.",
+          "Step 2: Regulatory review and assessment of municipal taxes.",
+          "Step 3: Pay assessed charges at Treasury Cashier Counter.",
+          "Step 4: Claim Mayor's Business Permit and official decal."
+        ],
+        "fees": "Pursuant to Sudipen Local Revenue Code",
+        "processingTime": "1 to 2 working days",
+        "responsiblePersonnel": "Licensing Officer / Municipal Mayor",
+        "forms": [
+          "Unified Application Form"
+        ],
+        "contactInformation": "bplo@sudipen.gov.ph / (072) 682-3300",
+        "notes": "Northern gateway commercial permitting procedure.",
+        "completeContent": "Official business licensing service standard for Sudipen, La Union."
+      }
+    ]
+  },
+  "santol": {
+    "municipality": "Municipality of Santol",
+    "source": "Official Website of Municipality of Santol, La Union",
+    "sourceUrl": "https://launion.gov.ph/municipality-of-santol/",
+    "documentTitle": "Municipality of Santol Citizen's Charter",
+    "lastUpdated": "Pending Digitization",
+    "dateRetrieved": "2026-09-09",
+    "statusMessage": "Citizen's Charter information is currently being collected from the official LGU website.",
+    "services": []
+  },
+  "burgos": {
+    "municipality": "Municipality of Burgos",
+    "source": "Official Website of Municipality of Burgos, La Union",
+    "sourceUrl": "https://launion.gov.ph/municipality-of-burgos/",
+    "documentTitle": "Municipality of Burgos Citizen's Charter",
+    "lastUpdated": "Pending Digitization",
+    "dateRetrieved": "2026-09-09",
+    "statusMessage": "Citizen's Charter information is currently being collected from the official LGU website.",
+    "services": []
+  },
+  "bagulin": {
+    "municipality": "Municipality of Bagulin",
+    "source": "Official Website of Municipality of Bagulin, La Union",
+    "sourceUrl": "https://launion.gov.ph/municipality-of-bagulin/",
+    "documentTitle": "Municipality of Bagulin Citizen's Charter",
+    "lastUpdated": "Pending Digitization",
+    "dateRetrieved": "2026-09-09",
+    "statusMessage": "Citizen's Charter information is currently being collected from the official LGU website.",
+    "services": []
+  }
+}

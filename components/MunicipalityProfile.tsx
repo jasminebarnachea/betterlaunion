@@ -4,20 +4,26 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import { AnimatePresence, motion } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  ArrowLeft01Icon,
   ArrowDown01Icon,
   Building03Icon,
   Call02Icon,
   CloudIcon,
   DropletIcon,
   Location01Icon,
+  SidebarLeftIcon,
   WindPowerIcon,
 } from "@hugeicons/core-free-icons";
+import { Building2, FileText, Landmark, MapPinned, Palmtree } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
-import { MegaNav } from "@/components/MegaNav";
+import { MunicipalityDialog } from "@/components/ui/municipality-dialog";
+import { Contact5 } from "@/components/ui/contact-5";
 import { MunicipalHistoryTimeline } from "@/components/MunicipalHistoryTimeline";
+import { CitizenCharterSection } from "@/components/citizen-charter";
+import { Breadcrumb8 } from "@/components/ui/breadcrumb-08";
+import { NavBar } from "@/components/ui/tubelight-navbar";
 import { municipalityFeatures } from "@/data/municipalities";
 import { municipalProfileFallbacks } from "@/data/municipal-profile-fallbacks";
 import { governmentUrl } from "@/data/municipal-officials";
@@ -255,7 +261,25 @@ const municipalPhones: Record<string, string> = {
 
 const provincialEmergencyPhone = "0998 561 1519";
 
+// Sidebar width/gap used both to render it and to decide, from the real
+// measured gutter, whether it can dock without covering page content.
+const pageNavSections = [
+  { id: "overview", label: "Overview" },
+  { id: "map", label: "Map & Boundary" },
+  { id: "heritage", label: "History & Heritage" },
+  { id: "officials", label: "Local Officials" },
+  { id: "services", label: "Citizen's Charter" },
+  { id: "places", label: "Places & Weather" },
+  { id: "contacts", label: "Emergency Contacts" },
+];
+
 const phoneHref = (value: string) => `tel:${value.split("/")[0].replace(/\D/g, "")}`;
+
+const readableMunicipalText = (value: string) => value
+  .replace(/&#0*38;|&amp;/gi, "&")
+  .replace(/&#8217;|&rsquo;/gi, "’")
+  .replace(/&#8220;|&ldquo;/gi, "“")
+  .replace(/&#8221;|&rdquo;/gi, "”");
 
 function initials(name: string): string {
   return name
@@ -275,6 +299,11 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
   const [selected, setSelected] = useState(slug);
   const [places, setPlaces] = useState<Place[]>([]);
   const [, setLoading] = useState(true);
+  // Municipality profiles open with their page directory visible. Visitors
+  // can still collapse it to reclaim the full content width.
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [hoveredSection, setHoveredSection] = useState<string | null>(null);
+  const [activeSection, setActiveSection] = useState(pageNavSections[0].id);
 
   const town = municipalityFeatures.find((m) => m.slug === selected) || municipalityFeatures[0];
 
@@ -287,6 +316,39 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
   }, [slug]);
 
   useEffect(() => {
+    const targets = pageNavSections
+      .map(({ id }) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (!targets.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (visible) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-15% 0px -70% 0px", threshold: 0 }
+    );
+    targets.forEach((el) => observer.observe(el));
+
+    // The last section can be shorter than the viewport, so the page hits
+    // its scroll limit before that section ever enters the tracking band
+    // above. Once we're at the bottom of the document, force it active.
+    const onScroll = () => {
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) setActiveSection(pageNavSections[pageNavSections.length - 1].id);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [town.slug]);
+
+  useEffect(() => {
     let stop = false;
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 7500);
@@ -297,9 +359,18 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
         if (stop) return;
         const live: Place[] = x.places || [];
         const official = officialAttractionFallbacks[town.slug] || [];
-        const merged = [...official, ...live].filter(
-          (place, index, list) => list.findIndex((item) => item.name.toLowerCase() === place.name.toLowerCase()) === index
-        );
+        // Keep the curated official title/address while enriching it with the
+        // coordinates returned by the map provider. Previously the official
+        // item won the duplicate check and discarded the live coordinates,
+        // so clicking a destination could not focus it on the map.
+        const mergedOfficial = official.map((place) => {
+          const match = live.find((item) => item.name.toLowerCase() === place.name.toLowerCase());
+          return match
+            ? { ...place, lat: match.lat, lng: match.lng, mapsUrl: match.mapsUrl || place.mapsUrl }
+            : place;
+        });
+        const officialNames = new Set(official.map((place) => place.name.toLowerCase()));
+        const merged = [...mergedOfficial, ...live.filter((place) => !officialNames.has(place.name.toLowerCase()))];
         setPlaces(merged);
       })
       .catch(() => !stop && setPlaces(officialAttractionFallbacks[town.slug] || []))
@@ -322,11 +393,15 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
 
   const selectTown = (slug: string) => {
     setSelected(slug);
+    setSidebarOpen(true);
     window.history.replaceState(null, "", `/map?municipality=${slug}`);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const barangayList = government.barangays || [];
+  const overviewProfile = readableMunicipalText(
+    `${town.description} ${municipalProfileFallbacks[town.slug]?.profile || government.profile || ""}`
+  );
 
   // Parse officials
   const localRoster = cachedMunicipalities[town.slug]?.officials || government.officials || [];
@@ -345,7 +420,88 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
   );
 
   return (
-    <main className="municipality-profile-app">
+    <main className={`municipality-profile-app${sidebarOpen ? " municipality-sidebar-open" : ""}`}>
+      {/* On-page navigation sidebar — mirrors the Citizen's Charter directory
+          layout and fills the idle side space on wide screens; collapses to
+          an off-canvas drawer with a sliding transition on narrower ones. */}
+      <div
+        className={`municipality-side-nav-backdrop${sidebarOpen ? " open" : ""}`}
+        onClick={() => setSidebarOpen(false)}
+        aria-hidden="true"
+      />
+
+      <motion.aside
+        id="municipality-page-nav"
+        className={`municipality-side-nav macos-municipality-sidebar${sidebarOpen ? " open" : " collapsed"}`}
+        animate={{ width: sidebarOpen ? 240 : 64 }}
+        transition={{ type: "spring", bounce: 0.4, duration: 0.8 }}
+        aria-label="On this page"
+      >
+        <div className={`macos-sidebar-controls${sidebarOpen ? " open" : ""}`}>
+          <AnimatePresence>
+            {sidebarOpen && (
+              <motion.span
+                className="macos-sidebar-title"
+                initial={{ opacity: 0, scale: .8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: .8 }}
+                transition={{ duration: .2 }}
+              >
+                {town.name}
+              </motion.span>
+            )}
+          </AnimatePresence>
+          <motion.button
+            layout
+            type="button"
+            onClick={() => setSidebarOpen((open) => !open)}
+            aria-expanded={sidebarOpen}
+            aria-controls="municipality-sidebar-links"
+            aria-label={sidebarOpen ? "Close page navigation" : "Open page navigation"}
+          >
+            <HugeiconsIcon icon={SidebarLeftIcon} />
+          </motion.button>
+        </div>
+
+        <AnimatePresence initial={false}>
+          {sidebarOpen && (
+            <motion.nav
+              id="municipality-sidebar-links"
+              initial={{ opacity: 0, filter: "blur(4px)" }}
+              animate={{ opacity: 1, filter: "blur(0px)" }}
+              exit={{ opacity: 0, filter: "blur(4px)" }}
+              transition={{ duration: .2, ease: "easeOut" }}
+              onMouseLeave={() => setHoveredSection(null)}
+            >
+              <p className="municipality-side-nav-label">On this page</p>
+              {pageNavSections.map((section, index) => {
+                const active = activeSection === section.id;
+                return (
+                  <a
+                    key={section.id}
+                    href={`#${section.id}`}
+                    className={active ? "active" : ""}
+                    onMouseEnter={() => setHoveredSection(section.id)}
+                    onClick={() => setActiveSection(section.id)}
+                  >
+                    {active && <motion.span className="macos-sidebar-active" layoutId="municipality-sidebar-active" />}
+                    {hoveredSection === section.id && !active && (
+                      <motion.span
+                        className="macos-sidebar-hover"
+                        layoutId="municipality-sidebar-hover"
+                        transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                      />
+                    )}
+                    <span className="nav-index">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="nav-label">{section.label}</span>
+                  </a>
+                );
+              })}
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </motion.aside>
+
       {/* 1. Minimalist Sticky Header */}
       <header className="profile-sticky-nav">
         <div className="profile-nav-inner">
@@ -353,22 +509,25 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
             <BrandMark />
           </div>
 
-          <MegaNav />
+          <NavBar
+            className="profile-tubelight-navbar"
+            items={[
+              { name: "Municipalities", url: "/#municipalities", icon: MapPinned },
+              { name: "Services", url: "/#services", icon: FileText },
+              { name: "Government", url: "/government", icon: Landmark },
+              { name: "Tourism", url: "/tourism", icon: Palmtree },
+              { name: "Transparency", url: "/transparency", icon: Building2 },
+            ]}
+          />
 
           <div className="profile-nav-actions">
-            <select
-              aria-label="Select municipality"
-              value={selected}
-              onChange={(e) => selectTown(e.target.value)}
-              className="town-switcher-select"
-            >
-              {municipalityFeatures.map((m) => (
-                <option value={m.slug} key={m.slug}>
-                  {m.name} ({m.district})
-                </option>
-              ))}
-            </select>
-
+            <MunicipalityDialog
+              className="profile-town-find"
+              title="Find municipality"
+              value={town}
+              municipalities={municipalityFeatures}
+              onChange={(next) => selectTown(next.slug)}
+            />
           </div>
         </div>
       </header>
@@ -377,30 +536,53 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
       <section id="overview" className="profile-hero-modern-container">
         <div className="profile-hero-content-clean">
           <div className="hero-top-meta-row">
-            <nav className="profile-breadcrumb-row" aria-label="Breadcrumb">
-              <Link href="/#municipalities" className="hero-breadcrumb-link">
-                <HugeiconsIcon icon={ArrowLeft01Icon} /> Municipalities of La Union
-              </Link>
-              <span className="crumb-sep">/</span>
-              <span className="crumb-current">{town.name}</span>
-            </nav>
+            <Breadcrumb8
+              className="profile-breadcrumb-row"
+              segments={[
+                { label: "Municipalities of La Union", href: "/#municipalities" },
+                { label: town.name, current: true },
+              ]}
+            />
             <div className="hero-badge-cluster">
               <span className="hero-district-pill">{town.district}</span>
               <span className="hero-class-pill">{town.incomeClass} Class LGU</span>
             </div>
           </div>
 
-          <div className="hero-main-grid">
-            <article className="hero-headline-block municipality-identity-card">
-              <span className="hero-eyebrow-mono">Local Government Unit · Province of La Union</span>
-              <h1 className="hero-town-headline">{town.name}</h1>
-              <p className="hero-town-tagline">&ldquo;{town.tagline}&rdquo;</p>
-            </article>
-            <article className="municipality-description-card">
-              <span>Municipality overview</span>
-              <p className="hero-town-description">{town.description}</p>
-            </article>
-          </div>
+          <article className="municipality-photo-hero">
+            {town.image && (
+              <Image
+                src={town.image}
+                alt={`${town.featured}, ${town.name}, La Union`}
+                fill
+                priority
+                sizes="(max-width: 700px) 100vw, 1180px"
+                className="municipality-photo-hero-image"
+              />
+            )}
+            <div className="municipality-photo-hero-shade" aria-hidden="true" />
+            <div className="municipality-photo-hero-copy">
+              <span className="hero-eyebrow-mono">{town.name === "San Fernando City" ? "City" : "Municipality"} of {town.name}</span>
+              <h1 className="hero-town-headline">{town.name}<i>.</i></h1>
+              <p className="hero-town-tagline">{town.tagline}</p>
+              <div className="municipality-photo-hero-meta">
+                <span><HugeiconsIcon icon={Location01Icon} /> La Union, Ilocos Region</span>
+                <span><HugeiconsIcon icon={Building03Icon} /> {barangayList.length || town.barangayCount} barangays</span>
+              </div>
+            </div>
+            <span className="municipality-photo-caption"><HugeiconsIcon icon={Location01Icon} /> {town.featured}</span>
+          </article>
+
+          <article className="municipality-description-card municipality-overview-after-hero">
+            <span>Municipality overview</span>
+            <div>
+              <p className="hero-town-description">{overviewProfile}</p>
+              <p className="hero-town-description municipality-overview-context">
+                {town.name} comprises {barangayList.length || town.barangayCount} barangays in La Union&apos;s {town.district.toLowerCase()}.
+                Its {town.geography} setting shapes local livelihoods, settlement patterns, public infrastructure, and municipal services.
+              </p>
+            </div>
+          </article>
 
           <dl className="profile-hero-metrics-strip">
             <div className="metric-stat-item">
@@ -584,86 +766,22 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {/* 7. Municipal Hall Operating Offices Directory with Step-by-Step Procedures */}
-      <section id="services" className="profile-section departments-section">
-        <div className="section-title-line">
-          <span className="badge-tag">05 — Municipal Service Reference</span>
-          <h2>{town.name} Common Municipal Service Areas</h2>
-          <p>Use this general directory to identify the likely service area, then confirm the current office name, requirements, fees, and Citizen&apos;s Charter with the official LGU.</p>
-        </div>
+      {/* 7. Official Citizen's Charter Directory */}
+      <div id="services" className="profile-section">
+        <CitizenCharterSection
+          municipalitySlug={town.slug}
+          showMunicipalitySelector={false}
+        />
+      </div>
 
-        <div className="departments-accordion">
-          {departments.map((dept, i) => {
-            return (
-              <details
-                key={dept.name}
-                name="municipal-office-directory"
-                className={`dept-item ${dept.name.includes("MSWDO") || dept.name.includes("MDRRMO") ? "dept-item-no-blur" : ""}`}
-              >
-                <summary className="dept-summary">
-                  <span className="dept-num">{String(i + 1).padStart(2, "0")}</span>
-                  <div className="dept-title-group">
-                    <h3 className="dept-title">{dept.name}</h3>
-                    <small className="dept-lead-officer">Common local service area</small>
-                  </div>
-                  <span className="dept-chevron"><HugeiconsIcon icon={ArrowDown01Icon}/></span>
-                </summary>
-
-                <div className="dept-body">
-                  <p className="dept-purpose-text">{dept.description}</p>
-                  <div className="municipal-safe-steps">
-                    <p className="municipal-safe-steps-label">How to start this service</p>
-                    <ol>
-                      <li><b>01</b><div><strong>Identify the request</strong><p>Tell the frontline desk which document, assistance, permit, referral, or municipal service you need.</p></div></li>
-                      <li><b>02</b><div><strong>Confirm the current Citizen&apos;s Charter</strong><p>Ask this office to confirm eligibility, documentary requirements, official fees, processing time, and the responsible receiving counter.</p></div></li>
-                      <li><b>03</b><div><strong>Submit and keep the reference</strong><p>File the complete request through the official municipal channel. Keep the acknowledgement, official receipt, or reference number and follow the stated release schedule.</p></div></li>
-                    </ol>
-                  </div>
-                  <p className="dept-verification-note">
-                    Office names, requirements, fees, and processing steps vary by LGU and service. Confirm the current Citizen&apos;s Charter with the municipal government before filing.
-                  </p>
-                  <a className="btn-dept-official-source" href={governmentUrl(town.slug)} target="_blank" rel="noreferrer">
-                    Open official {town.name} government profile ↗
-                  </a>
-                </div>
-              </details>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 8. Local Places & Live Weather */}
+      {/* 8. Live Weather */}
       <section id="places" className="profile-section places-section">
         <div className="section-title-line">
-          <span className="badge-tag">06 — Tourism &amp; Weather</span>
-          <h2>Explore {town.name} &amp; Current Conditions</h2>
+          <span className="badge-tag">06 — Local Weather</span>
+          <h2>Current Conditions in {town.name}</h2>
         </div>
 
-        <div className="places-weather-grid">
-          {/* Mapped Spots List */}
-          <div className="places-column">
-            <h3 className="sub-heading">Mapped Attractions ({places.length})</h3>
-            <div className="places-list">
-              {places.map((place, idx) => (
-                <a
-                  href={place.mapsUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  key={place.id}
-                  className="place-item-card"
-                >
-                  <span className="place-num">{String(idx + 1).padStart(2, "0")}</span>
-                  <div className="place-text">
-                    <strong>{place.name}</strong>
-                    <p>{place.address}</p>
-                  </div>
-                  <HugeiconsIcon icon={Location01Icon} className="place-icon" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Live Weather Card */}
+        <div className="places-weather-grid weather-only-grid">
           <div className="weather-column">
             <h3 className="sub-heading">Live Climate &amp; Weather</h3>
             <WeatherPanel name={town.name} lat={town.lat} lng={town.lng} />
@@ -672,52 +790,43 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
       </section>
 
       {/* 9. Local Emergency Directory */}
-      <section id="contacts" className="profile-section contacts-section">
-        <div className="section-title-line">
-          <span className="badge-tag">07 — Essential Directory</span>
-          <h2>{town.name} Emergency &amp; Official Hotlines</h2>
-        </div>
-
-        <div className="hotlines-grid">
-          {municipalPhones[town.slug] && (
-            <a href={phoneHref(municipalPhones[town.slug])} className="profile-hotline-card">
-              <div className="hotline-icon">
-                <HugeiconsIcon icon={Building03Icon} />
-              </div>
-              <div className="hotline-details">
-                <small>{town.name} Municipal Hall</small>
-                <strong>{municipalPhones[town.slug]}</strong>
-                <span>Official Local Government Desk</span>
-              </div>
-              <span className="call-btn">Call</span>
-            </a>
-          )}
-
-          <a href="tel:911" className="profile-hotline-card">
-            <div className="hotline-icon">
-              <HugeiconsIcon icon={Call02Icon} />
-            </div>
-            <div className="hotline-details">
-              <small>National Emergency Police/Fire</small>
-              <strong>911</strong>
-              <span>Philippine National Police</span>
-            </div>
-            <span className="call-btn">Call</span>
-          </a>
-
-          <a href="tel:09985611519" className="profile-hotline-card">
-            <div className="hotline-icon">
-              <HugeiconsIcon icon={Call02Icon} />
-            </div>
-            <div className="hotline-details">
-              <small>La Union PDRRMO Hotline</small>
-              <strong>0998 561 1519</strong>
-              <span>Provincial Operations Center</span>
-            </div>
-            <span className="call-btn">Call</span>
-          </a>
-        </div>
-      </section>
+      <Contact5
+        id="contacts"
+        badge="07 — Essential Directory"
+        heading={`${town.name} Emergency & Official Hotlines`}
+        description={`Verified local and provincial lines serving ${town.name} and the rest of La Union.`}
+        contactMethods={[
+          ...(municipalPhones[town.slug]
+            ? [
+                {
+                  id: "municipal-hall",
+                  label: town.name,
+                  title: `${town.name} Municipal Hall`,
+                  description: "Official local government desk for permits, records, and assistance.",
+                  details: municipalPhones[town.slug],
+                  href: phoneHref(municipalPhones[town.slug]),
+                },
+              ]
+            : []),
+          {
+            id: "national-emergency",
+            icon: <HugeiconsIcon icon={Call02Icon} />,
+            title: "National Emergency Line",
+            description: "Philippine National Police, fire, and ambulance dispatch.",
+            details: "911",
+            href: "tel:911",
+          },
+          {
+            id: "pdrrmo",
+            icon: <HugeiconsIcon icon={Call02Icon} />,
+            title: "La Union PDRRMO",
+            description: "Provincial operations center for disaster and rescue response.",
+            details: provincialEmergencyPhone,
+            href: phoneHref(provincialEmergencyPhone),
+          },
+        ]}
+        footerText="Contact numbers are published by the Provincial Government of La Union and the local government unit. Call 911 first for life-threatening emergencies."
+      />
 
       <footer className="profile-footer-bar">
         <div className="profile-footer-inner">

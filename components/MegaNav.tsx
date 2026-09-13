@@ -93,21 +93,22 @@ export function MegaNav() {
   const collapsedAt = useRef(0);
   const {scrollY}=useScroll();
 
-  useMotionValueEvent(scrollY,"change",(latest)=>{
-    const previous=lastScrollY.current;
-    if(isExpanded&&latest>previous&&latest>150){
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = lastScrollY.current;
+    if (Math.abs(latest - previous) < 8) return; // Prevent micro-scroll jitter
+    if (isExpanded && latest > previous && latest > 180) {
       setExpanded(false);
       setOpen(null);
       setHovered(null);
-      collapsedAt.current=latest;
-    }else if(!isExpanded&&latest<previous&&collapsedAt.current-latest>80){
+      collapsedAt.current = latest;
+    } else if (!isExpanded && latest < previous && collapsedAt.current - latest > 60) {
       setExpanded(true);
     }
-    lastScrollY.current=latest;
+    lastScrollY.current = latest;
   });
 
   const show = (index: number) => {
-    if(!isExpanded)return;
+    if (!isExpanded) return;
     if (closeTimer.current) clearTimeout(closeTimer.current);
     setOpen(index);
     setHovered(index);
@@ -124,21 +125,65 @@ export function MegaNav() {
   const active = open !== null ? panels[open] : null;
 
   return (
-    <motion.nav className={`mega-nav-minimal ${isExpanded?"expanded":"collapsed"}`} onMouseLeave={scheduleClose} initial={{y:-22,opacity:0}} animate={{y:0,opacity:1}} transition={{duration:.45,ease:[.16,1,.3,1]}}>
-      <motion.div className="mega-nav-row" layout transition={{type:"spring",stiffness:320,damping:28}}>
-        <AnimatePresence initial={false} mode="popLayout">
-          {isExpanded?<motion.div className="mega-nav-expanded-content" key="expanded" initial={{opacity:0,scale:.97}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:.96}} transition={{duration:.18}}>
-            <Link href="/#municipalities" className="mega-nav-item" onMouseEnter={scheduleClose}>Municipalities</Link>
-            {panels.map((panel, index) => (
-              <Link href={panel.href} key={panel.label} className={`mega-nav-item ${open === index ? "active" : ""}`} onMouseEnter={() => show(index)} onFocus={() => show(index)}>
-                {panel.label}
-                <HugeiconsIcon icon={ArrowDown01Icon} className="mega-nav-chevron" />
-                {hovered === index && <motion.span className="mega-nav-pill-active" layoutId="mega-nav-pill-active" transition={{type:"spring",stiffness:450,damping:35}}/>}
+    <motion.nav
+      className={`mega-nav-minimal ${isExpanded ? "expanded" : "collapsed"}`}
+      onMouseLeave={scheduleClose}
+      initial={{ y: -22, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <div className="mega-nav-row">
+        <AnimatePresence initial={false} mode="wait">
+          {isExpanded ? (
+            <motion.div
+              className="mega-nav-expanded-content"
+              key="expanded"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
+            >
+              <Link href="/#municipalities" className="mega-nav-item" onMouseEnter={scheduleClose}>
+                Municipalities
               </Link>
-            ))}
-          </motion.div>:<motion.button key="collapsed" type="button" className="mega-nav-expand-button" aria-label="Expand navigation" onClick={()=>setExpanded(true)} initial={{opacity:0,rotate:-90,scale:.8}} animate={{opacity:1,rotate:0,scale:1}} exit={{opacity:0,scale:.8}} whileHover={{scale:1.08}} whileTap={{scale:.94}}><HugeiconsIcon icon={Menu01Icon}/></motion.button>}
+              {panels.map((panel, index) => (
+                <Link
+                  href={panel.href}
+                  key={panel.label}
+                  className={`mega-nav-item ${open === index ? "active" : ""}`}
+                  onMouseEnter={() => show(index)}
+                  onFocus={() => show(index)}
+                >
+                  {panel.label}
+                  <HugeiconsIcon icon={ArrowDown01Icon} className="mega-nav-chevron" />
+                  {hovered === index && (
+                    <motion.span
+                      className="mega-nav-pill-active"
+                      layoutId="mega-nav-pill-active"
+                      transition={{ type: "spring", stiffness: 450, damping: 35 }}
+                    />
+                  )}
+                </Link>
+              ))}
+            </motion.div>
+          ) : (
+            <motion.button
+              key="collapsed"
+              type="button"
+              className="mega-nav-expand-button"
+              aria-label="Expand navigation"
+              onClick={() => setExpanded(true)}
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.85 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <HugeiconsIcon icon={Menu01Icon} />
+            </motion.button>
+          )}
         </AnimatePresence>
-      </motion.div>
+      </div>
 
       <AnimatePresence>
         {active && isExpanded && (

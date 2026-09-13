@@ -53,6 +53,7 @@ export function ModernPlacesMap({
   const svgRef = useRef<SVGSVGElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const markersRef = useRef<Marker[]>([]);
+  const placesRef = useRef<MapPlace[]>(places);
   const barangayDataRef = useRef<BarangayCollection | null>(null);
   const selectedFeatureRef = useRef<BarangayFeature | null>(null);
   const pendingSelectionRef = useRef<string | null>(null);
@@ -60,7 +61,26 @@ export function ModernPlacesMap({
   const [barangayStatus, setBarangayStatus] = useState<"loading" | "ready" | "empty">("loading");
   const [barangayNames, setBarangayNames] = useState<string[]>([]);
   const [selectedBarangay, setSelectedBarangay] = useState<string | null>(null);
+  const [selectedPlace, setSelectedPlace] = useState<string | null>(null);
   const [is3DView, setIs3DView] = useState(true);
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  useEffect(() => {
+    if (!isExpanded) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsExpanded(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    const timer = window.setTimeout(() => mapRef.current?.resize(), 80);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("keydown", closeOnEscape);
+      document.body.style.overflow = previousOverflow;
+      window.setTimeout(() => mapRef.current?.resize(), 0);
+    };
+  }, [isExpanded]);
 
   const boundary = useMemo(() => {
     return (
@@ -78,6 +98,7 @@ export function ModernPlacesMap({
     setBarangayStatus("loading");
     setBarangayNames([]);
     setSelectedBarangay(null);
+    setSelectedPlace(null);
     barangayDataRef.current = null;
     selectedFeatureRef.current = null;
     pendingSelectionRef.current = null;
@@ -138,7 +159,7 @@ export function ModernPlacesMap({
         maxZoom: 12,
         duration: 500,
       });
-      renderMarkers(map, places, category, markersRef);
+      renderMarkers(map, placesRef.current, category, markersRef);
       draw();
       installBarangayLayers(map, barangayDataRef.current || initial, false);
       if (selectedFeatureRef.current) {
@@ -157,6 +178,7 @@ export function ModernPlacesMap({
   }, [boundary, lat, lng, municipality, is3DView]);
 
   useEffect(() => {
+    placesRef.current = places;
     const map = mapRef.current;
     if (map?.loaded()) renderMarkers(map, places, category, markersRef);
   }, [places, category]);
@@ -191,27 +213,38 @@ export function ModernPlacesMap({
     focusBarangay(map, boundary, svgRef.current, feature, false);
   };
 
+  const focusPlace = (place: MapPlace) => {
+    setSelectedPlace(place.id);
+    markersRef.current.forEach((marker) => {
+      marker.getElement().classList.toggle("active", marker.getElement().dataset.placeId === place.id);
+    });
+    if (typeof place.lat !== "number" || typeof place.lng !== "number") return;
+    mapRef.current?.flyTo({ center: [place.lng, place.lat], zoom: 15, pitch: is3DView ? 42 : 0, duration: 700 });
+    const marker = markersRef.current.find((item) => item.getElement().dataset.placeId === place.id);
+    if (marker && !marker.getPopup()?.isOpen()) marker.togglePopup();
+  };
+
   const allBarangays = [...new Set([...barangays, ...barangayNames])].sort((a, b) => a.localeCompare(b));
 
   return (
-    <div className="municipality-map-explorer-modern">
+    <div className={`municipality-map-explorer-modern${isExpanded ? " municipality-map-fullscreen" : ""}`}>
       <div className="map-toolbar-strip map-toolbar-compact">
         <div className="map-toolbar-title">
           <HugeiconsIcon icon={Layers01Icon} className="map-icon" />
           <div className="map-toolbar-copy">
             <span>{municipality} Geographic GIS Boundary</span>
-            <div className="barangay-header-clean map-community-header">
-              <div>
-                <span className="barangay-badge-tag">Community Index</span>
-                <h3 className="barangay-town-title">All Barangays of {municipality}</h3>
-                {barangayStatus === "loading" && <em>Loading verified GIS boundaries…</em>}
-                {barangayStatus === "empty" && <em>Standard barangay listing</em>}
-              </div>
-              <span className="barangay-total-count-pill">{allBarangays.length} Barangays</span>
-            </div>
+            <small>{allBarangays.length} barangays · {places.length} mapped attractions</small>
           </div>
         </div>
         <div className="map-toolbar-controls">
+          <button
+            type="button"
+            className="btn-map-expand btn-map-mini"
+            onClick={() => setIsExpanded((expanded) => !expanded)}
+            aria-expanded={isExpanded}
+          >
+            {isExpanded ? "Close full map" : "Open full map"}
+          </button>
           <button
             type="button"
             className={`btn-toggle-3d btn-map-mini ${is3DView ? "active" : ""}`}
@@ -223,32 +256,62 @@ export function ModernPlacesMap({
         </div>
       </div>
 
-      <div className="modern-map-shell light-municipal-map">
-        <div ref={containerRef} className="modern-map-canvas" />
-        <svg ref={svgRef} className="municipality-svg" aria-hidden="true" />
-        {!boundary && <div className="boundary-loading error">Municipality polygon was not found.</div>}
-      </div>
+      <div className="municipality-map-directory-layout">
+        <section className="barangay-directory-card-clean" aria-label={`${municipality} barangays`}>
+          <header className="map-directory-panel-header">
+            <span>Community index</span>
+            <h3>All Barangays</h3>
+            <p>{allBarangays.length} barangays in {municipality}</p>
+            {barangayStatus === "loading" && <em>Loading verified GIS boundaries…</em>}
+          </header>
+          {allBarangays.length ? (
+            <div className="barangays-clean-grid">
+              {allBarangays.map((name) => (
+                <button
+                  type="button"
+                  className={`barangay-clean-item ${selectedBarangay === name ? "active" : ""}`}
+                  onClick={() => selectBarangay(name)}
+                  key={name}
+                >
+                  <HugeiconsIcon icon={Location01Icon} className="barangay-button-icon" />
+                  <span className="brgy-label-text">{name}</span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="barangay-empty">Loading verified barangay directory…</p>
+          )}
+        </section>
 
-      {/* Fixed Clean Barangays Directory with Circular Number Badges */}
-      <section className="barangay-directory-card-clean" aria-label={`${municipality} barangays`}>
-        {allBarangays.length ? (
-          <div className="barangays-clean-grid">
-            {allBarangays.map((name, index) => (
+        <div className="modern-map-shell light-municipal-map">
+          <div ref={containerRef} className="modern-map-canvas" />
+          <svg ref={svgRef} className="municipality-svg" aria-hidden="true" />
+          {!boundary && <div className="boundary-loading error">Municipality polygon was not found.</div>}
+        </div>
+
+        <aside className="municipality-tourist-directory" aria-label={`${municipality} tourist places`}>
+          <header className="map-directory-panel-header">
+            <span>Tourist places</span>
+            <h3>Explore {municipality}</h3>
+            <p>{places.length} mapped destinations</p>
+          </header>
+          <div className="municipality-tourist-list">
+            {places.length ? places.map((place, index) => (
               <button
                 type="button"
-                className={`barangay-clean-item ${selectedBarangay === name ? "active" : ""}`}
-                onClick={() => selectBarangay(name)}
-                key={name}
+                className={selectedPlace === place.id ? "active" : ""}
+                aria-pressed={selectedPlace === place.id}
+                onClick={() => focusPlace(place)}
+                key={place.id}
               >
-                <span className="brgy-circle-badge">{String(index + 1).padStart(2, "0")}</span>
-                <span className="brgy-label-text">{name}</span>
+                <b>{String(index + 1).padStart(2, "0")}</b>
+                <span><strong>{place.name}</strong><small>{place.address}</small></span>
+                <HugeiconsIcon icon={Location01Icon} />
               </button>
-            ))}
+            )) : <p>No mapped tourist places are currently available.</p>}
           </div>
-        ) : (
-          <p className="barangay-empty">Loading verified barangay directory…</p>
-        )}
-      </section>
+        </aside>
+      </div>
     </div>
   );
 }
@@ -409,6 +472,8 @@ function renderMarkers(
     .map((place, index) => {
       const el = document.createElement("button");
       el.className = "elyu-map-marker";
+      el.dataset.placeId = place.id;
+      el.setAttribute("aria-label", `Show ${place.name}`);
       el.innerHTML = `<span>${index + 1}</span><b>${escapeHtml(place.name)}</b>`;
       const popup = new maplibregl.Popup({ offset: 18, closeButton: false, maxWidth: "260px" }).setHTML(
         `<div class="elyu-map-popup"><small>${escapeHtml(category)}</small><strong>${escapeHtml(

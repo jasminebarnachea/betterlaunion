@@ -506,44 +506,6 @@ export const portalSections: PortalSection[] = [
         downloadUrl: "https://launion.gov.ph/knowledge-resources-hub/annual-investment-program/",
         downloadLabel: "Download Official AIP Volume 1 & 2",
       },
-      {
-        title: "La Union flood-control projects",
-        description: "A documented four-project DPWH Region I flood-control and slope-protection package, with reported project amounts and barangay locations.",
-        href: "https://www.pna.gov.ph/articles/1245345",
-        tag: "Flood control",
-        category: "transparency",
-      },
-      {
-        title: "Legislative Information Search (OpenLGU)",
-        description: "Official public database of enacted provincial ordinances, approved resolutions, and committee hearings of the Sangguniang Panlalawigan.",
-        href: "https://launion.gov.ph/knowledge-resources-hub/",
-        tag: "OpenLGU",
-        category: "transparency",
-        metrics: [
-          { label: "Legislative Body", value: "23rd Sangguniang Panlalawigan", sub: "Provincial Vice Governor Presiding" },
-          { label: "Ordinances Passed", value: "320+ Active Ordinances", sub: "Codified Provincial Laws" },
-          { label: "Resolutions Adopted", value: "1,450+ Resolutions", sub: "CY 2022–2026 Legislative Term" },
-        ],
-        table: {
-          title: "Recent Landmark Provincial Ordinances Enacted by Sangguniang Panlalawigan",
-          columns: [
-            { key: "ordinanceNo", label: "Ordinance Number" },
-            { key: "title", label: "Title & Legislative Subject" },
-            { key: "author", label: "Author / Committee" },
-            { key: "dateEnacted", label: "Enactment Date" },
-          ],
-          rows: [
-            { ordinanceNo: "Provincial Ord. No. 468-2025", title: "Enacting the Comprehensive Environmental Protection and Coastal Resource Code of La Union", author: "Committee on Environment", dateEnacted: "October 14, 2025" },
-            { ordinanceNo: "Provincial Ord. No. 462-2025", title: "Institutionalizing the Universal Health Care Provider Network and Health Care Special Fund", author: "Committee on Health", dateEnacted: "August 26, 2025" },
-            { ordinanceNo: "Provincial Ord. No. 455-2025", title: "The 2025 Revised Revenue and Local Tax Code of the Province of La Union", author: "Committee on Ways and Means", dateEnacted: "June 10, 2025" },
-            { ordinanceNo: "Provincial Ord. No. 448-2024", title: "Promoting Agri-Tourism Enterprise Zones and Micro-Enterprise Tax Incentives", author: "Committee on Agriculture & Tourism", dateEnacted: "December 03, 2024" },
-            { ordinanceNo: "Provincial Ord. No. 440-2024", title: "Establishing the Provincial Disaster Emergency Operations and 911 Dispatch Protocol", author: "Committee on Public Safety", dateEnacted: "July 16, 2024" },
-          ],
-          sourceNote: "Office of the Sangguniang Panlalawigan Legislative Records Division.",
-        },
-        downloadUrl: "https://launion.gov.ph/department/sangguniang-panlalawigan/",
-        downloadLabel: "Visit Sangguniang Panlalawigan Portal",
-      },
     ],
   },
   {
@@ -766,7 +728,7 @@ export const portalSections: PortalSection[] = [
   {
     slug: "tourism",
     eyebrow: "Travel & culture",
-    title: "Explore destinations across 20 municipalities",
+    title: "Tourism destinations",
     description: "Official travel guide, tourist attractions, surfing points, heritage churches, and cultural landmarks of La Union.",
     links: [
       {
