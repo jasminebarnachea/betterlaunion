@@ -1595,3 +1595,231 @@ a {
   .municipality-profile-app .profile-tubelight-navbar{grid-column:2!important;justify-self:end!important}
   .municipality-profile-app .profile-nav-actions{display:none!important}
 }
+
+/* Municipality identity feature: the supplied split feature layout, using a
+   lightweight local topographic motif instead of a decorative world globe. */
+.municipality-profile-app .municipality-feature-hero{
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  min-height:390px;
+  grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);
+  align-items:center;
+  gap:40px;
+  overflow:hidden;
+  margin-top:14px;
+  padding:clamp(34px,5vw,72px);
+  border:1px solid #deded9;
+  border-radius:24px;
+  background:#f5f5f3;
+  box-shadow:0 20px 44px -34px rgba(0,0,0,.35);
+}
+.municipality-profile-app .municipality-feature-copy{position:relative;z-index:2;max-width:760px}
+.municipality-profile-app .municipality-feature-hero .hero-eyebrow-mono{color:#737373;font:700 10px var(--font-mono);letter-spacing:.16em}
+.municipality-profile-app .municipality-feature-hero .hero-town-headline{margin:22px 0 14px;color:#111;font-size:clamp(58px,8vw,102px);line-height:.86;text-shadow:none;text-transform:none}
+.municipality-profile-app .municipality-feature-hero .hero-town-headline i{color:#777;font-style:normal}
+.municipality-profile-app .municipality-feature-hero .hero-town-tagline{color:#555;font-size:clamp(15px,1.6vw,19px);font-weight:500}
+.municipality-profile-app .municipality-feature-hero .municipality-photo-hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px;color:#666;font-size:11px}
+.municipality-profile-app .municipality-feature-hero .municipality-photo-hero-meta span,.municipality-profile-app .municipality-feature-place{display:flex;align-items:center;gap:7px}
+.municipality-profile-app .municipality-feature-hero svg{width:16px;height:16px}
+.municipality-profile-app .municipality-feature-place{width:max-content;max-width:100%;margin-top:24px;padding:10px 14px;border-radius:999px;background:#111;color:#fff;font:700 9px/1.4 var(--font-mono);letter-spacing:.02em}
+.municipality-profile-app .municipality-topography{position:relative;z-index:1;width:min(430px,42vw);aspect-ratio:1;justify-self:end;border-radius:50%;background:radial-gradient(circle at 43% 40%,#fff 0 5%,transparent 5.5%),radial-gradient(circle at center,#ecece8 0 56%,transparent 56.5%)}
+.municipality-profile-app .municipality-topography::before{position:absolute;inset:-14%;content:"";border-radius:50%;background:repeating-radial-gradient(ellipse at 52% 47%,transparent 0 18px,rgba(10,10,10,.16) 19px 20px,transparent 21px 31px);transform:rotate(-12deg);-webkit-mask-image:radial-gradient(circle,#000 0 62%,transparent 72%);mask-image:radial-gradient(circle,#000 0 62%,transparent 72%)}
+.municipality-profile-app .municipality-topography::after{position:absolute;inset:9%;content:"";border:1px dashed rgba(10,10,10,.25);border-radius:48% 52% 44% 56%/54% 42% 58% 46%;transform:rotate(18deg)}
+.municipality-profile-app .municipality-topography>span{position:absolute;inset:18%;border:1px solid rgba(10,10,10,.18);border-radius:58% 42% 52% 48%/44% 58% 42% 56%}
+.municipality-profile-app .municipality-topography>span:nth-child(2){inset:25%;transform:rotate(20deg)}.municipality-profile-app .municipality-topography>span:nth-child(3){inset:33%;transform:rotate(-18deg)}.municipality-profile-app .municipality-topography>span:nth-child(4){inset:40%;transform:rotate(34deg)}.municipality-profile-app .municipality-topography>span:nth-child(5){inset:47%;transform:rotate(-28deg)}
+.municipality-profile-app .municipality-topography>i{position:absolute;z-index:2;top:44%;left:48%;display:grid;width:44px;height:44px;place-items:center;border-radius:50%;background:#111;color:#fff;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);font-style:normal}
+.municipality-profile-app .municipality-topography>i svg{width:20px;height:20px}
+.municipality-profile-app .municipality-topography>b{position:absolute;right:8%;bottom:13%;padding:7px 10px;border:1px solid #d4d4d0;border-radius:999px;background:rgba(255,255,255,.88);font:700 8px var(--font-mono);text-transform:uppercase;backdrop-filter:blur(8px)}
+@media(max-width:900px){.municipality-profile-app .municipality-feature-hero{grid-template-columns:1fr;min-height:0}.municipality-profile-app .municipality-topography{position:absolute;right:-90px;bottom:-100px;width:380px;opacity:.42}.municipality-profile-app .municipality-feature-copy{max-width:72%}}
+@media(max-width:600px){.municipality-profile-app .municipality-feature-hero{padding:32px 24px;border-radius:18px}.municipality-profile-app .municipality-feature-copy{max-width:none}.municipality-profile-app .municipality-topography{right:-170px;opacity:.2}.municipality-profile-app .municipality-feature-hero .hero-town-headline{font-size:clamp(48px,16vw,72px)}.municipality-profile-app .municipality-feature-hero .municipality-photo-hero-meta{align-items:flex-start;flex-direction:column}}
+
+/* Compact municipality identity: overview replaces the former globe motif. */
+.municipality-profile-app .municipality-feature-hero{
+  min-height:0;
+  grid-template-columns:minmax(0,.88fr) minmax(360px,1.12fr);
+  gap:clamp(28px,4vw,64px);
+  padding:clamp(28px,3.5vw,48px);
+}
+.municipality-profile-app .municipality-feature-hero .hero-town-headline{margin:16px 0 10px;font-size:clamp(46px,6vw,76px)}
+.municipality-profile-app .municipality-feature-hero .municipality-photo-hero-meta{margin-top:20px}
+.municipality-profile-app .municipality-feature-place{margin-top:18px}
+.municipality-profile-app .municipality-feature-overview{position:relative;z-index:2;padding-left:clamp(24px,4vw,48px);border-left:1px solid #d7d7d2}
+.municipality-profile-app .municipality-feature-overview>span{display:block;margin-bottom:16px;color:#777;font:700 9px var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
+.municipality-profile-app .municipality-feature-overview p{max-width:680px;margin:0;color:#444;font-size:13px;line-height:1.7}
+.municipality-profile-app .municipality-feature-overview .municipality-overview-context{margin-top:12px;color:#777;font-size:12px}
+@media(max-width:900px){.municipality-profile-app .municipality-feature-hero{grid-template-columns:1fr}.municipality-profile-app .municipality-feature-copy{max-width:none}.municipality-profile-app .municipality-feature-overview{padding:24px 0 0;border-top:1px solid #d7d7d2;border-left:0}}
+@media(max-width:600px){.municipality-profile-app .municipality-feature-hero{padding:26px 22px}.municipality-profile-app .municipality-feature-hero .hero-town-headline{font-size:clamp(42px,15vw,62px)}}
+
+/* App Store-style municipality statement: one continuous headline with a
+   strong identity followed by a quieter descriptive phrase. */
+.municipality-profile-app .municipality-appstore-headline{
+  max-width:780px;
+  margin:18px 0 0;
+  color:#9a9da5;
+  font-family:Geist,Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;
+  font-size:clamp(64px,9vw,128px);
+  font-weight:450;
+  line-height:1.08;
+  letter-spacing:-.052em;
+}
+.municipality-profile-app .municipality-appstore-headline strong{color:#111;font-weight:800}
+.municipality-profile-app .municipality-appstore-headline span{color:#969aa3;font-weight:430}
+.municipality-profile-app .municipality-appstore-headline.municipality-name-medium{font-size:clamp(56px,7vw,102px)}
+.municipality-profile-app .municipality-appstore-headline.municipality-name-long{font-size:clamp(44px,5.4vw,78px);letter-spacing:-.058em}
+@media(max-width:600px){.municipality-profile-app .municipality-appstore-headline{font-size:clamp(54px,18vw,82px);line-height:1}}
+@media(max-width:600px){.municipality-profile-app .municipality-appstore-headline.municipality-name-medium{font-size:clamp(46px,15vw,68px)}.municipality-profile-app .municipality-appstore-headline.municipality-name-long{font-size:clamp(36px,11vw,52px);overflow-wrap:anywhere}}
+
+/* Final municipality sizing and viewport-wide header alignment. */
+.municipality-profile-app .municipality-appstore-headline{font-size:clamp(64px,9vw,128px)!important}
+.municipality-profile-app .municipality-appstore-headline.municipality-name-medium{font-size:clamp(52px,6.3vw,92px)!important}
+.municipality-profile-app .municipality-appstore-headline.municipality-name-long{font-size:clamp(40px,4.8vw,70px)!important;overflow-wrap:anywhere}
+@media(min-width:1101px){
+  .municipality-profile-app .profile-sticky-nav{
+    width:calc(100% + 76px)!important;
+    margin-left:-76px!important;
+    padding-left:16px!important;
+    transition:width .42s cubic-bezier(.16,1,.3,1),margin-left .42s cubic-bezier(.16,1,.3,1)!important;
+  }
+  .municipality-profile-app.municipality-sidebar-open .profile-sticky-nav{
+    width:calc(100% + 264px)!important;
+    margin-left:-264px!important;
+  }
+  .municipality-profile-app .profile-nav-brand{margin-left:0!important;padding-left:0!important}
+}
+@media(max-width:600px){
+  .municipality-profile-app .municipality-appstore-headline{font-size:clamp(54px,18vw,82px)!important}
+  .municipality-profile-app .municipality-appstore-headline.municipality-name-medium{font-size:clamp(44px,14vw,64px)!important}
+  .municipality-profile-app .municipality-appstore-headline.municipality-name-long{font-size:clamp(34px,10vw,48px)!important}
+}
+
+/* Compact mini-chart treatment for the four official municipal indicators. */
+.municipality-profile-app .profile-hero-metrics-strip{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;margin-top:14px!important;border:0!important;overflow:visible!important}
+.municipality-profile-app .municipality-mini-metric{display:flex;min-width:0;min-height:118px;flex-direction:column;gap:8px;padding:13px;border:1px solid rgba(10,10,10,.07);border-radius:14px;background:rgba(10,10,10,.025);box-shadow:none;transition:background .5s ease,border-color .5s ease}
+.municipality-profile-app .municipality-mini-metric:hover{border-color:rgba(10,10,10,.12);background:rgba(10,10,10,.045)}
+.municipality-profile-app .municipality-mini-metric-head{display:flex;min-width:0;align-items:flex-start;justify-content:space-between;gap:8px}
+.municipality-profile-app .municipality-mini-metric-head>span{display:flex;min-width:0;align-items:center;gap:6px;color:#777;font:700 7px/1.35 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.municipality-profile-app .municipality-mini-metric-head>span>i{width:6px;height:6px;flex:0 0 auto;border-radius:50%;background:#10b981;animation:municipalMetricPulse 1.8s ease-in-out infinite}
+.municipality-profile-app .municipality-mini-metric-head>strong{color:#222;font:750 clamp(15px,1.6vw,20px)/1 var(--font-mono);letter-spacing:-.045em;white-space:nowrap}
+.municipality-profile-app .municipality-mini-trend{width:100%;height:34px;margin-top:auto;overflow:visible}
+.municipality-profile-app .municipality-mini-trend .trend-line{fill:none;stroke:#171717;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.municipality-profile-app .municipality-mini-trend .trend-shadow{fill:url(#none);fill:rgba(17,17,17,.035);stroke:none}
+.municipality-profile-app .municipality-mini-area-chart{position:relative;width:100%;height:42px;margin-top:auto}.municipality-profile-app .municipality-mini-tooltip{display:block;padding:5px 7px;border:1px solid #deded9;border-radius:7px;background:rgba(255,255,255,.95);color:#222;font:700 8px var(--font-mono);box-shadow:0 7px 18px rgba(0,0,0,.1)}
+.municipality-profile-app .metric-barangays .trend-line{stroke-dasharray:2.5 2.5}
+.municipality-profile-app .metric-income .trend-line{stroke:#16794a}
+.municipality-profile-app .municipality-mini-bars>i{width:100%;max-width:10px;border-radius:999px;background:rgba(10,10,10,.2);transform-origin:bottom;transition:height .3s ease,transform .3s ease,background .3s ease,opacity .3s ease}
+.municipality-profile-app .municipality-mini-bars>i.active{background:#111;transform:scaleX(1.14) scaleY(1.03)}
+.municipality-profile-app .municipality-mini-bars>i.muted{opacity:.35}
+.municipality-profile-app .municipality-mini-metric>small{overflow:hidden;color:#888;font:600 7px/1.3 var(--font-mono);text-overflow:ellipsis;white-space:nowrap}
+@keyframes municipalMetricPulse{50%{opacity:.28}}
+@media(max-width:900px){.municipality-profile-app .profile-hero-metrics-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:520px){.municipality-profile-app .profile-hero-metrics-strip{grid-template-columns:1fr!important}.municipality-profile-app .municipality-mini-metric{min-height:135px}}
+
+/* Dashboard-sidebar styling adapted to the municipality section navigator. */
+.municipality-profile-app .macos-municipality-sidebar,.municipality-profile-app .macos-municipality-sidebar.open,.municipality-profile-app .macos-municipality-sidebar.collapsed{top:76px;bottom:0;left:0;height:calc(100dvh - 76px);padding:12px;border-right:1px solid rgba(10,10,10,.08);border-radius:0;background:rgba(250,250,250,.96);box-shadow:none;backdrop-filter:blur(16px)}
+.municipality-profile-app .macos-sidebar-controls{min-height:52px;margin-bottom:12px;padding:4px 2px;border-bottom:0}
+.municipality-profile-app .macos-sidebar-title{display:flex;min-width:0;align-items:center;gap:10px;letter-spacing:0;text-transform:none}
+.municipality-profile-app .macos-sidebar-title>b{display:grid;width:32px;height:32px;flex:0 0 auto;place-items:center;border-radius:6px;background:#111;color:#fff;font:700 13px/1 var(--font-sans);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.municipality-profile-app .macos-sidebar-title>span{display:flex;min-width:0;flex-direction:column;gap:4px}
+.municipality-profile-app .macos-sidebar-title strong{overflow:hidden;color:#222;font:600 13px/1 var(--font-sans);text-overflow:ellipsis;white-space:nowrap}
+.municipality-profile-app .macos-sidebar-title small{color:#888;font:500 10px/1 var(--font-sans)}
+.municipality-profile-app .macos-sidebar-controls button{border-radius:6px}.municipality-profile-app .macos-sidebar-controls button:hover{background:rgba(0,0,0,.05)}
+.municipality-profile-app .macos-municipality-sidebar nav{gap:2px;margin-top:6px;overflow-y:auto;scrollbar-width:none}.municipality-profile-app .macos-municipality-sidebar nav::-webkit-scrollbar{display:none}
+.municipality-profile-app .macos-municipality-sidebar .municipality-side-nav-label{margin:0 0 4px;padding:0 10px;color:#999;font:600 10px var(--font-sans);letter-spacing:.08em}
+.municipality-profile-app .macos-municipality-sidebar nav a{grid-template-columns:20px minmax(0,1fr);gap:8px;padding:8px 10px;border-radius:6px;color:#777;font-size:13px;font-weight:450;letter-spacing:.01em}
+.municipality-profile-app .macos-municipality-sidebar nav a:is(:hover,.active){background:rgba(0,0,0,.05)!important;color:#222;font-weight:550}
+.municipality-profile-app .macos-municipality-sidebar .macos-sidebar-active,.municipality-profile-app .macos-municipality-sidebar .macos-sidebar-hover{display:none}
+.municipality-profile-app .macos-municipality-sidebar nav a .nav-index,.municipality-profile-app .macos-municipality-sidebar nav a.active .nav-index{color:#999;font:600 9px var(--font-mono)}
+.municipality-profile-app .macos-municipality-sidebar.collapsed{padding-inline:8px}.municipality-profile-app .macos-municipality-sidebar.collapsed .macos-sidebar-controls{justify-content:center}
+@media(prefers-reduced-motion:reduce){.municipality-profile-app .municipality-mini-metric-head>span>i{animation:none}}
+
+/* Exact dashboard-sidebar structure for municipality profiles. */
+.municipality-profile-app .profile-nav-inner{position:relative}
+.municipality-profile-app>.municipality-header-sidebar-toggle{position:fixed;z-index:130;top:88px;left:14px;display:grid;width:32px;height:32px;place-items:center;border:0;border-radius:6px;background:#fff;color:#777;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:left .3s ease,background .2s ease,color .2s ease}
+.municipality-profile-app>.municipality-header-sidebar-toggle.open{left:216px}
+.municipality-profile-app .municipality-header-sidebar-toggle:hover{background:rgba(0,0,0,.05);color:#222}
+.municipality-profile-app .municipality-header-sidebar-toggle svg{width:18px;height:18px;stroke-width:1.5}
+.municipality-profile-app .macos-municipality-sidebar,.municipality-profile-app .macos-municipality-sidebar.open{top:76px;bottom:0;left:0;width:260px;height:calc(100dvh - 76px);padding:12px;border:0;border-right:1px solid rgba(10,10,10,.08);border-radius:0;background:rgba(250,250,250,.96);box-shadow:none;opacity:1;overflow:hidden;backdrop-filter:blur(16px)}
+.municipality-profile-app .macos-municipality-sidebar.collapsed{width:0!important;padding:0;border:0;opacity:0;pointer-events:none}
+.municipality-profile-app .macos-sidebar-controls.open{min-height:52px;justify-content:flex-start;padding:4px 2px;margin-bottom:16px}
+.municipality-profile-app .macos-sidebar-title{width:100%;padding:8px 8px;margin:0;border-radius:8px;transition:background .2s ease;cursor:default}
+.municipality-profile-app .macos-sidebar-title:hover{background:rgba(0,0,0,.05)}
+.municipality-profile-app .macos-sidebar-title>b{width:32px;height:32px;border-radius:6px;background:#111;color:#fff;font-size:13px}
+.municipality-profile-app .macos-sidebar-title strong{max-width:155px;font-size:13px;font-weight:500}
+.municipality-profile-app .macos-sidebar-title small{font-size:11px;color:#888}
+.municipality-profile-app .macos-municipality-sidebar nav{display:flex;min-height:0;flex:1;gap:2px;margin:0;flex-direction:column;overflow-y:auto;scrollbar-width:none}
+.municipality-profile-app .macos-municipality-sidebar nav::-webkit-scrollbar{display:none}
+.municipality-profile-app .macos-municipality-sidebar .municipality-side-nav-label{margin:10px 0 4px;padding:0 10px;color:#999;font-size:11px;font-weight:600;letter-spacing:.08em}
+.municipality-profile-app .macos-municipality-sidebar nav a{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:center;gap:10px;padding:7px 10px;border-radius:6px;background:transparent!important;color:#777;font-size:13px;font-weight:400;letter-spacing:.025em;transition:background .2s ease,color .2s ease}
+.municipality-profile-app .macos-municipality-sidebar nav a:hover,.municipality-profile-app .macos-municipality-sidebar nav a.active{background:rgba(0,0,0,.05)!important;color:#222;font-weight:500}
+.municipality-profile-app .municipality-sidebar-item-icon{width:16px;height:16px;color:#999;transition:color .2s ease}
+.municipality-profile-app .macos-municipality-sidebar nav a:hover .municipality-sidebar-item-icon,.municipality-profile-app .macos-municipality-sidebar nav a.active .municipality-sidebar-item-icon{color:#444}
+@media(min-width:1101px){
+  .municipality-profile-app{padding-left:0!important}
+  .municipality-profile-app.municipality-sidebar-open{padding-left:260px!important}
+  .municipality-profile-app .profile-sticky-nav{width:100%!important;margin-left:0!important}
+  .municipality-profile-app.municipality-sidebar-open .profile-sticky-nav{width:calc(100% + 260px)!important;margin-left:-260px!important}
+}
+@media(max-width:700px){.municipality-profile-app>.municipality-header-sidebar-toggle{top:84px}.municipality-profile-app>.municipality-header-sidebar-toggle.open{left:min(216px,calc(100vw - 46px))}}
+
+/* Exact StatsBento composition for La Union at a Glance. */
+.elyu-portal-home .stats-bento-exact{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(150px,1fr))!important;gap:16px!important;max-width:1200px;margin-inline:auto}
+.elyu-portal-home .stats-bento-exact>article{position:relative;overflow:hidden;border-radius:24px}
+.elyu-portal-home .stats-bento-primary{display:flex;grid-column:span 3;grid-row:span 2;min-height:316px;padding:40px;flex-direction:column;justify-content:space-between;background:#111;color:#fff}
+.elyu-portal-home .stats-bento-pattern{position:absolute;inset:0;background:repeating-linear-gradient(45deg,#808080 0 1px,transparent 1px 10px);opacity:.3;-webkit-mask-image:radial-gradient(ellipse 80% 50% at 100% 0%,#000 70%,transparent 110%);mask-image:radial-gradient(ellipse 80% 50% at 100% 0%,#000 70%,transparent 110%);pointer-events:none}
+.elyu-portal-home .stats-bento-primary>div:not(.stats-bento-pattern){position:relative;z-index:1;display:flex;align-items:flex-start;flex-direction:column}
+.elyu-portal-home .stats-bento-primary span{display:inline-block;margin-bottom:24px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.62);font:600 10px var(--font-sans);letter-spacing:.1em;text-transform:uppercase}
+.elyu-portal-home .stats-bento-primary strong{font-size:60px;font-weight:500;line-height:1;letter-spacing:-.06em}
+.elyu-portal-home .stats-bento-primary p{position:relative;z-index:1;max-width:300px;margin:0;color:rgba(255,255,255,.6);font-size:14px;line-height:1.55}
+.elyu-portal-home .stats-bento-secondary{display:flex;grid-column:span 3;align-items:center;justify-content:space-between;padding:32px;border:1px solid #e5e5e0;background:#f3f3f1}
+.elyu-portal-home .stats-bento-secondary>div:first-child{display:flex;align-items:flex-start;flex-direction:column}.elyu-portal-home .stats-bento-secondary span,.elyu-portal-home .stats-bento-tertiary span{margin-bottom:4px;color:#777;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}.elyu-portal-home .stats-bento-secondary strong{color:#171717;font-size:30px;font-weight:500;letter-spacing:-.04em}.elyu-portal-home .stats-bento-secondary small,.elyu-portal-home .stats-bento-tertiary small,.elyu-portal-home .stats-bento-wide span{margin-top:5px;color:#888;font-size:11px}
+.elyu-portal-home .stats-bento-bars{display:flex;height:32px;align-items:flex-end;gap:4px}.elyu-portal-home .stats-bento-bars i{display:block;width:6px;border-radius:999px;background:#171717}
+.elyu-portal-home .stats-bento-tertiary{display:flex;grid-column:span 1;padding:24px;flex-direction:column;justify-content:center;border:1px solid #e5e5e0;background:#fff;text-align:center}.elyu-portal-home .stats-bento-tertiary strong{color:#171717;font-size:24px;font-weight:500}.elyu-portal-home .stats-bento-tertiary span{margin-top:5px;font-size:10px}
+.elyu-portal-home .stats-bento-wide{display:flex;grid-column:span 2;align-items:center;gap:16px;padding:24px;background:#f3f3f1}.elyu-portal-home .stats-bento-wide>b{display:grid;width:40px;height:40px;flex:0 0 auto;place-items:center;border-radius:50%;background:#fff;color:#171717;font-size:22px;box-shadow:0 1px 3px rgba(0,0,0,.08)}.elyu-portal-home .stats-bento-wide>div{display:flex;min-width:0;flex-direction:column}.elyu-portal-home .stats-bento-wide strong{color:#171717;font-size:14px;font-weight:500}.elyu-portal-home .elyu-numbers-section>.currency-swap-card{margin-top:16px}
+@media(max-width:850px){.elyu-portal-home .stats-bento-exact{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto!important}.elyu-portal-home .stats-bento-primary,.elyu-portal-home .stats-bento-secondary{grid-column:span 2}.elyu-portal-home .stats-bento-tertiary{grid-column:span 1}.elyu-portal-home .stats-bento-wide{grid-column:span 1}}
+@media(max-width:560px){.elyu-portal-home .stats-bento-exact{grid-template-columns:1fr!important}.elyu-portal-home .stats-bento-primary,.elyu-portal-home .stats-bento-secondary,.elyu-portal-home .stats-bento-tertiary,.elyu-portal-home .stats-bento-wide{grid-column:1}.elyu-portal-home .stats-bento-primary{min-height:300px;padding:30px}.elyu-portal-home .stats-bento-secondary{padding:24px}.elyu-portal-home .stats-bento-primary strong{font-size:48px}}
+
+/* Supplied animated weather-widget design, backed by the existing weather API. */
+.municipality-profile-app .reference-weather-widget{width:256px;overflow:hidden;border:0;border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(239,239,237,.94));color:#222;box-shadow:0 10px 28px -16px rgba(0,0,0,.35);backdrop-filter:blur(12px)}
+.municipality-profile-app .reference-weather-widget>div>div{min-height:180px;padding:16px}
+.municipality-profile-app .reference-weather-widget header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.municipality-profile-app .reference-weather-icon,.municipality-profile-app .reference-weather-icon>span{position:relative;display:grid;width:32px;height:32px;place-items:center}
+.municipality-profile-app .reference-weather-icon svg{width:32px;height:32px;color:#777;stroke-width:1.5}.municipality-profile-app .reference-weather-icon svg.lucide-sun{color:#f5b82e}
+.municipality-profile-app .reference-weather-widget header button{display:grid;width:26px;height:26px;place-items:center;border-radius:50%;color:#888}.municipality-profile-app .reference-weather-widget header button:hover{background:rgba(0,0,0,.05);color:#222}.municipality-profile-app .reference-weather-widget header button svg{width:16px;height:16px}
+.municipality-profile-app .reference-weather-widget div>strong{display:block;color:#222;font-size:38px;font-weight:250;line-height:1.05;letter-spacing:-.05em}.municipality-profile-app .reference-weather-widget div>strong span{font-size:24px}
+.municipality-profile-app .reference-weather-widget p{display:flex;align-items:center;gap:4px;margin:8px 0 0;color:#777;font-size:11px}.municipality-profile-app .reference-weather-widget p svg{width:12px;height:12px}
+.municipality-profile-app .reference-weather-widget time{display:block;margin-top:6px;color:#888;font-size:11px}
+.municipality-profile-app .reference-weather-loading{display:grid!important;min-height:180px!important;place-items:center}.municipality-profile-app .reference-weather-loading svg{width:28px;height:28px;color:#888;animation:weatherWidgetSpin 1s linear infinite}
+.municipality-profile-app .reference-weather-retry{margin:55px auto;padding:8px 12px;border:1px solid #ddd;border-radius:6px;background:#fff;font-size:12px}
+.municipality-profile-app .reference-weather-widget.compact{width:auto;min-width:0;min-height:118px;border:1px solid rgba(10,10,10,.07);border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(239,239,237,.9));box-shadow:none}
+.municipality-profile-app .reference-weather-widget.compact>div>div{min-height:116px;padding:13px}.municipality-profile-app .reference-weather-widget.compact header{margin-bottom:2px}.municipality-profile-app .reference-weather-widget.compact .reference-weather-icon,.municipality-profile-app .reference-weather-widget.compact .reference-weather-icon>span{width:25px;height:25px}.municipality-profile-app .reference-weather-widget.compact .reference-weather-icon svg{width:25px;height:25px}.municipality-profile-app .reference-weather-widget.compact div>strong{font-size:27px}.municipality-profile-app .reference-weather-widget.compact div>strong span{font-size:17px}.municipality-profile-app .reference-weather-widget.compact p{margin-top:4px}.municipality-profile-app .reference-weather-widget.compact time{margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.municipality-profile-app .weather-column>.reference-weather-widget{width:100%;max-width:420px;margin-inline:auto}.municipality-profile-app .weather-column>.reference-weather-widget>div>div{min-height:220px;padding:24px}.municipality-profile-app .weather-column>.reference-weather-widget div>strong{margin-top:18px;font-size:54px}
+@keyframes weatherWidgetSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.municipality-profile-app .reference-weather-widget *{animation:none!important}}
+
+/* Metric-specific icon treatment for the provincial Stats Bento. */
+.elyu-portal-home .stats-bento-primary span,.elyu-portal-home .stats-bento-secondary span{display:inline-flex;align-items:center;gap:7px}
+.elyu-portal-home .stats-bento-primary span svg{width:14px;height:14px;flex:0 0 auto}
+.elyu-portal-home .stats-bento-secondary span svg{width:15px;height:15px;flex:0 0 auto;stroke-width:1.7}
+.elyu-portal-home .stats-bento-tertiary{align-items:center}
+.elyu-portal-home .stats-bento-tertiary>svg{width:21px;height:21px;margin-bottom:8px;color:#777;stroke-width:1.6}
+.elyu-portal-home .stats-bento-wide>b svg{width:19px;height:19px;stroke-width:1.7}
+
+/* Final municipality-name scale; long names remain bounded beside the overview. */
+.municipality-profile-app .municipality-feature-hero .municipality-name-display{margin:18px 0 0!important;font-size:clamp(82px,9vw,138px)!important;font-weight:800!important;line-height:.88!important;letter-spacing:-.065em!important}
+.municipality-profile-app .municipality-feature-hero .municipality-name-display.municipality-name-medium{font-size:clamp(66px,7vw,108px)!important}
+.municipality-profile-app .municipality-feature-hero .municipality-name-display.municipality-name-long{font-size:clamp(48px,5.2vw,78px)!important;line-height:.94!important}
+@media(max-width:700px){.municipality-profile-app .municipality-feature-hero .municipality-name-display{font-size:clamp(64px,18vw,96px)!important}.municipality-profile-app .municipality-feature-hero .municipality-name-display.municipality-name-medium{font-size:clamp(52px,14vw,76px)!important}.municipality-profile-app .municipality-feature-hero .municipality-name-display.municipality-name-long{font-size:clamp(38px,10vw,58px)!important}}
+
+/* Supplied officials marquee: grayscale portraits, bottom identity panel, pause on hover. */
+.municipality-profile-app .leadership-section{position:relative;overflow:hidden;background:#fff}
+.municipality-profile-app .municipal-officials-marquee-heading{display:flex;max-width:780px;margin:0 auto 48px;padding-inline:24px;align-items:center;flex-direction:column;text-align:center}
+.municipality-profile-app .municipal-officials-marquee-heading>i{display:grid;width:48px;height:48px;margin-bottom:20px;place-items:center;border-radius:12px;background:#171717;color:#fff;font-style:normal}.municipality-profile-app .municipal-officials-marquee-heading>i svg{width:24px;height:24px}
+.municipality-profile-app .municipal-officials-marquee-heading .badge-tag{margin-bottom:12px}.municipality-profile-app .municipal-officials-marquee-heading h2{margin:0;color:#171717;font-size:clamp(34px,4.5vw,54px);font-weight:600;line-height:1;letter-spacing:-.05em}.municipality-profile-app .municipal-officials-marquee-heading p{max-width:620px;margin:16px 0 0;color:#777;font-size:13px;line-height:1.6}
+.municipality-profile-app .municipal-officials-marquee-window{position:relative;width:100%;overflow:hidden}.municipality-profile-app .municipal-officials-marquee-window::before,.municipality-profile-app .municipal-officials-marquee-window::after{position:absolute;z-index:3;top:0;bottom:0;width:90px;content:"";pointer-events:none}.municipality-profile-app .municipal-officials-marquee-window::before{left:0;background:linear-gradient(90deg,#fff,transparent)}.municipality-profile-app .municipal-officials-marquee-window::after{right:0;background:linear-gradient(270deg,#fff,transparent)}
+.municipality-profile-app .municipal-officials-marquee-track{display:flex;width:max-content;gap:24px;padding:0 12px;animation:municipalOfficialsMarquee 46s linear infinite;will-change:transform}.municipality-profile-app .municipal-officials-marquee-window:hover .municipal-officials-marquee-track{animation-play-state:paused}
+.municipality-profile-app .municipal-official-marquee-card{width:256px;flex:0 0 256px}.municipality-profile-app .municipal-official-marquee-photo{position:relative;height:368px;overflow:hidden;border-radius:18px;background:#ededeb}.municipality-profile-app .municipal-official-marquee-photo>img{object-fit:cover;object-position:center top;filter:grayscale(1);transition:filter .3s ease,transform .45s cubic-bezier(.16,1,.3,1)}.municipality-profile-app .municipal-official-marquee-card:hover img{filter:grayscale(0);transform:scale(1.025)}.municipality-profile-app .municipal-official-marquee-photo>span{display:grid;width:100%;height:100%;place-items:center;color:#9a9a95;font:700 48px var(--font-mono);background:linear-gradient(145deg,#f5f5f3,#dfdfdc)}
+.municipality-profile-app .municipal-official-marquee-photo>div{position:absolute;right:8px;bottom:8px;left:8px;padding:12px;border:1px solid rgba(255,255,255,.55);border-radius:11px;background:rgba(245,245,243,.88);backdrop-filter:blur(12px)}.municipality-profile-app .municipal-official-marquee-photo h3{margin:0;color:#171717;font-size:14px;font-weight:700;line-height:1.25}.municipality-profile-app .municipal-official-marquee-photo p{margin:4px 0 0;color:#6f6f69;font-size:11px;line-height:1.35}
+@keyframes municipalOfficialsMarquee{to{transform:translateX(calc(-50% - 12px))}}
+@media(max-width:600px){.municipality-profile-app .municipal-officials-marquee-heading{margin-bottom:32px}.municipality-profile-app .municipal-officials-marquee-window::before,.municipality-profile-app .municipal-officials-marquee-window::after{width:34px}.municipality-profile-app .municipal-official-marquee-card{width:220px;flex-basis:220px}.municipality-profile-app .municipal-official-marquee-photo{height:320px}}
+@media(prefers-reduced-motion:reduce){.municipality-profile-app .municipal-officials-marquee-track{animation-play-state:paused}}

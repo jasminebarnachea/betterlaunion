@@ -11,6 +11,7 @@ import {
 import { cn } from "@/lib/utils";
 import { CitizenServiceCard, CitizenService } from "./CitizenServiceCard";
 import { SourceReference } from "./SourceReference";
+import { HowItWorks } from "@/components/ui/how-it-works";
 import citizenChartersRaw from "@/data/citizenCharters.json";
 import { officialLguCharterSlugs } from "@/data/official-lgu-charters";
 import { Breadcrumb1 } from "@/components/ui/breadcrumb-01";
@@ -139,6 +140,15 @@ export function CitizenCharterSection({
       {/* Section Header */}
       <div className="citizen-charter-header mb-8 flex flex-col gap-3 border-b pb-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border bg-muted/60 px-3 py-1 font-mono text-xs font-semibold text-primary">
+              <FileText className="h-3.5 w-3.5" />
+              05 — Citizen&apos;s Charter
+            </span>
+            <span className="font-mono text-xs text-muted-foreground">
+              ARTA RA 11032 Verified
+            </span>
+          </div>
           <Breadcrumb1
             className="charter-provenance-breadcrumb"
             segments={[
@@ -187,8 +197,25 @@ export function CitizenCharterSection({
           </p>
         </div>
 
+        {/* Official Source Reference Bar */}
+        <div className="mt-3">
+          <SourceReference
+            source={currentLgu.source}
+            sourceUrl={currentLgu.sourceUrl}
+          />
+        </div>
       </div>
 
+      {/* How It Works 3-Step Guide (Requested Component Design) */}
+      <div className="mb-10 rounded-2xl border bg-muted/20 p-4 sm:p-8">
+        <HowItWorks
+          title={`How to avail services in ${currentLgu.name}`}
+          subtitle="Follow this standardized 3-step citizen process to prepare documents, complete frontline assessment, and receive official clearances."
+          className="py-2 sm:py-4"
+        />
+      </div>
+
+      {/* Unavailable / Collecting State */}
       {officialLguCharterSlugs.includes(selectedSlug) ? (
         <OfficialLguDocument slug={selectedSlug} />
       ) : isUnavailable ? (

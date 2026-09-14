@@ -10,13 +10,9 @@ import {
   ArrowDown01Icon,
   Building03Icon,
   Call02Icon,
-  CloudIcon,
-  DropletIcon,
   Location01Icon,
-  SidebarLeftIcon,
-  WindPowerIcon,
 } from "@hugeicons/core-free-icons";
-import { Building2, FileText, Landmark, MapPinned, Palmtree } from "lucide-react";
+import { Building2, FileCheck2, FileText, Landmark, LayoutDashboard, Map, MapPinned, Palmtree, PanelLeftClose, PanelLeftOpen, Phone, ScrollText, UserStar, Users } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 import { MunicipalityDialog } from "@/components/ui/municipality-dialog";
 import { Contact5 } from "@/components/ui/contact-5";
@@ -24,6 +20,8 @@ import { MunicipalHistoryTimeline } from "@/components/MunicipalHistoryTimeline"
 import { CitizenCharterSection } from "@/components/citizen-charter";
 import { Breadcrumb8 } from "@/components/ui/breadcrumb-08";
 import { NavBar } from "@/components/ui/tubelight-navbar";
+import { MiniMetricCard } from "@/components/ui/mini-metric-card";
+import { WeatherWidget } from "@/components/ui/weather-widget";
 import { municipalityFeatures } from "@/data/municipalities";
 import { municipalProfileFallbacks } from "@/data/municipal-profile-fallbacks";
 import { governmentUrl } from "@/data/municipal-officials";
@@ -74,6 +72,24 @@ const officialAttractionFallbacks: Record<string, Place[]> = {
 };
 
 const cachedMunicipalities: Record<string, MunicipalProfileData> = municipalCache as Record<string, MunicipalProfileData>;
+
+function officialIncomeBand(name: string, incomeClass: string) {
+  const municipalityBands: Record<string, string> = {
+    "1st": "₱200M+",
+    "2nd": "₱160M–₱200M",
+    "3rd": "₱130M–₱160M",
+    "4th": "₱90M–₱130M",
+    "5th": "Below ₱90M",
+  };
+  const cityBands: Record<string, string> = {
+    "1st": "₱1.3B+",
+    "2nd": "₱1B–₱1.3B",
+    "3rd": "₱800M–₱1B",
+    "4th": "₱500M–₱800M",
+    "5th": "Below ₱500M",
+  };
+  return (name === "San Fernando City" ? cityBands : municipalityBands)[incomeClass] || "BLGF pending";
+}
 
 const departments = [
   {
@@ -243,9 +259,11 @@ const municipalPhones: Record<string, string> = {
   agoo: "(072) 607-2184 / 521-2093",
   aringay: "(072) 607-1986",
   bacnotan: "(072) 607-4261 / 607-3573",
+  bagulin: "0917 720 4356 / 0945 822 2003",
   balaoan: "(072) 607-0069",
   bangar: "(072) 607-2008",
   bauang: "(072) 705-1102 / 607-1721",
+  burgos: "0927 042 7277 / 0908 457 7156",
   caba: "(072) 607-0312",
   luna: "(072) 794-5020",
   naguilian: "(072) 609-1266 / 609-1135",
@@ -257,6 +275,7 @@ const municipalPhones: Record<string, string> = {
   santol: "(072) 603-0154",
   "santo-tomas": "(072) 603-0589",
   sudipen: "(072) 607-3088",
+  tubao: "(072) 687-0083",
 };
 
 const provincialEmergencyPhone = "0998 561 1519";
@@ -264,13 +283,12 @@ const provincialEmergencyPhone = "0998 561 1519";
 // Sidebar width/gap used both to render it and to decide, from the real
 // measured gutter, whether it can dock without covering page content.
 const pageNavSections = [
-  { id: "overview", label: "Overview" },
-  { id: "map", label: "Map & Boundary" },
-  { id: "heritage", label: "History & Heritage" },
-  { id: "officials", label: "Local Officials" },
-  { id: "services", label: "Citizen's Charter" },
-  { id: "places", label: "Places & Weather" },
-  { id: "contacts", label: "Emergency Contacts" },
+  { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "map", label: "Map & Boundary", icon: Map },
+  { id: "heritage", label: "History & Heritage", icon: ScrollText },
+  { id: "officials", label: "Local Officials", icon: Users },
+  { id: "services", label: "Citizen's Charter", icon: FileCheck2 },
+  { id: "contacts", label: "Emergency Contacts", icon: Phone },
 ];
 
 const phoneHref = (value: string) => `tel:${value.split("/")[0].replace(/\D/g, "")}`;
@@ -302,7 +320,6 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
   // Municipality profiles open with their page directory visible. Visitors
   // can still collapse it to reclaim the full content width.
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [hoveredSection, setHoveredSection] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState(pageNavSections[0].id);
 
   const town = municipalityFeatures.find((m) => m.slug === selected) || municipalityFeatures[0];
@@ -415,9 +432,7 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
     role: "Municipal Vice Mayor",
     photo: undefined,
   };
-  const councilors = localRoster.filter(
-    (o) => !/mayor/i.test(o.role) || (/councilor|member|sangguniang/i.test(o.role) && !/vice\s*mayor/i.test(o.role))
-  );
+  const officialMarqueeRoster = localRoster.length ? localRoster : [mayor, viceMayor];
 
   return (
     <main className={`municipality-profile-app${sidebarOpen ? " municipality-sidebar-open" : ""}`}>
@@ -433,8 +448,8 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
       <motion.aside
         id="municipality-page-nav"
         className={`municipality-side-nav macos-municipality-sidebar${sidebarOpen ? " open" : " collapsed"}`}
-        animate={{ width: sidebarOpen ? 240 : 64 }}
-        transition={{ type: "spring", bounce: 0.4, duration: 0.8 }}
+        animate={{ width: sidebarOpen ? 260 : 0 }}
+        transition={{ duration: .3, ease: "easeInOut" }}
         aria-label="On this page"
       >
         <div className={`macos-sidebar-controls${sidebarOpen ? " open" : ""}`}>
@@ -447,20 +462,11 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
                 exit={{ opacity: 0, scale: .8 }}
                 transition={{ duration: .2 }}
               >
-                {town.name}
+                <b>{town.name.charAt(0)}</b>
+                <span><strong>{town.name}</strong><small>Municipality profile</small></span>
               </motion.span>
             )}
           </AnimatePresence>
-          <motion.button
-            layout
-            type="button"
-            onClick={() => setSidebarOpen((open) => !open)}
-            aria-expanded={sidebarOpen}
-            aria-controls="municipality-sidebar-links"
-            aria-label={sidebarOpen ? "Close page navigation" : "Open page navigation"}
-          >
-            <HugeiconsIcon icon={SidebarLeftIcon} />
-          </motion.button>
         </div>
 
         <AnimatePresence initial={false}>
@@ -471,28 +477,19 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
               animate={{ opacity: 1, filter: "blur(0px)" }}
               exit={{ opacity: 0, filter: "blur(4px)" }}
               transition={{ duration: .2, ease: "easeOut" }}
-              onMouseLeave={() => setHoveredSection(null)}
             >
               <p className="municipality-side-nav-label">On this page</p>
-              {pageNavSections.map((section, index) => {
+              {pageNavSections.map((section) => {
                 const active = activeSection === section.id;
+                const SectionIcon = section.icon;
                 return (
                   <a
                     key={section.id}
                     href={`#${section.id}`}
                     className={active ? "active" : ""}
-                    onMouseEnter={() => setHoveredSection(section.id)}
                     onClick={() => setActiveSection(section.id)}
                   >
-                    {active && <motion.span className="macos-sidebar-active" layoutId="municipality-sidebar-active" />}
-                    {hoveredSection === section.id && !active && (
-                      <motion.span
-                        className="macos-sidebar-hover"
-                        layoutId="municipality-sidebar-hover"
-                        transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                      />
-                    )}
-                    <span className="nav-index">{String(index + 1).padStart(2, "0")}</span>
+                    <SectionIcon className="municipality-sidebar-item-icon" strokeWidth={1.5} />
                     <span className="nav-label">{section.label}</span>
                   </a>
                 );
@@ -501,6 +498,17 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
           )}
         </AnimatePresence>
       </motion.aside>
+
+      <button
+        type="button"
+        className={`municipality-header-sidebar-toggle${sidebarOpen ? " open" : ""}`}
+        onClick={() => setSidebarOpen((open) => !open)}
+        aria-expanded={sidebarOpen}
+        aria-controls="municipality-sidebar-links"
+        aria-label={sidebarOpen ? "Close page navigation" : "Open page navigation"}
+      >
+        {sidebarOpen ? <PanelLeftClose /> : <PanelLeftOpen />}
+      </button>
 
       {/* 1. Minimalist Sticky Header */}
       <header className="profile-sticky-nav">
@@ -545,67 +553,33 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
             />
             <div className="hero-badge-cluster">
               <span className="hero-district-pill">{town.district}</span>
-              <span className="hero-class-pill">{town.incomeClass} Class LGU</span>
+              <span className="hero-class-pill">ARI {officialIncomeBand(town.name, town.incomeClass)}</span>
             </div>
           </div>
 
-          <article className="municipality-photo-hero">
-            {town.image && (
-              <Image
-                src={town.image}
-                alt={`${town.featured}, ${town.name}, La Union`}
-                fill
-                priority
-                sizes="(max-width: 700px) 100vw, 1180px"
-                className="municipality-photo-hero-image"
-              />
-            )}
-            <div className="municipality-photo-hero-shade" aria-hidden="true" />
-            <div className="municipality-photo-hero-copy">
-              <span className="hero-eyebrow-mono">{town.name === "San Fernando City" ? "City" : "Municipality"} of {town.name}</span>
-              <h1 className="hero-town-headline">{town.name}<i>.</i></h1>
-              <p className="hero-town-tagline">{town.tagline}</p>
-              <div className="municipality-photo-hero-meta">
-                <span><HugeiconsIcon icon={Location01Icon} /> La Union, Ilocos Region</span>
-                <span><HugeiconsIcon icon={Building03Icon} /> {barangayList.length || town.barangayCount} barangays</span>
-              </div>
+          <article className="municipality-feature-hero">
+            <div className="municipality-feature-copy">
+              <span className="hero-eyebrow-mono">{town.name === "San Fernando City" ? "City of San Fernando" : `Municipality of ${town.name}`}</span>
+              <h1 className={`municipality-appstore-headline municipality-name-display${town.name.length > 13 ? " municipality-name-long" : town.name.length > 8 ? " municipality-name-medium" : ""}`}>
+                <strong>{town.name}.</strong>
+              </h1>
             </div>
-            <span className="municipality-photo-caption"><HugeiconsIcon icon={Location01Icon} /> {town.featured}</span>
-          </article>
-
-          <article className="municipality-description-card municipality-overview-after-hero">
-            <span>Municipality overview</span>
-            <div>
-              <p className="hero-town-description">{overviewProfile}</p>
-              <p className="hero-town-description municipality-overview-context">
+            <div className="municipality-feature-overview">
+              <span>Municipality overview</span>
+              <p>{overviewProfile}</p>
+              <p className="municipality-overview-context">
                 {town.name} comprises {barangayList.length || town.barangayCount} barangays in La Union&apos;s {town.district.toLowerCase()}.
                 Its {town.geography} setting shapes local livelihoods, settlement patterns, public infrastructure, and municipal services.
               </p>
             </div>
           </article>
 
-          <dl className="profile-hero-metrics-strip">
-            <div className="metric-stat-item">
-              <dt>2024 Population</dt>
-              <dd>{town.population.toLocaleString()}</dd>
-              <span className="metric-stat-note">Official PSA Census</span>
-            </div>
-            <div className="metric-stat-item">
-              <dt>Income Class</dt>
-              <dd>{town.incomeClass} Class</dd>
-              <span className="metric-stat-note">PSA PSGC Classification</span>
-            </div>
-            <div className="metric-stat-item">
-              <dt>Total Barangays</dt>
-              <dd>{barangayList.length || town.barangayCount}</dd>
-              <span className="metric-stat-note">PSA PSGC Count</span>
-            </div>
-            <div className="metric-stat-item">
-              <dt>Legislative District</dt>
-              <dd>{town.district.replace(" District", "")}</dd>
-              <span className="metric-stat-note">Province of La Union</span>
-            </div>
-          </dl>
+          <div className="profile-hero-metrics-strip" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 10, overflow: "visible", padding: 0, border: 0, background: "transparent" }}>
+            <MiniMetricCard kind="population" label="2024 Population" value={town.population.toLocaleString()} note="Official PSA POPCEN" />
+            <MiniMetricCard kind="barangays" label="Total Barangays" value={String(barangayList.length || town.barangayCount)} note="Official PSA PSGC" />
+            <MiniMetricCard kind="income" label="Average Annual Income" value={officialIncomeBand(town.name, town.incomeClass)} note="Official BLGF / R.A. 11964 income band" />
+            <WeatherWidget city={town.name} latitude={town.lat} longitude={town.lng} compact />
+          </div>
         </div>
       </section>
 
@@ -618,14 +592,16 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
           <div className="emergency-strip-copy">
             <span className="emergency-strip-label">Emergency Response Directory</span>
             <h3 id="emergency-strip-heading">Need urgent assistance in {town.name}?</h3>
-            <p>Verified national and Provincial Government of La Union emergency contacts.</p>
+            <p>Official local-government contact for {town.name}, with additional emergency lines below.</p>
           </div>
           <div className="emergency-strip-actions">
             <a
-              href={`tel:${provincialEmergencyPhone.replace(/\D/g, "")}`}
+              href={municipalPhones[town.slug] ? phoneHref(municipalPhones[town.slug]) : "tel:911"}
               className="btn-emergency-call"
             >
-              Call PDRRMO ({provincialEmergencyPhone})
+              {municipalPhones[town.slug]
+                ? `Call ${town.name} LGU (${municipalPhones[town.slug]})`
+                : "Call National Emergency (911)"}
             </a>
             <a href="#contacts" className="btn-emergency-more">
               All Local Hotlines ↓
@@ -670,99 +646,25 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
         />
       </section>
 
-      {/* 6. Elected Local Officials — No Square Boxes! Portrait on Top, Name & Title Below with Org Tree Lines */}
+      {/* Elected local officials — supplied grayscale, pause-on-hover marquee treatment. */}
       <section id="officials" className="profile-section leadership-section">
-        <div className="section-title-line">
+        <div className="municipal-officials-marquee-heading">
+          <i><UserStar aria-hidden="true" /></i>
           <span className="badge-tag">04 — Elected Leadership</span>
-          <h2>Local Government Officials</h2>
+          <h2>{town.name} Local Government Officials</h2>
           <p>Executive leadership and local council members serving {town.name}.</p>
         </div>
-
-        <div className="org-chart-tree-container">
-          {/* Level 1: MAYOR (PORTRAIT ON TOP, NAME & TITLE DIRECTLY BELOW - NO HEAVY SQUARE BOX) */}
-          <div className="org-tree-node-level node-gov-level">
-            <div className="official-portrait-card-3d mayor-card animate-fade-in">
-              <div className="official-photo-frame">
-                {mayor.photo ? (
-                  <Image src={mayor.photo} alt={mayor.name} className="official-photo-img" width={320} height={380} sizes="160px" />
-                ) : (
-                  <span className="official-initials-badge">{initials(mayor.name)}</span>
-                )}
-              </div>
-              <div className="official-info-below">
-                <span className="official-level-tag">Chief Executive</span>
-                <h3 className="official-full-name">{mayor.name}</h3>
-                <strong className="official-role-title">{mayor.role} · {town.name}</strong>
-                <span className="official-tenure-pill">2025–2028 Administration</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Org Line: Vertical Stem from Mayor to Vice Mayor */}
-          <div className="org-tree-stem-vertical">
-            <span className="org-connector-dot top" />
-            <span className="org-connector-line" />
-            <span className="org-connector-dot bottom" />
-          </div>
-
-          {/* Level 2: VICE MAYOR (PORTRAIT ON TOP, NAME & TITLE DIRECTLY BELOW) */}
-          <div className="org-tree-node-level node-vgov-level">
-            <div className="official-portrait-card-3d vicemayor-card animate-fade-in">
-              <div className="official-photo-frame sm">
-                {viceMayor.photo ? (
-                  <Image src={viceMayor.photo} alt={viceMayor.name} className="official-photo-img" width={276} height={332} sizes="138px" />
-                ) : (
-                  <span className="official-initials-badge">{initials(viceMayor.name)}</span>
-                )}
-              </div>
-              <div className="official-info-below">
-                <h4 className="official-full-name">{viceMayor.name}</h4>
-                <strong className="official-role-title">{viceMayor.role} · Sangguniang Bayan</strong>
-                <span className="official-tenure-pill">2025–2028 Term</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Org Line: Vertical Stem & Fork Bar to Councilors */}
-          {councilors.length > 0 && (
-            <>
-              <div className="org-tree-stem-vertical">
-                <span className="org-connector-dot top" />
-                <span className="org-connector-line" />
-                <span className="org-connector-dot bottom" />
-              </div>
-              
-              <div className="org-tree-fork-bar-wrap">
-                <div className="org-tree-fork-horizontal-line" />
-              </div>
-
-              {/* Level 3: SANGGUNIANG BAYAN COUNCILORS (GRID OF PORTRAITS WITH NAMES BELOW) */}
-              <div className="org-tree-node-level node-councilors-level">
-                <div className="councilors-wrapper-block">
-                  <div className="council-label-divider">
-                    <span>Sangguniang Bayan</span>
-                  </div>
-                  <div className="councilors-portraits-grid">
-                    {councilors.map((c) => (
-                      <div key={`${c.role}-${c.name}`} className="councilor-portrait-card-3d">
-                        <div className="councilor-photo-frame">
-                          {c.photo ? (
-                            <Image src={c.photo} alt={c.name} className="councilor-photo-img" width={220} height={270} sizes="110px" />
-                          ) : (
-                            <span className="councilor-initials-badge">{initials(c.name)}</span>
-                          )}
-                        </div>
-                        <div className="councilor-info-below">
-                          <h5 className="councilor-name-text">{c.name}</h5>
-                          <small className="councilor-role-text">{c.role}</small>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+        <div className="municipal-officials-marquee-window">
+          <div className="municipal-officials-marquee-track">
+            {[...officialMarqueeRoster, ...officialMarqueeRoster].map((official, index) => (
+              <article className="municipal-official-marquee-card" key={`${index}-${official.role}-${official.name}`} aria-hidden={index >= officialMarqueeRoster.length}>
+                <div className="municipal-official-marquee-photo">
+                  {official.photo ? <Image src={official.photo} alt={official.name} fill sizes="256px" /> : <span>{initials(official.name)}</span>}
+                  <div><h3>{official.name}</h3><p>{official.role}</p></div>
                 </div>
-              </div>
-            </>
-          )}
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -774,25 +676,10 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
         />
       </div>
 
-      {/* 8. Live Weather */}
-      <section id="places" className="profile-section places-section">
-        <div className="section-title-line">
-          <span className="badge-tag">06 — Local Weather</span>
-          <h2>Current Conditions in {town.name}</h2>
-        </div>
-
-        <div className="places-weather-grid weather-only-grid">
-          <div className="weather-column">
-            <h3 className="sub-heading">Live Climate &amp; Weather</h3>
-            <WeatherPanel name={town.name} lat={town.lat} lng={town.lng} />
-          </div>
-        </div>
-      </section>
-
-      {/* 9. Local Emergency Directory */}
+      {/* Local Emergency Directory */}
       <Contact5
         id="contacts"
-        badge="07 — Essential Directory"
+        badge="06 — Essential Directory"
         heading={`${town.name} Emergency & Official Hotlines`}
         description={`Verified local and provincial lines serving ${town.name} and the rest of La Union.`}
         contactMethods={[
@@ -840,90 +727,5 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
   );
 }
 
-function WeatherPanel({ name, lat, lng }: { name: string; lat: number; lng: number }) {
-  const [weather, setWeather] = useState<any>(null);
-
-  useEffect(() => {
-    let active = true;
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 7500);
-    fetch(`/api/weather?lat=${lat}&lng=${lng}`, { signal: controller.signal })
-      .then((r) => r.ok ? r.json() : Promise.reject(new Error("Weather unavailable")))
-      .then((data) => active && !data.error && setWeather(data))
-      .catch(() => {})
-      .finally(() => window.clearTimeout(timeout));
-    return () => {
-      active = false;
-      window.clearTimeout(timeout);
-      controller.abort();
-    };
-  }, [lat, lng]);
-
-  const current = weather?.current;
-  const daily = weather?.daily;
-
-  return (
-    <div className="weather-card-modern">
-      <header className="weather-card-head">
-        <div>
-          <h4>Current Conditions</h4>
-          <p>{name}, La Union</p>
-        </div>
-        <HugeiconsIcon icon={CloudIcon} className="weather-head-icon" />
-      </header>
-
-      {current ? (
-        <div className="weather-card-body">
-          <div className="weather-main-row">
-            <strong className="weather-temp">
-              {Math.round(current.temperature_2m)}
-              <small>°C</small>
-            </strong>
-            <div className="weather-condition-info">
-              <span className="condition-label">{weatherLabel(current.weather_code)}</span>
-              <span className="feels-like">Feels like {Math.round(current.apparent_temperature)}°C</span>
-            </div>
-          </div>
-
-          <div className="weather-stats-row">
-            <div className="weather-stat-chip">
-              <small>High</small>
-              <strong>{Math.round(daily?.temperature_2m_max?.[0] || current.temperature_2m)}°C</strong>
-            </div>
-            <div className="weather-stat-chip">
-              <small>Low</small>
-              <strong>{Math.round(daily?.temperature_2m_min?.[0] || current.temperature_2m)}°C</strong>
-            </div>
-            <div className="weather-stat-chip">
-              <small>Humidity</small>
-              <strong>{Math.round(current.relative_humidity_2m)}%</strong>
-            </div>
-          </div>
-
-          <div className="weather-foot-row">
-            <span>
-              <HugeiconsIcon icon={WindPowerIcon} /> Wind {Math.round(current.wind_speed_10m)} km/h
-            </span>
-            <span>
-              <HugeiconsIcon icon={DropletIcon} /> Rain chance {daily?.precipitation_probability_max?.[0] || 0}%
-            </span>
-          </div>
-        </div>
-      ) : (
-        <div className="weather-loading-msg">Fetching live climate sensors for {name}…</div>
-      )}
-    </div>
-  );
-}
-
-function weatherLabel(code: number) {
-  if (code === 0) return "Clear skies";
-  if (code <= 3) return "Partly cloudy";
-  if (code <= 48) return "Foggy & misty";
-  if (code <= 67) return "Rainy";
-  if (code <= 77) return "Showers";
-  if (code <= 82) return "Heavy rain showers";
-  return "Thunderstorms";
-}
 
 export default MunicipalityProfile;

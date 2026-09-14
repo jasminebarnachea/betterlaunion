@@ -5,6 +5,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { motion } from "motion/react";
+import { Hospital, MapPinned, Ruler, Users } from "lucide-react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Search01Icon,
@@ -22,9 +23,9 @@ import { latestProvincialNews, provincialOfficials, representatives } from "@/da
 import { BrandMark } from "./BrandMark";
 import { MegaNav } from "./MegaNav";
 import { ModernSearchBar } from "./ModernSearchBar";
-import {CurrencySwapCard} from "./CurrencySwapCard";
 import {ScrollIsland} from "./ui/scroll-island";
 import {Contact5} from "./ui/contact-5";
+import {GridFeaturePattern} from "./ui/grid-feature-pattern";
 
 const Province3DMap = dynamic(
   () => import("./Province3DMap").then((module) => module.Province3DMap),
@@ -36,7 +37,6 @@ const Province3DMap = dynamic(
 export function MunicipalityExplorer() {
   const [selectedTown, setSelectedTown] = useState<string | null>(null);
   const [directoryFilter, setDirectoryFilter] = useState<string>("all");
-  const [hoveredStat, setHoveredStat] = useState<number | null>(null);
 
   const filteredMunicipalities = useMemo(() => {
     if (directoryFilter === "1st-district") {
@@ -249,6 +249,7 @@ export function MunicipalityExplorer() {
             {eyebrow:"Public contact",title:"Provincial Contact Directory",description:"Official Provincial Capitol and emergency contact information.",facts:[],route:"/official-directory/contacts",icon:Call02Icon},
             {eyebrow:"Fiscal transparency",title:"Provincial Budget Records",description:"Annual Budget, Local Expenditure Program, and Special Education Fund records published by the Province of La Union.",facts:[],route:"/transparency?resource=annual-budget-local-expenditure-program",icon:File01Icon},
           ].map((source,index)=><Link href={source.route} className={`service-feature-card service-source-link service-bento-card service-bento-${index + 1}`} key={source.title}>
+            <GridFeaturePattern />
             <div className="service-source-trigger">
               <div className="service-card-icon-slot"><HugeiconsIcon icon={source.icon}/></div>
               <div className="service-card-content">
@@ -271,27 +272,23 @@ export function MunicipalityExplorer() {
           </p>
         </div>
 
-        <div className="facts-data-grid province-stats-bento">
-          {[
-            {value:"825,072",label:"Total Population",note:"2024 POPCEN Census"},
-            {value:"1,493.09 km²",label:"Land Area",note:"DENR Cadastral Survey"},
-            {value:"576",label:"Barangays",note:"Across 20 LGUs"},
-            {value:"2",label:"Legislative Districts",note:"PSA PSGC"},
-            {value:"6",label:"Provincial Hospitals",note:"LUMC + 5 District Hospitals"},
-          ].map((stat,index)=><motion.article
-            className={`fact-data-card province-stat-card province-stat-${index + 1}`}
-            key={stat.label}
-            onMouseEnter={()=>setHoveredStat(index)}
-            onMouseLeave={()=>setHoveredStat(null)}
-          >
-            {index===0&&<div className="province-stat-bars" aria-hidden="true">{[40,70,45,90,65,85,35,60,50,80,55,75].map((height,bar)=><motion.i key={bar} initial={{height:`${height}%`}} animate={hoveredStat===0?{height:[`${height}%`,`${Math.max(15,height-30)}%`,`${height}%`]}:{height:`${height}%`}} transition={{duration:2,repeat:hoveredStat===0?Infinity:0,delay:bar*.05,ease:"easeInOut"}}/>)}</div>}
-            <div className="province-stat-copy">
-              <strong className="fact-value">{stat.value}</strong>
-              <span className="fact-label">{stat.label}</span>
-              <small className="fact-note">{stat.note}</small>
-            </div>
-          </motion.article>)}
-          <CurrencySwapCard />
+        <div className="province-stats-bento stats-bento-exact">
+          <article className="stats-bento-primary">
+            <div className="stats-bento-pattern" aria-hidden="true" />
+            <div><span><Users aria-hidden="true" />Total Population</span><strong>825,072</strong></div>
+            <p>Official population recorded in the 2024 POPCEN Census.</p>
+          </article>
+          <article className="stats-bento-secondary">
+            <div><span><Ruler aria-hidden="true" />Land Area</span><strong>1,493.09 km²</strong><small>DENR Cadastral Survey</small></div>
+            <div className="stats-bento-bars" aria-hidden="true">{[10,20,40,30,60,50,80,70,90,100,110].map((height,index)=><i key={index} style={{height:`${height}%`}} />)}</div>
+          </article>
+          <article className="stats-bento-tertiary">
+            <MapPinned aria-hidden="true" /><strong>576</strong><span>Barangays</span><small>Across 20 LGUs</small>
+          </article>
+          <article className="stats-bento-wide">
+            <b><Hospital aria-hidden="true" /></b>
+            <div><strong>2 districts · 6 hospitals</strong><span>PSA PSGC · LUMC + 5 District Hospitals</span></div>
+          </article>
         </div>
       </section>
 

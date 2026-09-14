@@ -13,7 +13,9 @@ export function ScrollIsland({ topics }: { topics: ScrollIslandTopic[] }) {
   useEffect(() => {
     const update = () => {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(scrollable > 0 ? Math.min(100, Math.max(0, window.scrollY / scrollable * 100)) : 0);
+      const nextProgress = scrollable > 0 ? Math.min(100, Math.max(0, window.scrollY / scrollable * 100)) : 0;
+      setProgress(nextProgress);
+      if (nextProgress <= 0) setIsOpen(false);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -28,6 +30,8 @@ export function ScrollIsland({ topics }: { topics: ScrollIslandTopic[] }) {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
     setIsOpen(false);
   };
+
+  if (progress <= 0) return null;
 
   return (
     <MotionConfig transition={{ type: "spring", bounce: .2, duration: .7 }}>

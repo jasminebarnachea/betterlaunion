@@ -384,7 +384,7 @@ function installBarangayLayers(map: MapLibreMap, data: BarangayCollection, darkM
     id: "barangay-selected",
     type: "fill",
     source: "selected-barangay-area",
-    paint: { "fill-color": fillColor, "fill-opacity": darkMode ? 0.55 : 0.5 },
+    paint: { "fill-color": fillColor, "fill-opacity": 0 },
   });
 
   map.addLayer({
@@ -583,7 +583,6 @@ function drawMunicipalityMask(
   darkMode = false
 ) {
   const boundaryStroke = darkMode ? "#f5f5f5" : "#111111";
-  const selectionFill = darkMode ? "#d4d4d4" : "#111111";
   const selectionStroke = darkMode ? "#ffffff" : "#111111";
   const labelFill = darkMode ? "#f8fafc" : "#111111";
   const labelStroke = darkMode ? "#0f172a" : "#fff";
@@ -614,7 +613,7 @@ function drawMunicipalityMask(
   collectCoordinates(selected.geometry.coordinates, coordinates);
   const north = coordinates.reduce((highest, coordinate) => (coordinate[1] > highest[1] ? coordinate : highest), coordinates[0]);
   const label = map.project(north as [number, number]);
-  svg.innerHTML = `<path d="${selection}" fill="${selectionFill}" fill-opacity=".45" stroke="${selectionStroke}" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><text x="${label.x.toFixed(
+  svg.innerHTML = `<defs><pattern id="barangay-dot-pattern" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.8" fill="#111" fill-opacity=".48"/></pattern></defs><path d="${selection}" fill="url(#barangay-dot-pattern)" stroke="${selectionStroke}" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><text x="${label.x.toFixed(
     1
   )}" y="${Math.max(22, label.y - 12).toFixed(1)}" text-anchor="middle" fill="${labelFill}" stroke="${labelStroke}" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">${escapeHtml(
     selected.properties.name
