@@ -14,7 +14,6 @@ import { SourceReference } from "./SourceReference";
 import { HowItWorks } from "@/components/ui/how-it-works";
 import citizenChartersRaw from "@/data/citizenCharters.json";
 import { officialLguCharterSlugs } from "@/data/official-lgu-charters";
-import { Breadcrumb1 } from "@/components/ui/breadcrumb-01";
 import { OfficialLguDocument } from "./OfficialLguDocument";
 
 export interface LguCharter {
@@ -149,14 +148,6 @@ export function CitizenCharterSection({
               ARTA RA 11032 Verified
             </span>
           </div>
-          <Breadcrumb1
-            className="charter-provenance-breadcrumb"
-            segments={[
-              { label: "05 — Citizen's Charter" },
-              { label: "ARTA RA 11032 Verified" },
-              { label: `Source: ${currentLgu.source}`, current: true },
-            ]}
-          />
 
           {/* Quick LGU Switcher dropdown */}
           {showMunicipalitySelector && (

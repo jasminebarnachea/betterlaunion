@@ -1,30 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  ArrowDown01Icon,
-  Building03Icon,
-  Call02Icon,
-  Location01Icon,
-} from "@hugeicons/core-free-icons";
-import { Building2, FileCheck2, FileText, Landmark, LayoutDashboard, Map, MapPinned, Palmtree, PanelLeftClose, PanelLeftOpen, Phone, ScrollText, UserStar, Users } from "lucide-react";
-import { BrandMark } from "@/components/BrandMark";
+import { Call02Icon } from "@hugeicons/core-free-icons";
+import { FileCheck2, Landmark, LayoutDashboard, Map, Phone, ScrollText, UserStar, Users } from "lucide-react";
+import { CORBEL_STYLE, Logo, PillTabs, RiseTitle } from "@/components/corbel-ui";
 import { MunicipalityDialog } from "@/components/ui/municipality-dialog";
 import { Contact5 } from "@/components/ui/contact-5";
 import { MunicipalHistoryTimeline } from "@/components/MunicipalHistoryTimeline";
 import { CitizenCharterSection } from "@/components/citizen-charter";
+import { MunicipalProgramsSection } from "@/components/MunicipalProgramsSection";
 import { Breadcrumb8 } from "@/components/ui/breadcrumb-08";
-import { NavBar } from "@/components/ui/tubelight-navbar";
 import { MiniMetricCard } from "@/components/ui/mini-metric-card";
 import { WeatherWidget } from "@/components/ui/weather-widget";
 import { municipalityFeatures } from "@/data/municipalities";
 import { municipalProfileFallbacks } from "@/data/municipal-profile-fallbacks";
-import { governmentUrl } from "@/data/municipal-officials";
 import municipalCache from "@/data/municipal-cache.json";
 
 const ModernPlacesMap = dynamic(
@@ -280,14 +274,14 @@ const municipalPhones: Record<string, string> = {
 
 const provincialEmergencyPhone = "0998 561 1519";
 
-// Sidebar width/gap used both to render it and to decide, from the real
-// measured gutter, whether it can dock without covering page content.
+// Bottom dock destinations in page order, with the overview as the landing section.
 const pageNavSections = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "map", label: "Map & Boundary", icon: Map },
   { id: "heritage", label: "History & Heritage", icon: ScrollText },
   { id: "officials", label: "Local Officials", icon: Users },
   { id: "services", label: "Citizen's Charter", icon: FileCheck2 },
+  { id: "programs", label: "Programs", icon: Landmark },
   { id: "contacts", label: "Emergency Contacts", icon: Phone },
 ];
 
@@ -317,10 +311,17 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
   const [selected, setSelected] = useState(slug);
   const [places, setPlaces] = useState<Place[]>([]);
   const [, setLoading] = useState(true);
-  // Municipality profiles open with their page directory visible. Visitors
-  // can still collapse it to reclaim the full content width.
-  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [activeSection, setActiveSection] = useState(pageNavSections[0].id);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const resetPaneScroll = useCallback(() => {
+    const pane = scrollRef.current;
+    if (pane && pane.scrollHeight > pane.clientHeight + 4) {
+      pane.scrollTo({ top: 0 });
+    } else {
+      window.scrollTo({ top: 0 });
+    }
+  }, []);
 
   const town = municipalityFeatures.find((m) => m.slug === selected) || municipalityFeatures[0];
 
@@ -333,37 +334,17 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
   }, [slug]);
 
   useEffect(() => {
-    const targets = pageNavSections
-      .map(({ id }) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
-    if (!targets.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (visible) setActiveSection(visible.target.id);
-      },
-      { rootMargin: "-15% 0px -70% 0px", threshold: 0 }
-    );
-    targets.forEach((el) => observer.observe(el));
-
-    // The last section can be shorter than the viewport, so the page hits
-    // its scroll limit before that section ever enters the tracking band
-    // above. Once we're at the bottom of the document, force it active.
-    const onScroll = () => {
-      const atBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      if (atBottom) setActiveSection(pageNavSections[pageNavSections.length - 1].id);
+    const syncHash = () => {
+      const hash = window.location.hash.slice(1);
+      if (pageNavSections.some((section) => section.id === hash)) {
+        setActiveSection(hash);
+        resetPaneScroll();
+      }
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [town.slug]);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, [resetPaneScroll]);
 
   useEffect(() => {
     let stop = false;
@@ -410,7 +391,6 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
 
   const selectTown = (slug: string) => {
     setSelected(slug);
-    setSidebarOpen(true);
     window.history.replaceState(null, "", `/map?municipality=${slug}`);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -434,111 +414,75 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
   };
   const officialMarqueeRoster = localRoster.length ? localRoster : [mayor, viceMayor];
 
+  const scrollToSection = useCallback((id: string) => {
+    setActiveSection(id);
+    window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#${id}`);
+    resetPaneScroll();
+  }, [resetPaneScroll]);
+
+  const scrollToTop = useCallback(() => {
+    setActiveSection(pageNavSections[0].id);
+    window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    resetPaneScroll();
+  }, [resetPaneScroll]);
+
+  const pillItems = pageNavSections.map((section) => ({ id: section.id, label: section.label }));
+
+
   return (
-    <main className={`municipality-profile-app${sidebarOpen ? " municipality-sidebar-open" : ""}`}>
-      {/* On-page navigation sidebar — mirrors the Citizen's Charter directory
-          layout and fills the idle side space on wide screens; collapses to
-          an off-canvas drawer with a sliding transition on narrower ones. */}
-      <div
-        className={`municipality-side-nav-backdrop${sidebarOpen ? " open" : ""}`}
-        onClick={() => setSidebarOpen(false)}
-        aria-hidden="true"
-      />
+    <MotionConfig reducedMotion="user">
+    <main className="cb cb-shell municipality-profile-app municipality-bottom-nav-page">
+      <style>{CORBEL_STYLE}</style>
+      <div className="cb-mesh" aria-hidden="true"><i /><i /><i /></div>
 
-      <motion.aside
-        id="municipality-page-nav"
-        className={`municipality-side-nav macos-municipality-sidebar${sidebarOpen ? " open" : " collapsed"}`}
-        animate={{ width: sidebarOpen ? 260 : 0 }}
-        transition={{ duration: .3, ease: "easeInOut" }}
-        aria-label="On this page"
-      >
-        <div className={`macos-sidebar-controls${sidebarOpen ? " open" : ""}`}>
-          <AnimatePresence>
-            {sidebarOpen && (
-              <motion.span
-                className="macos-sidebar-title"
-                initial={{ opacity: 0, scale: .8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: .8 }}
-                transition={{ duration: .2 }}
-              >
-                <b>{town.name.charAt(0)}</b>
-                <span><strong>{town.name}</strong><small>Municipality profile</small></span>
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </div>
-
-        <AnimatePresence initial={false}>
-          {sidebarOpen && (
-            <motion.nav
-              id="municipality-sidebar-links"
-              initial={{ opacity: 0, filter: "blur(4px)" }}
-              animate={{ opacity: 1, filter: "blur(0px)" }}
-              exit={{ opacity: 0, filter: "blur(4px)" }}
-              transition={{ duration: .2, ease: "easeOut" }}
-            >
-              <p className="municipality-side-nav-label">On this page</p>
-              {pageNavSections.map((section) => {
-                const active = activeSection === section.id;
-                const SectionIcon = section.icon;
-                return (
-                  <a
-                    key={section.id}
-                    href={`#${section.id}`}
-                    className={active ? "active" : ""}
-                    onClick={() => setActiveSection(section.id)}
-                  >
-                    <SectionIcon className="municipality-sidebar-item-icon" strokeWidth={1.5} />
-                    <span className="nav-label">{section.label}</span>
-                  </a>
-                );
-              })}
-            </motion.nav>
-          )}
-        </AnimatePresence>
-      </motion.aside>
-
-      <button
-        type="button"
-        className={`municipality-header-sidebar-toggle${sidebarOpen ? " open" : ""}`}
-        onClick={() => setSidebarOpen((open) => !open)}
-        aria-expanded={sidebarOpen}
-        aria-controls="municipality-sidebar-links"
-        aria-label={sidebarOpen ? "Close page navigation" : "Open page navigation"}
-      >
-        {sidebarOpen ? <PanelLeftClose /> : <PanelLeftOpen />}
-      </button>
-
-      {/* 1. Minimalist Sticky Header */}
-      <header className="profile-sticky-nav">
-        <div className="profile-nav-inner">
-          <div className="profile-nav-brand">
-            <BrandMark />
+      <div className="cb-col">
+        {/* Corbel top bar: identity, primary pill tabs, town switcher. */}
+        <motion.header
+          className="cb-topbar"
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <button type="button" onClick={scrollToTop} className="cb-brand" aria-label={`${town.name}: overview`}>
+            <span className="cb-brand-mark"><Logo size={20} /></span>
+            <span className="cb-brand-text">
+              <b className="cb-brand-name">{town.name}</b>
+              <small className="cb-brand-sub">La Union · {town.district}</small>
+            </span>
+          </button>
+          <div className="cb-tabs-slot">
+            <PillTabs<string>
+              variant="ink"
+              label="Municipality sections"
+              value={activeSection}
+              onSelect={scrollToSection}
+              items={pillItems}
+            />
           </div>
-
-          <NavBar
-            className="profile-tubelight-navbar"
-            items={[
-              { name: "Municipalities", url: "/#municipalities", icon: MapPinned },
-              { name: "Services", url: "/#services", icon: FileText },
-              { name: "Government", url: "/government", icon: Landmark },
-              { name: "Tourism", url: "/tourism", icon: Palmtree },
-              { name: "Transparency", url: "/transparency", icon: Building2 },
-            ]}
-          />
-
-          <div className="profile-nav-actions">
+          <div className="cb-actions">
             <MunicipalityDialog
-              className="profile-town-find"
+              className="corbel-town-switcher"
               title="Find municipality"
               value={town}
               municipalities={municipalityFeatures}
               onChange={(next) => selectTown(next.slug)}
             />
           </div>
-        </div>
-      </header>
+        </motion.header>
+
+        {/* Scrollable content pane (internal scroll on desktop, page scroll on mobile). */}
+        <div ref={scrollRef} className="cb-pane-scroll cb-scroll">
+          <div className="cb-content">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={activeSection}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        >
+      {activeSection === "overview" && (<>
+      {/* Overview is the first dock destination and the profile's landing view. */}
 
       {/* 2. Clean hero — headline, tagline, and key facts */}
       <section id="overview" className="profile-hero-modern-container">
@@ -554,15 +498,20 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
             <div className="hero-badge-cluster">
               <span className="hero-district-pill">{town.district}</span>
               <span className="hero-class-pill">ARI {officialIncomeBand(town.name, town.incomeClass)}</span>
+              <MunicipalityDialog
+                className="profile-hero-town-switcher"
+                title="Find municipality"
+                value={town}
+                municipalities={municipalityFeatures}
+                onChange={(next) => selectTown(next.slug)}
+              />
             </div>
           </div>
 
           <article className="municipality-feature-hero">
             <div className="municipality-feature-copy">
               <span className="hero-eyebrow-mono">{town.name === "San Fernando City" ? "City of San Fernando" : `Municipality of ${town.name}`}</span>
-              <h1 className={`municipality-appstore-headline municipality-name-display${town.name.length > 13 ? " municipality-name-long" : town.name.length > 8 ? " municipality-name-medium" : ""}`}>
-                <strong>{town.name}.</strong>
-              </h1>
+              <RiseTitle text={`${town.name}.`} />
             </div>
             <div className="municipality-feature-overview">
               <span>Municipality overview</span>
@@ -609,9 +558,10 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
+      </>)}
 
-      {/* 4. Interactive 3D Boundary & Places Map with Clean Barangays List */}
-      <section id="map" className="profile-section map-section">
+      {activeSection === "map" && (
+      <section id="map" className="profile-section map-section municipality-pane">
         <div className="section-title-line">
           <span className="badge-tag">02 — Geographic 3D Map</span>
           <h2>Interactive Boundary &amp; Places Map</h2>
@@ -629,9 +579,11 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
           />
         </div>
       </section>
+      )}
 
       {/* 5. History & Heritage Profile */}
-      <section id="heritage" className="profile-section narrative-section">
+      {activeSection === "heritage" && (
+      <section id="heritage" className="profile-section narrative-section municipality-pane">
         <div className="section-title-line">
           <span className="badge-tag">03 — History &amp; Identity</span>
           <h2>Heritage &amp; Community Profile</h2>
@@ -645,14 +597,20 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
             : `Its local identity continues through vibrant traditions, public governance, agriculture, fishing, and distinctive cultural and natural landmarks found across its ${town.barangayCount} barangays.`}
         />
       </section>
+      )}
 
-      {/* Elected local officials — supplied grayscale, pause-on-hover marquee treatment. */}
-      <section id="officials" className="profile-section leadership-section">
+      {/* Elected local officials — monochrome, pause-on-hover marquee treatment. */}
+      {activeSection === "officials" && (
+      <section id="officials" className="profile-section leadership-section municipality-pane">
         <div className="municipal-officials-marquee-heading">
           <i><UserStar aria-hidden="true" /></i>
           <span className="badge-tag">04 — Elected Leadership</span>
           <h2>{town.name} Local Government Officials</h2>
           <p>Executive leadership and local council members serving {town.name}.</p>
+          <p className="mt-1 font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+            2025 election-verified names, parties, and vote totals are listed under{" "}
+            <a href="#programs" className="underline underline-offset-4">Programs &amp; Assistance</a>.
+          </p>
         </div>
         <div className="municipal-officials-marquee-window">
           <div className="municipal-officials-marquee-track">
@@ -667,19 +625,28 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
+      )}
 
       {/* 7. Official Citizen's Charter Directory */}
-      <div id="services" className="profile-section">
+      {activeSection === "services" && (
+      <div id="services" className="profile-section municipality-pane">
         <CitizenCharterSection
           municipalitySlug={town.slug}
           showMunicipalitySelector={false}
+          className="municipality-charter-flush"
         />
       </div>
+      )}
+
+      {/* 6. Assistance programs, election records, and budget data */}
+      {activeSection === "programs" && <MunicipalProgramsSection slug={town.slug} />}
 
       {/* Local Emergency Directory */}
+      {activeSection === "contacts" && (
       <Contact5
         id="contacts"
-        badge="06 — Essential Directory"
+        className="municipality-pane contact5-pane"
+        badge="07 — Essential Directory"
         heading={`${town.name} Emergency & Official Hotlines`}
         description={`Verified local and provincial lines serving ${town.name} and the rest of La Union.`}
         contactMethods={[
@@ -714,6 +681,9 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
         ]}
         footerText="Contact numbers are published by the Provincial Government of La Union and the local government unit. Call 911 first for life-threatening emergencies."
       />
+      )}
+        </motion.div>
+      </AnimatePresence>
 
       <footer className="profile-footer-bar">
         <div className="profile-footer-inner">
@@ -723,7 +693,32 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
           <p>Better La Union · Open Civic Portal · Province of La Union, Philippines</p>
         </div>
       </footer>
+
+          </div>
+        </div>
+      </div>
+
+      {/* Corbel-style bottom dock: section navigation on mobile. */}
+      <nav className="municipality-bottom-nav" aria-label="Municipality profile sections">
+        {pageNavSections.map((section) => {
+          const SectionIcon = section.icon;
+          const active = activeSection === section.id;
+          return (
+            <a
+              key={section.id}
+              href={`#${section.id}`}
+              className={active ? "active" : undefined}
+              aria-current={active ? "location" : undefined}
+              onClick={() => setActiveSection(section.id)}
+            >
+              <SectionIcon aria-hidden="true" />
+              <span>{section.label}</span>
+            </a>
+          );
+        })}
+      </nav>
     </main>
+    </MotionConfig>
   );
 }
 

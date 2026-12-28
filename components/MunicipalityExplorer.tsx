@@ -60,7 +60,7 @@ export function MunicipalityExplorer() {
 
   return (
     <main
-      className="elyu-portal-home"
+      className="elyu-portal-home municipality-dashboard-page"
       onPointerDown={(event) => {
         if (selectedTown && !(event.target as HTMLElement).closest(".province-3d-map-container")) {
           setSelectedTown(null);

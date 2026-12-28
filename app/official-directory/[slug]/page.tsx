@@ -42,7 +42,7 @@ export default async function OfficialDirectoryPage({params,searchParams}:{param
   const [{slug},{office}]=await Promise.all([params,searchParams]);
   if(!(slug in records))notFound();
   const record=records[slug as RecordSlug];
-  return <main className="official-data-page">
+  return <main className={`official-data-page${slug==="local-governments"?" municipality-dashboard-page":""}`}>
     <header className="official-data-header"><BrandMark href="/"/><MegaNav/><Link href="/#services">← Official information</Link></header>
     <section className="official-data-hero"><span>{record.eyebrow}</span><h1>{record.title}</h1><p>{record.description}</p></section>
     <section className="official-data-content">

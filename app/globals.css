@@ -1,6 +1,8 @@
 @import "./modern-minimal.css";
+@import "./motion-timeline.css";
 @import "./service-cards.css";
 @import "./contact-directory.css";
+@import "allo-font";
 
 /* Base Resets */
 *, *::before, *::after {
@@ -1414,17 +1416,6 @@ a {
 .municipality-profile-app .municipality-tourist-directory .map-directory-panel-header{display:none}
 .municipality-profile-app .municipality-tourist-list{padding:0;pointer-events:auto}
 
-/* Responsive Citizen's Charter provenance breadcrumb (breadcrumb-01). */
-.breadcrumb-01{width:100%;max-width:100%;font-family:var(--font-mono)}
-.breadcrumb-01 ol{display:flex;width:fit-content;max-width:100%;align-items:center;justify-content:flex-start;gap:8px;margin:0;padding:7px 12px;overflow:hidden;border:1px solid #e2e2dd;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04);list-style:none}
-.breadcrumb-01 li{display:flex;min-width:0;align-items:center;gap:8px;color:#737373;font-size:9px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
-.breadcrumb-01 li:last-child{min-width:0;color:#171717}
-.breadcrumb-01 li span,.breadcrumb-01 li a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.breadcrumb-01 li a:hover{color:#111;text-decoration:underline;text-underline-offset:2px}
-.breadcrumb-01 li i{color:#b5b5b0;font-style:normal}
-.charter-provenance-breadcrumb{flex:1}
-@media(max-width:700px){.breadcrumb-01 ol{width:100%;border-radius:14px;flex-wrap:wrap}.breadcrumb-01 li:last-child{width:100%}.breadcrumb-01 li:nth-last-child(2) i{display:none}}
-
 /* The live peso converter now belongs to the demographics dashboard. */
 .elyu-portal-home .elyu-numbers-section>.currency-swap-card{width:100%;margin:18px 0 0;padding:24px;border-color:#e5e5e0;border-radius:32px;background:#fefefe;box-shadow:0 32px 47px -26px rgba(0,0,0,.16);backdrop-filter:none}
 .elyu-portal-home .elyu-numbers-section>.currency-swap-card .currency-field>div{border-radius:18px;background:#f6f5fa}
@@ -1699,14 +1690,14 @@ a {
 .municipality-profile-app .municipality-mini-metric:hover{border-color:rgba(10,10,10,.12);background:rgba(10,10,10,.045)}
 .municipality-profile-app .municipality-mini-metric-head{display:flex;min-width:0;align-items:flex-start;justify-content:space-between;gap:8px}
 .municipality-profile-app .municipality-mini-metric-head>span{display:flex;min-width:0;align-items:center;gap:6px;color:#777;font:700 7px/1.35 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
-.municipality-profile-app .municipality-mini-metric-head>span>i{width:6px;height:6px;flex:0 0 auto;border-radius:50%;background:#10b981;animation:municipalMetricPulse 1.8s ease-in-out infinite}
+.municipality-profile-app .municipality-mini-metric-head>span>i{width:6px;height:6px;flex:0 0 auto;border-radius:50%;background:#171717;animation:municipalMetricPulse 1.8s ease-in-out infinite}
 .municipality-profile-app .municipality-mini-metric-head>strong{color:#222;font:750 clamp(15px,1.6vw,20px)/1 var(--font-mono);letter-spacing:-.045em;white-space:nowrap}
 .municipality-profile-app .municipality-mini-trend{width:100%;height:34px;margin-top:auto;overflow:visible}
 .municipality-profile-app .municipality-mini-trend .trend-line{fill:none;stroke:#171717;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .municipality-profile-app .municipality-mini-trend .trend-shadow{fill:url(#none);fill:rgba(17,17,17,.035);stroke:none}
 .municipality-profile-app .municipality-mini-area-chart{position:relative;width:100%;height:42px;margin-top:auto}.municipality-profile-app .municipality-mini-tooltip{display:block;padding:5px 7px;border:1px solid #deded9;border-radius:7px;background:rgba(255,255,255,.95);color:#222;font:700 8px var(--font-mono);box-shadow:0 7px 18px rgba(0,0,0,.1)}
 .municipality-profile-app .metric-barangays .trend-line{stroke-dasharray:2.5 2.5}
-.municipality-profile-app .metric-income .trend-line{stroke:#16794a}
+.municipality-profile-app .metric-income .trend-line{stroke:#171717}
 .municipality-profile-app .municipality-mini-bars>i{width:100%;max-width:10px;border-radius:999px;background:rgba(10,10,10,.2);transform-origin:bottom;transition:height .3s ease,transform .3s ease,background .3s ease,opacity .3s ease}
 .municipality-profile-app .municipality-mini-bars>i.active{background:#111;transform:scaleX(1.14) scaleY(1.03)}
 .municipality-profile-app .municipality-mini-bars>i.muted{opacity:.35}
@@ -1784,7 +1775,7 @@ a {
 .municipality-profile-app .reference-weather-widget>div>div{min-height:180px;padding:16px}
 .municipality-profile-app .reference-weather-widget header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .municipality-profile-app .reference-weather-icon,.municipality-profile-app .reference-weather-icon>span{position:relative;display:grid;width:32px;height:32px;place-items:center}
-.municipality-profile-app .reference-weather-icon svg{width:32px;height:32px;color:#777;stroke-width:1.5}.municipality-profile-app .reference-weather-icon svg.lucide-sun{color:#f5b82e}
+.municipality-profile-app .reference-weather-icon svg{width:32px;height:32px;color:#171717;stroke-width:1.5}.municipality-profile-app .reference-weather-icon svg.lucide-sun{color:#171717}
 .municipality-profile-app .reference-weather-widget header button{display:grid;width:26px;height:26px;place-items:center;border-radius:50%;color:#888}.municipality-profile-app .reference-weather-widget header button:hover{background:rgba(0,0,0,.05);color:#222}.municipality-profile-app .reference-weather-widget header button svg{width:16px;height:16px}
 .municipality-profile-app .reference-weather-widget div>strong{display:block;color:#222;font-size:38px;font-weight:250;line-height:1.05;letter-spacing:-.05em}.municipality-profile-app .reference-weather-widget div>strong span{font-size:24px}
 .municipality-profile-app .reference-weather-widget p{display:flex;align-items:center;gap:4px;margin:8px 0 0;color:#777;font-size:11px}.municipality-profile-app .reference-weather-widget p svg{width:12px;height:12px}
@@ -1811,15 +1802,367 @@ a {
 .municipality-profile-app .municipality-feature-hero .municipality-name-display.municipality-name-long{font-size:clamp(48px,5.2vw,78px)!important;line-height:.94!important}
 @media(max-width:700px){.municipality-profile-app .municipality-feature-hero .municipality-name-display{font-size:clamp(64px,18vw,96px)!important}.municipality-profile-app .municipality-feature-hero .municipality-name-display.municipality-name-medium{font-size:clamp(52px,14vw,76px)!important}.municipality-profile-app .municipality-feature-hero .municipality-name-display.municipality-name-long{font-size:clamp(38px,10vw,58px)!important}}
 
-/* Supplied officials marquee: grayscale portraits, bottom identity panel, pause on hover. */
+/* Supplied officials marquee: color portraits, bottom identity panel, pause on hover. */
 .municipality-profile-app .leadership-section{position:relative;overflow:hidden;background:#fff}
 .municipality-profile-app .municipal-officials-marquee-heading{display:flex;max-width:780px;margin:0 auto 48px;padding-inline:24px;align-items:center;flex-direction:column;text-align:center}
 .municipality-profile-app .municipal-officials-marquee-heading>i{display:grid;width:48px;height:48px;margin-bottom:20px;place-items:center;border-radius:12px;background:#171717;color:#fff;font-style:normal}.municipality-profile-app .municipal-officials-marquee-heading>i svg{width:24px;height:24px}
 .municipality-profile-app .municipal-officials-marquee-heading .badge-tag{margin-bottom:12px}.municipality-profile-app .municipal-officials-marquee-heading h2{margin:0;color:#171717;font-size:clamp(34px,4.5vw,54px);font-weight:600;line-height:1;letter-spacing:-.05em}.municipality-profile-app .municipal-officials-marquee-heading p{max-width:620px;margin:16px 0 0;color:#777;font-size:13px;line-height:1.6}
 .municipality-profile-app .municipal-officials-marquee-window{position:relative;width:100%;overflow:hidden}.municipality-profile-app .municipal-officials-marquee-window::before,.municipality-profile-app .municipal-officials-marquee-window::after{position:absolute;z-index:3;top:0;bottom:0;width:90px;content:"";pointer-events:none}.municipality-profile-app .municipal-officials-marquee-window::before{left:0;background:linear-gradient(90deg,#fff,transparent)}.municipality-profile-app .municipal-officials-marquee-window::after{right:0;background:linear-gradient(270deg,#fff,transparent)}
 .municipality-profile-app .municipal-officials-marquee-track{display:flex;width:max-content;gap:24px;padding:0 12px;animation:municipalOfficialsMarquee 46s linear infinite;will-change:transform}.municipality-profile-app .municipal-officials-marquee-window:hover .municipal-officials-marquee-track{animation-play-state:paused}
-.municipality-profile-app .municipal-official-marquee-card{width:256px;flex:0 0 256px}.municipality-profile-app .municipal-official-marquee-photo{position:relative;height:368px;overflow:hidden;border-radius:18px;background:#ededeb}.municipality-profile-app .municipal-official-marquee-photo>img{object-fit:cover;object-position:center top;filter:grayscale(1);transition:filter .3s ease,transform .45s cubic-bezier(.16,1,.3,1)}.municipality-profile-app .municipal-official-marquee-card:hover img{filter:grayscale(0);transform:scale(1.025)}.municipality-profile-app .municipal-official-marquee-photo>span{display:grid;width:100%;height:100%;place-items:center;color:#9a9a95;font:700 48px var(--font-mono);background:linear-gradient(145deg,#f5f5f3,#dfdfdc)}
-.municipality-profile-app .municipal-official-marquee-photo>div{position:absolute;right:8px;bottom:8px;left:8px;padding:12px;border:1px solid rgba(255,255,255,.55);border-radius:11px;background:rgba(245,245,243,.88);backdrop-filter:blur(12px)}.municipality-profile-app .municipal-official-marquee-photo h3{margin:0;color:#171717;font-size:14px;font-weight:700;line-height:1.25}.municipality-profile-app .municipal-official-marquee-photo p{margin:4px 0 0;color:#6f6f69;font-size:11px;line-height:1.35}
+.municipality-profile-app .municipal-official-marquee-card{width:256px;flex:0 0 256px}.municipality-profile-app .municipal-official-marquee-photo{position:relative;height:368px;overflow:hidden;border-radius:18px;background:#ededeb}.municipality-profile-app .municipal-official-marquee-photo>img{object-fit:cover;object-position:center top;transition:transform .45s cubic-bezier(.16,1,.3,1)}.municipality-profile-app .municipal-official-marquee-card:hover img{transform:scale(1.025)}.municipality-profile-app .municipal-official-marquee-photo>span{display:grid;width:100%;height:100%;place-items:center;color:#9a9a95;font:700 48px var(--font-mono);background:linear-gradient(145deg,#f5f5f3,#dfdfdc)}
+.municipality-profile-app .municipal-official-marquee-photo>div{position:absolute;right:8px;bottom:8px;left:8px;padding:12px;border:1px solid rgba(255,255,255,.55);border-radius:11px;background:rgba(245,245,243,.88);backdrop-filter:blur(12px);text-align:center}.municipality-profile-app .municipal-official-marquee-photo h3{margin:0;color:#171717;font-size:14px;font-weight:700;line-height:1.25;text-align:center}.municipality-profile-app .municipal-official-marquee-photo p{margin:4px 0 0;color:#6f6f69;font-size:11px;line-height:1.35;text-align:center}
 @keyframes municipalOfficialsMarquee{to{transform:translateX(calc(-50% - 12px))}}
 @media(max-width:600px){.municipality-profile-app .municipal-officials-marquee-heading{margin-bottom:32px}.municipality-profile-app .municipal-officials-marquee-window::before,.municipality-profile-app .municipal-officials-marquee-window::after{width:34px}.municipality-profile-app .municipal-official-marquee-card{width:220px;flex-basis:220px}.municipality-profile-app .municipal-official-marquee-photo{height:320px}}
 @media(prefers-reduced-motion:reduce){.municipality-profile-app .municipal-officials-marquee-track{animation-play-state:paused}}
+
+.elyu-portal-home,.municipality-profile-app,.municipality-dashboard-page{
+  font-family:'Allo',ui-sans-serif,system-ui,-apple-system,sans-serif!important;
+  background:#fff;
+  color:#0a0a0a;
+}
+.elyu-portal-home :where(*),.municipality-profile-app :where(*),.municipality-dashboard-page :where(*){
+  font-family:inherit!important;
+  font-variant-numeric:tabular-nums;
+}
+
+.elyu-portal-home,.municipality-profile-app,.municipality-dashboard-page{
+  --font-sans:'Allo',ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --font-mono:'Allo',ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --accent-cyan:#0a0a0a;
+  --accent-cyan-light:#f5f5f5;
+  --accent-teal:#0a0a0a;
+  --accent-emerald:#0a0a0a;
+  --accent-amber:#0a0a0a;
+  --accent-rose:#0a0a0a;
+  --bg-body:#fff;
+  --bg-subtle:#fafafa;
+  --bg-surface:#f5f5f5;
+  --bg-dark:#111;
+  --text-primary:#0a0a0a;
+  --text-secondary:#4b4b48;
+  --text-muted:#73736f;
+  --text-faint:#a3a39e;
+  --border-subtle:#f0f0f0;
+  --border-primary:#e7e7e2;
+  --border-strong:#d4d4ce;
+  --shadow-glow:0 0 0 rgba(0,0,0,0);
+}
+.elyu-portal-home{
+  background:#fff;
+}
+.municipality-dashboard-page img,.municipality-dashboard-page video,.municipality-dashboard-page canvas{
+  filter:grayscale(1) contrast(.96);
+}
+.municipality-dashboard-page .town-card-media img{
+  filter:grayscale(1) contrast(.96) saturate(0);
+}
+.municipality-dashboard-page .official-record-table{
+  border-radius:18px;
+  box-shadow:0 18px 38px -28px rgba(0,0,0,.24);
+}
+
+.municipality-profile-app{
+  position:relative;
+  z-index:1;
+  background:#fff!important;
+  color:#0a0a0a;
+}
+.municipality-profile-app *{
+  font-family:'Allo',ui-sans-serif,system-ui,-apple-system,sans-serif!important;
+}
+.municipality-profile-app img,.municipality-profile-app video,.municipality-profile-app canvas{
+  filter:none;
+}
+.municipality-profile-app .profile-hero-content-clean,
+.municipality-profile-app .profile-hero-metrics-strip>article,
+.municipality-profile-app .profile-map-container,
+.municipality-profile-app .brylim-timeline-container,
+.municipality-profile-app .org-chart-tree-container,
+.municipality-profile-app .reference-weather-widget{
+  border:1px solid #e7e7e2!important;
+  border-radius:18px!important;
+  background:#fff!important;
+  box-shadow:0 18px 38px -28px rgba(0,0,0,.24)!important;
+}
+.municipality-profile-app .profile-hero-content-clean{padding:0!important}
+.municipality-profile-app .profile-hero-metrics-strip{gap:12px!important}
+.municipality-profile-app .municipality-mini-metric{
+  min-height:134px!important;
+  padding:16px!important;
+  border:1px solid #e7e7e2!important;
+  border-radius:18px!important;
+  background:#fafafa!important;
+  box-shadow:0 12px 28px -22px rgba(0,0,0,.18)!important;
+}
+.municipality-profile-app .municipality-feature-hero{
+  border:1px solid #e7e7e2!important;
+  border-radius:24px!important;
+  background:linear-gradient(135deg,#fff 0%,#fafafa 100%)!important;
+  box-shadow:0 24px 48px -34px rgba(0,0,0,.22)!important;
+}
+.municipality-profile-app .municipality-appstore-headline,
+.municipality-profile-app .municipality-name-display{
+  font-family:'Allo',ui-sans-serif,system-ui,sans-serif!important;
+  letter-spacing:-.035em!important;
+}
+.municipality-profile-app .municipality-appstore-headline strong{color:#000!important}
+.municipality-profile-app .profile-section{border-top:1px solid #e7e7e2!important}
+.municipality-profile-app .municipal-official-marquee-photo>img{filter:none!important}
+
+.municipality-profile-app .profile-sticky-nav{
+  border-bottom:1px solid #e7e7e2!important;
+  background:rgba(255,255,255,.9)!important;
+  box-shadow:0 14px 30px -24px rgba(0,0,0,.2)!important;
+}
+.municipality-profile-app .tubelight-navbar-track{
+  border:1px solid #e7e7e2!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.94)!important;
+  box-shadow:0 14px 30px -24px rgba(0,0,0,.22)!important;
+}
+.municipality-profile-app .tubelight-navbar-item{
+  color:#5d5d59!important;
+}
+.municipality-profile-app .tubelight-navbar-item:hover{color:#0a0a0a!important}
+.municipality-profile-app .tubelight-navbar-item.active{background:#111!important;color:#fff!important}
+.municipality-profile-app .tubelight-lamp{display:none!important}
+
+/* Strict monochrome accents for the municipal dashboard surfaces. */
+.elyu-main-header .brand-minimal .brand-title,
+.elyu-main-header .brand-minimal .brand-title span,
+.profile-sticky-nav .brand-minimal .brand-title,
+.profile-sticky-nav .brand-minimal .brand-title span,
+.official-data-header .brand-minimal .brand-title,
+.official-data-header .brand-minimal .brand-title span{
+  color:#0a0a0a!important;
+}
+.elyu-main-header .brand-minimal .brand-subtitle,
+.profile-sticky-nav .brand-minimal .brand-subtitle,
+.official-data-header .brand-minimal .brand-subtitle{color:#737373!important}
+.elyu-main-header .brand-minimal:hover .brand-title,
+.profile-sticky-nav .brand-minimal:hover .brand-title,
+.official-data-header .brand-minimal:hover .brand-title{color:#000!important}
+
+.elyu-portal-home .hero-eyebrow{
+  border-color:#e7e7e2!important;
+  background:#f5f5f5!important;
+  color:#555!important;
+}
+.elyu-portal-home .hero-tag-pulse{background:#111!important}
+
+.elyu-portal-home .map-ctrl-btn.active,
+.elyu-portal-home .filter-chip.active,
+.elyu-portal-home .map-ctrl-btn-icon.active,
+.elyu-portal-home .filter-chip-compact.active{
+  border-color:#111!important;
+  background:#111!important;
+  color:#fff!important;
+}
+.elyu-portal-home .map-grid-mesh line{stroke:#e7e7e2!important}
+.elyu-portal-home .map-3d-svg{filter:grayscale(1) contrast(.96)}
+.elyu-portal-home #grad-active-town stop,
+.elyu-portal-home #grad-d1-town stop,
+.elyu-portal-home #grad-d2-town stop{stop-color:#111}
+.elyu-portal-home #hospital-dot-pattern rect{fill:#fff}
+.elyu-portal-home #hospital-dot-pattern circle{fill:#111}
+.elyu-portal-home .map-town-polygon{fill:#fff;stroke:#cfcfc9}
+.elyu-portal-home .map-town-polygon:hover,
+.elyu-portal-home .map-town-polygon.active-polygon{
+  fill:#f5f5f5;
+  stroke:#111;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.16));
+}
+.elyu-portal-home .map-town-label-wrap.label-active :is(.label-marker-dot,.map-town-text){fill:#111}
+
+.elyu-portal-home .official-tenure-pill{
+  background:rgba(0,0,0,.06)!important;
+  color:#555!important;
+}
+.elyu-portal-home .sp-roster-heading>span{color:#555!important}
+.elyu-portal-home .cong-link-action{
+  border:1px solid #d8d8d2;
+  background:#fff;
+  color:#111;
+}
+.elyu-portal-home .cong-link-action:hover{border-color:#111;color:#111}
+.elyu-portal-home .org-tree-stem-vertical,
+.elyu-portal-home .org-connector-dot,
+.elyu-portal-home .org-tree-fork-horizontal-line,
+.elyu-portal-home .org-tree-fork-horizontal-line::before,
+.elyu-portal-home .org-tree-fork-horizontal-line::after{background:#111}
+.elyu-portal-home .org-connector-dot{box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+
+.elyu-minimal-footer{border-top-color:#111!important}
+.elyu-minimal-footer .brand-subtitle{color:#d7d7d2!important}
+
+.municipality-profile-app .how-step-icon{color:#111!important}
+.municipality-profile-app .how-step-benefits li>div{background:#eeeeea!important}
+.municipality-profile-app .how-step-benefits li>div>div{background:#111!important}
+
+@media(max-width:900px){
+  .municipality-profile-app .profile-tubelight-navbar{bottom:max(14px,env(safe-area-inset-bottom))!important}
+}
+
+/* Municipality profile: Corbel-style bottom dock navigation. */
+.municipality-profile-app.municipality-bottom-nav-page{
+  padding-left:0!important;
+  padding-bottom:calc(124px + env(safe-area-inset-bottom));
+}
+.municipality-profile-app.municipality-bottom-nav-page [id]{
+  scroll-margin-top:28px;
+  scroll-margin-bottom:132px;
+}
+.municipality-profile-app.municipality-bottom-nav-page .municipality-bottom-nav{
+  position:fixed;
+  z-index:140;
+  left:50%;
+  bottom:max(14px,env(safe-area-inset-bottom));
+  display:flex;
+  align-items:center;
+  gap:4px;
+  max-width:calc(100vw - 24px);
+  padding:6px;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:999px;
+  background:rgba(17,17,17,.92);
+  box-shadow:0 20px 45px -20px rgba(0,0,0,.45);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  scrollbar-width:none;
+  transform:translateX(-50%);
+}
+.municipality-profile-app.municipality-bottom-nav-page .municipality-bottom-nav::-webkit-scrollbar{display:none}
+.municipality-profile-app.municipality-bottom-nav-page .municipality-bottom-nav a{
+  position:relative;
+  display:inline-flex;
+  min-height:42px;
+  align-items:center;
+  gap:8px;
+  padding:0 13px;
+  border-radius:999px;
+  color:rgba(255,255,255,.68);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.01em;
+  white-space:nowrap;
+  text-decoration:none;
+  transition:background .2s ease,color .2s ease,box-shadow .2s ease;
+}
+.municipality-profile-app.municipality-bottom-nav-page .municipality-bottom-nav a svg{
+  width:15px;
+  height:15px;
+  flex:0 0 auto;
+}
+.municipality-profile-app.municipality-bottom-nav-page .municipality-bottom-nav a:hover{
+  color:#fff;
+  background:rgba(255,255,255,.09);
+}
+.municipality-profile-app.municipality-bottom-nav-page .municipality-bottom-nav a.active{
+  background:#fff;
+  color:#111;
+  box-shadow:0 8px 18px -12px rgba(0,0,0,.45);
+}
+.municipality-profile-app.municipality-bottom-nav-page .municipality-bottom-nav a:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:2px;
+}
+@media(max-width:760px){
+  .municipality-profile-app.municipality-bottom-nav-page{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+  .municipality-profile-app.municipality-bottom-nav-page .municipality-bottom-nav{
+    bottom:max(10px,env(safe-area-inset-bottom));
+    max-width:calc(100vw - 18px);
+    padding:5px;
+  }
+  .municipality-profile-app.municipality-bottom-nav-page .municipality-bottom-nav a{
+    min-height:40px;
+    gap:6px;
+    padding:0 11px;
+    font-size:10px;
+  }
+  .municipality-profile-app.municipality-bottom-nav-page .municipality-bottom-nav a svg{width:14px;height:14px}
+}
+
+/* Keep the municipality picker available inside the headerless overview. */
+.municipality-profile-app .profile-hero-town-switcher .muni-dialog-trigger{
+  min-height:34px;
+  padding:6px 11px;
+  border:1px solid #e7e7e2;
+  border-radius:999px;
+  background:#fff;
+  color:#111;
+  font-size:10px;
+  font-weight:700;
+  box-shadow:0 8px 20px -18px rgba(0,0,0,.35);
+}
+.municipality-profile-app .profile-hero-town-switcher .muni-dialog-trigger:hover{border-color:#cfcfc9;background:#fafafa}
+.municipality-profile-app .profile-hero-town-switcher .muni-dialog-trigger-name{font-size:10px;letter-spacing:0;text-transform:none}
+.municipality-profile-app .profile-hero-town-switcher .muni-dialog-trigger svg{width:14px;height:14px;color:#777}
+
+/* Corbel-style pane treatment for the municipality sections. */
+.municipality-profile-app .profile-emergency-strip{margin-bottom:24px}
+.municipality-profile-app .profile-section.municipality-pane,
+.municipality-profile-app .contact5-section.municipality-pane{
+  width:min(1500px,calc(100% - 32px));
+  max-width:1500px;
+  margin:0 auto 24px;
+  padding:clamp(22px,3vw,36px)!important;
+  overflow:hidden;
+  border:1px solid #e7e7e2!important;
+  border-radius:24px!important;
+  background:#fff!important;
+  box-shadow:0 18px 38px -30px rgba(0,0,0,.22)!important;
+}
+.municipality-profile-app .contact5-section.municipality-pane .contact5-container{
+  max-width:none;
+  padding:0;
+}
+.municipality-profile-app .municipality-charter-flush{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+@media(max-width:700px){
+  .municipality-profile-app .profile-section.municipality-pane,
+  .municipality-profile-app .contact5-section.municipality-pane{
+    width:calc(100% - 28px);
+    margin-bottom:18px;
+    padding:20px!important;
+    border-radius:18px!important;
+  }
+  .municipality-profile-app .profile-emergency-strip{margin-bottom:18px}
+}
+
+/* Corbel app-shell treatment for the municipality profile. */
+@media(min-width:1024px){
+  .municipality-profile-app.municipality-bottom-nav-page{padding-bottom:0}
+  .municipality-profile-app.municipality-bottom-nav-page .municipality-bottom-nav{display:none}
+}
+.cb .profile-hero-content-clean,
+.cb .profile-section.municipality-pane,
+.cb .contact5-section.municipality-pane{
+  border-color:transparent!important;
+  background:var(--cb-glass)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);
+  backdrop-filter:blur(14px) saturate(1.1);
+  box-shadow:inset 0 0 0 1px var(--cb-rim),var(--cb-shadow)!important;
+}
+.cb .profile-hero-content-clean{border-radius:22px!important}
+.cb .profile-section.municipality-pane,
+.cb .contact5-section.municipality-pane{border-radius:22px!important}
+.cb .corbel-town-switcher .muni-dialog-trigger{
+  height:40px;
+  padding:0 16px;
+  border:0;
+  border-radius:999px;
+  background:var(--cb-glass-2);
+  box-shadow:inset 0 0 0 1px var(--cb-line-2);
+  color:var(--cb-text);
+  font-size:13.5px;
+}
+.cb .corbel-town-switcher .muni-dialog-trigger:hover{background:var(--cb-glass-3)}

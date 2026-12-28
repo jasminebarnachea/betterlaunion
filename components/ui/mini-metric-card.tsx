@@ -15,7 +15,7 @@ type MetricKind = keyof typeof chartData;
 export function MiniMetricCard({ label, value, note, kind = "population" }: { label: string; value: string; note: string; kind?: MetricKind }) {
   const Icon = kind === "population" ? Users : kind === "barangays" ? MapPinned : PhilippinePeso;
   const gradientId = `metric-${kind}-${useId().replace(/:/g, "")}`;
-  const color = kind === "population" ? "#2563eb" : kind === "barangays" ? "#7c3aed" : "#059669";
+  const color = "#171717";
   const data = chartData[kind].map((point) => ({ value: point }));
 
   return (
