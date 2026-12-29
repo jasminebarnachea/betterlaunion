@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -8,7 +8,8 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Call02Icon } from "@hugeicons/core-free-icons";
 import { FileCheck2, Landmark, LayoutDashboard, Map, Phone, ScrollText, UserStar, Users } from "lucide-react";
-import { CORBEL_STYLE, Logo, PillTabs, RiseTitle } from "@/components/corbel-ui";
+import { CORBEL_STYLE, Logo, RiseTitle } from "@/components/corbel-ui";
+import LiquidGlassContourNavigation, { type ContourItem } from "@/components/ui/liquid-glass-contour-navigation";
 import { MunicipalityDialog } from "@/components/ui/municipality-dialog";
 import { Contact5 } from "@/components/ui/contact-5";
 import { MunicipalHistoryTimeline } from "@/components/MunicipalHistoryTimeline";
@@ -17,7 +18,7 @@ import { MunicipalProgramsSection } from "@/components/MunicipalProgramsSection"
 import { Breadcrumb8 } from "@/components/ui/breadcrumb-08";
 import { MiniMetricCard } from "@/components/ui/mini-metric-card";
 import { WeatherWidget } from "@/components/ui/weather-widget";
-import { municipalityFeatures } from "@/data/municipalities";
+import { municipalityFeatures, type MunicipalityFeature } from "@/data/municipalities";
 import { municipalProfileFallbacks } from "@/data/municipal-profile-fallbacks";
 import municipalCache from "@/data/municipal-cache.json";
 
@@ -57,13 +58,39 @@ type Place = {
 
 const officialAttractionFallbacks: Record<string, Place[]> = {
   agoo: [
-    {id:"agoo-basilica",name:"Basilica Minore of Our Lady of Charity",address:"Town Proper, Agoo, La Union",mapsUrl:"https://www.openstreetmap.org/search?query=Basilica%20Minore%20of%20Our%20Lady%20of%20Charity%2C%20Agoo%2C%20La%20Union"},
+    {id:"agoo-basilica",name:"Basilica Minore of Our Lady of Charity",address:"Town Proper, Agoo, La Union",lat:16.3230020,lng:120.3677129,mapsUrl:"https://www.openstreetmap.org/search?query=Basilica%20Minore%20of%20Our%20Lady%20of%20Charity%2C%20Agoo%2C%20La%20Union"},
     {id:"agoo-eco-fun-world",name:"Agoo Eco-Fun World",address:"Barangay Sta. Rita, Agoo, La Union",mapsUrl:"https://www.openstreetmap.org/search?query=Agoo%20Eco-Fun%20World%2C%20Agoo%2C%20La%20Union"},
-    {id:"agoo-museo-iloko",name:"Museo de Iloko",address:"Town Proper, MacArthur Highway, Agoo, La Union",mapsUrl:"https://www.openstreetmap.org/search?query=Museo%20de%20Iloko%2C%20Agoo%2C%20La%20Union"},
+    {id:"agoo-museo-iloko",name:"Museo de Iloko",address:"Town Proper, MacArthur Highway, Agoo, La Union",lat:16.3233292,lng:120.3667954,mapsUrl:"https://www.openstreetmap.org/search?query=Museo%20de%20Iloko%2C%20Agoo%2C%20La%20Union"},
     {id:"agoo-lourdes-grotto",name:"Our Lady of Lourdes Grotto",address:"San Antonio, Agoo, La Union",mapsUrl:"https://www.openstreetmap.org/search?query=Our%20Lady%20of%20Lourdes%20Grotto%2C%20Agoo%2C%20La%20Union"},
-    {id:"agoo-eagle-north",name:"Eagle of the North Park",address:"San Agustin East, Agoo, La Union",mapsUrl:"https://www.openstreetmap.org/search?query=Eagle%20of%20the%20North%20Park%2C%20Agoo%2C%20La%20Union"},
+    {id:"agoo-eagle-north",name:"Eagle of the North Park",address:"San Agustin East, Agoo, La Union",lat:16.3299547,lng:120.3680353,mapsUrl:"https://www.openstreetmap.org/search?query=Eagle%20of%20the%20North%20Park%2C%20Agoo%2C%20La%20Union"},
   ],
 };
+
+// Every municipality gets at least its flagship attraction plus the town
+// proper as mapped spots; Agoo keeps its hand-verified coordinates.
+function attractionFallbacks(town: MunicipalityFeature): Place[] {
+  const curated = officialAttractionFallbacks[town.slug];
+  if (curated) return curated;
+  const osmt = (query: string) => `https://www.openstreetmap.org/search?query=${encodeURIComponent(query)}`;
+  return [
+    {
+      id: `${town.slug}-featured`,
+      name: town.featured,
+      address: `${town.name}, La Union`,
+      lat: town.lat,
+      lng: town.lng,
+      mapsUrl: osmt(`${town.featured}, ${town.name}, La Union`),
+    },
+    {
+      id: `${town.slug}-poblacion`,
+      name: `${town.name} Poblacion`,
+      address: `Poblacion, ${town.name}, La Union`,
+      lat: town.lat,
+      lng: town.lng,
+      mapsUrl: osmt(`Poblacion, ${town.name}, La Union`),
+    },
+  ];
+}
 
 const cachedMunicipalities: Record<string, MunicipalProfileData> = municipalCache as Record<string, MunicipalProfileData>;
 
@@ -275,14 +302,15 @@ const municipalPhones: Record<string, string> = {
 const provincialEmergencyPhone = "0998 561 1519";
 
 // Bottom dock destinations in page order, with the overview as the landing section.
+// Labels stay short: the liquid glass contour dome is roundest around brief labels.
 const pageNavSections = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
-  { id: "map", label: "Map & Boundary", icon: Map },
-  { id: "heritage", label: "History & Heritage", icon: ScrollText },
-  { id: "officials", label: "Local Officials", icon: Users },
-  { id: "services", label: "Citizen's Charter", icon: FileCheck2 },
+  { id: "map", label: "Map", icon: Map },
+  { id: "heritage", label: "History", icon: ScrollText },
+  { id: "officials", label: "Officials", icon: Users },
+  { id: "services", label: "Charter", icon: FileCheck2 },
   { id: "programs", label: "Programs", icon: Landmark },
-  { id: "contacts", label: "Emergency Contacts", icon: Phone },
+  { id: "contacts", label: "Contacts", icon: Phone },
 ];
 
 const phoneHref = (value: string) => `tel:${value.split("/")[0].replace(/\D/g, "")}`;
@@ -324,6 +352,8 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
   }, []);
 
   const town = municipalityFeatures.find((m) => m.slug === selected) || municipalityFeatures[0];
+  // Official seals hosted on launion.gov.ph; San Fernando City is filed as "sfc".
+  const sealFile = town.slug === "san-fernando-city" ? "sfc" : town.slug;
 
   const [government, setGovernment] = useState<MunicipalProfileData>(
     cachedMunicipalities[town.slug] || { officials: [], ...municipalProfileFallbacks[town.slug] }
@@ -356,7 +386,7 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
       .then((x) => {
         if (stop) return;
         const live: Place[] = x.places || [];
-        const official = officialAttractionFallbacks[town.slug] || [];
+        const official = attractionFallbacks(town);
         // Keep the curated official title/address while enriching it with the
         // coordinates returned by the map provider. Previously the official
         // item won the duplicate check and discarded the live coordinates,
@@ -371,7 +401,7 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
         const merged = [...mergedOfficial, ...live.filter((place) => !officialNames.has(place.name.toLowerCase()))];
         setPlaces(merged);
       })
-      .catch(() => !stop && setPlaces(officialAttractionFallbacks[town.slug] || []))
+      .catch(() => !stop && setPlaces(attractionFallbacks(town)))
       .finally(() => {
         window.clearTimeout(timeout);
         if (!stop) setLoading(false);
@@ -426,7 +456,15 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
     resetPaneScroll();
   }, [resetPaneScroll]);
 
-  const pillItems = pageNavSections.map((section) => ({ id: section.id, label: section.label }));
+  const glassNavItems: ContourItem[] = pageNavSections.map((section) => {
+    const Icon = section.icon;
+    return { id: section.id, label: section.label, href: `#${section.id}`, icon: <Icon aria-hidden="true" /> };
+  });
+
+  const handleGlassNavigate = useCallback((item: ContourItem, event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    scrollToSection(item.id);
+  }, [scrollToSection]);
 
 
   return (
@@ -444,21 +482,14 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
           <button type="button" onClick={scrollToTop} className="cb-brand" aria-label={`${town.name}: overview`}>
-            <span className="cb-brand-mark"><Logo size={20} /></span>
+            <span className="cb-brand-mark cb-brand-mark-seal">
+              <img src={`/images/municipality-logos/${sealFile}.png`} alt="" />
+            </span>
             <span className="cb-brand-text">
               <b className="cb-brand-name">{town.name}</b>
               <small className="cb-brand-sub">La Union · {town.district}</small>
             </span>
           </button>
-          <div className="cb-tabs-slot">
-            <PillTabs<string>
-              variant="ink"
-              label="Municipality sections"
-              value={activeSection}
-              onSelect={scrollToSection}
-              items={pillItems}
-            />
-          </div>
           <div className="cb-actions">
             <MunicipalityDialog
               className="corbel-town-switcher"
@@ -685,38 +716,45 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
         </motion.div>
       </AnimatePresence>
 
+      {/* Sticky section nav: floats above content while scrolling, then settles
+          directly on top of the footer instead of overlapping it. */}
+      <div className="municipality-glass-dock">
+        <LiquidGlassContourNavigation
+          items={glassNavItems}
+          activeId={activeSection}
+          label="Municipality profile sections"
+          accent="#171717"
+          onNavigate={handleGlassNavigate}
+        />
+      </div>
+
       <footer className="profile-footer-bar">
-        <div className="profile-footer-inner">
-          <Link href="/#municipalities" className="footer-back-link">
-            ← Return to Provincial Overview
+        <div className="profile-footer-inner cbf">
+          <div className="cbf-brand">
+            <span className="cbf-mark" aria-hidden="true"><Logo size={15} /></span>
+            <span className="cbf-id">
+              <b>Better La Union</b>
+              <small>Open Civic Portal</small>
+            </span>
+          </div>
+          <nav className="cbf-links" aria-label="Civic portal links">
+            <Link href="/#municipalities">Municipalities</Link>
+            <Link href="/province">Provincial Government</Link>
+            <Link href="/official-directory">Official Directory</Link>
+          </nav>
+          <Link href="/#municipalities" className="footer-back-link cbf-back">
+            ← Provincial Overview
           </Link>
-          <p>Better La Union · Open Civic Portal · Province of La Union, Philippines</p>
         </div>
+        <p className="cbf-copy">
+          Province of La Union, Philippines · © {new Date().getFullYear()} Better La Union. Civic information for residents.
+        </p>
       </footer>
 
           </div>
         </div>
       </div>
 
-      {/* Corbel-style bottom dock: section navigation on mobile. */}
-      <nav className="municipality-bottom-nav" aria-label="Municipality profile sections">
-        {pageNavSections.map((section) => {
-          const SectionIcon = section.icon;
-          const active = activeSection === section.id;
-          return (
-            <a
-              key={section.id}
-              href={`#${section.id}`}
-              className={active ? "active" : undefined}
-              aria-current={active ? "location" : undefined}
-              onClick={() => setActiveSection(section.id)}
-            >
-              <SectionIcon aria-hidden="true" />
-              <span>{section.label}</span>
-            </a>
-          );
-        })}
-      </nav>
     </main>
     </MotionConfig>
   );

@@ -65,7 +65,7 @@ export const CORBEL_STYLE = `
 .cb-noscroll{scrollbar-width:none}.cb-noscroll::-webkit-scrollbar{display:none}
 .cb-mesh{position:fixed;inset:0;z-index:-10;overflow:hidden;pointer-events:none}
 @media(min-width:1024px){.cb-mesh{position:absolute}}
-.cb-mesh i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.95}
+.cb-mesh i{position:absolute;border-radius:50%;opacity:.95}
 .cb-mesh i:nth-child(1){width:62vmax;height:62vmax;left:-18vmax;top:-24vmax;background:radial-gradient(closest-side,var(--cb-mesh-a),transparent);animation:cb-drift-a 26s ease-in-out infinite alternate}
 .cb-mesh i:nth-child(2){width:70vmax;height:70vmax;right:-24vmax;bottom:-30vmax;background:radial-gradient(closest-side,var(--cb-mesh-b),transparent);animation:cb-drift-b 32s ease-in-out infinite alternate}
 .cb-mesh i:nth-child(3){width:46vmax;height:46vmax;right:8vmax;top:-16vmax;background:radial-gradient(closest-side,var(--cb-mesh-c),transparent);animation:cb-drift-c 22s ease-in-out infinite alternate}

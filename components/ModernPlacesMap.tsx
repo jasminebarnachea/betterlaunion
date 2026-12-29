@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
-import type { Map as MapLibreMap, Marker } from "maplibre-gl";
+import type { Map as MapLibreMap } from "maplibre-gl";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Layers01Icon, Location01Icon } from "@hugeicons/core-free-icons";
 import boundaries from "@/data/la-union-municipalities-simplified.json";
@@ -39,24 +39,23 @@ export function ModernPlacesMap({
   lng,
   places,
   municipality,
-  category,
   barangays = [],
 }: {
   lat: number;
   lng: number;
   places: MapPlace[];
   municipality: string;
-  category: string;
+  category?: string;
   barangays?: string[];
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const gridSvgRef = useRef<SVGSVGElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
-  const markersRef = useRef<Marker[]>([]);
-  const placesRef = useRef<MapPlace[]>(places);
   const barangayDataRef = useRef<BarangayCollection | null>(null);
   const selectedFeatureRef = useRef<BarangayFeature | null>(null);
   const pendingSelectionRef = useRef<string | null>(null);
+  const selectBarangayRef = useRef<(name: string) => void>(() => {});
 
   const [barangayStatus, setBarangayStatus] = useState<"loading" | "ready" | "empty">("loading");
   const [barangayNames, setBarangayNames] = useState<string[]>([]);
@@ -64,6 +63,45 @@ export function ModernPlacesMap({
   const [selectedPlace, setSelectedPlace] = useState<string | null>(null);
   const [is3DView, setIs3DView] = useState(true);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [webgl2Ok, setWebgl2Ok] = useState<boolean | null>(null);
+  const [staticData, setStaticData] = useState<BarangayCollection | null>(null);
+
+  // MapLibre GL v6 requires WebGL2. When it is unavailable (older GPUs,
+  // blocklisted drivers, some remote sessions) we render the same boundaries
+  // as a static SVG map instead of a blank canvas.
+  useEffect(() => {
+    try {
+      const probe = document.createElement("canvas");
+      setWebgl2Ok(!!(probe.getContext("webgl2") || probe.getContext("experimental-webgl2")));
+    } catch {
+      setWebgl2Ok(false);
+    }
+  }, []);
+
+  // Fallback data path: the WebGL effect below never runs, so fetch the same
+  // barangay collection for the SVG map and the directory list.
+  useEffect(() => {
+    if (webgl2Ok !== false) return;
+    let dead = false;
+    setBarangayStatus("loading");
+    fetch(`/api/barangay-boundaries?municipality=${encodeURIComponent(municipality)}`, {
+      signal: AbortSignal.timeout(8000),
+    })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: BarangayCollection | null) => {
+        if (dead || !data) return;
+        setStaticData(data);
+        barangayDataRef.current = data;
+        setBarangayNames([...new Set(data.features.map((feature) => feature.properties.name))].sort());
+        setBarangayStatus(data.features.length ? "ready" : "empty");
+      })
+      .catch(() => {
+        if (!dead) setBarangayStatus("empty");
+      });
+    return () => {
+      dead = true;
+    };
+  }, [webgl2Ok, municipality]);
 
   useEffect(() => {
     if (!isExpanded) return;
@@ -91,9 +129,8 @@ export function ModernPlacesMap({
   }, [municipality]);
 
   useEffect(() => {
-    if (!containerRef.current || !boundary) return;
+    if (!containerRef.current || !boundary || webgl2Ok !== true) return;
 
-    markersRef.current.forEach((m) => m.remove());
     mapRef.current?.remove();
     setBarangayStatus("loading");
     setBarangayNames([]);
@@ -114,7 +151,7 @@ export function ModernPlacesMap({
 
     const map = new maplibregl.Map({
       container: containerRef.current,
-      style: createStreetMapStyle(),
+      style: MAP_STYLE_URL,
       center: [lng, lat],
       zoom: 10.5,
       pitch: is3DView ? 42 : 0,
@@ -132,7 +169,14 @@ export function ModernPlacesMap({
     map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "bottom-right");
     map.addControl(new maplibregl.FullscreenControl(), "bottom-right");
 
-    const draw = () => drawMunicipalityMask(map, boundary, svgRef.current, selectedFeatureRef.current, false);
+    const draw = () => {
+      drawMunicipalityMask(map, boundary, svgRef.current, selectedFeatureRef.current, false);
+      const grid = gridSvgRef.current;
+      const canvas = map.getCanvas();
+      if (grid && canvas.clientWidth && canvas.clientHeight) {
+        grid.setAttribute("viewBox", `0 0 ${canvas.clientWidth} ${canvas.clientHeight}`);
+      }
+    };
     const initial: BarangayCollection = { type: "FeatureCollection", features: [] };
     barangayDataRef.current = initial;
 
@@ -159,7 +203,6 @@ export function ModernPlacesMap({
         maxZoom: 12,
         duration: 500,
       });
-      renderMarkers(map, placesRef.current, category, markersRef);
       draw();
       installBarangayLayers(map, barangayDataRef.current || initial, false);
       if (selectedFeatureRef.current) {
@@ -170,18 +213,20 @@ export function ModernPlacesMap({
     map.on("move", draw);
     map.on("resize", draw);
 
+    // Tap/click a barangay polygon to fly to it, same as the directory buttons.
+    map.on("click", "barangay-fills", (event) => {
+      const name = event.features?.[0]?.properties?.name;
+      if (typeof name === "string") selectBarangayRef.current(name);
+    });
+    map.on("mousemove", "barangay-fills", () => { map.getCanvas().style.cursor = "pointer"; });
+    map.on("mouseleave", "barangay-fills", () => { map.getCanvas().style.cursor = ""; });
+    draw();
+
     return () => {
-      markersRef.current.forEach((m) => m.remove());
       map.remove();
       mapRef.current = null;
     };
-  }, [boundary, lat, lng, municipality, is3DView]);
-
-  useEffect(() => {
-    placesRef.current = places;
-    const map = mapRef.current;
-    if (map?.loaded()) renderMarkers(map, places, category, markersRef);
-  }, [places, category]);
+  }, [boundary, lat, lng, municipality, is3DView, webgl2Ok]);
 
   const toggle3DMode = () => {
     const map = mapRef.current;
@@ -197,6 +242,8 @@ export function ModernPlacesMap({
 
   const selectBarangay = (name: string) => {
     setSelectedBarangay(name);
+    // SVG fallback highlights by name; there is no camera to move.
+    if (webgl2Ok === false) return;
     const map = mapRef.current;
     const data = barangayDataRef.current;
     if (!map || !boundary) {
@@ -215,14 +262,17 @@ export function ModernPlacesMap({
 
   const focusPlace = (place: MapPlace) => {
     setSelectedPlace(place.id);
-    markersRef.current.forEach((marker) => {
-      marker.getElement().classList.toggle("active", marker.getElement().dataset.placeId === place.id);
-    });
     if (typeof place.lat !== "number" || typeof place.lng !== "number") return;
+    // Zoom to the barangay that contains the destination.
+    const brgy = findContainingBarangay(barangayDataRef.current, place.lng, place.lat);
+    if (brgy) {
+      selectBarangay(brgy);
+      return;
+    }
     mapRef.current?.flyTo({ center: [place.lng, place.lat], zoom: 15, pitch: is3DView ? 42 : 0, duration: 700 });
-    const marker = markersRef.current.find((item) => item.getElement().dataset.placeId === place.id);
-    if (marker && !marker.getPopup()?.isOpen()) marker.togglePopup();
   };
+
+  selectBarangayRef.current = selectBarangay;
 
   const allBarangays = [...new Set([...barangays, ...barangayNames])].sort((a, b) => a.localeCompare(b));
 
@@ -285,7 +335,34 @@ export function ModernPlacesMap({
 
         <div className="modern-map-shell light-municipal-map">
           <div ref={containerRef} className="modern-map-canvas" />
-          <svg ref={svgRef} className="municipality-svg" aria-hidden="true" />
+          {/* From Uiverse.io by Gautammsharma - https://uiverse.io/Gautammsharma/perfect-insect-42
+              MIT License, Copyright (c) Gautammsharma (Gautam Sharma) */}
+          <svg ref={gridSvgRef} className="map-grid-backdrop" aria-hidden="true">
+            <defs>
+              <pattern id="map-grid-lines" width="20" height="30" patternUnits="userSpaceOnUse">
+                <path d="M0.5 0V30M0 0.5H20" fill="none" stroke="#e2e8f0" strokeWidth="1" />
+              </pattern>
+              <radialGradient id="map-grid-fade" cx="0.5" cy="0" r="0.75" gradientUnits="objectBoundingBox">
+                <stop offset="0.6" stopColor="#ffffff" stopOpacity="1" />
+                <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+              </radialGradient>
+              <mask id="map-grid-mask" maskUnits="objectBoundingBox" x="0" y="0" width="1" height="1">
+                <rect x="0" y="0" width="1" height="1" fill="url(#map-grid-fade)" />
+              </mask>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#map-grid-lines)" mask="url(#map-grid-mask)" />
+          </svg>
+          {webgl2Ok === false ? (
+            <StaticBarangayMap
+              boundary={boundary}
+              data={staticData}
+              selectedName={selectedBarangay}
+              onSelectBarangay={selectBarangay}
+              onDeselect={() => setSelectedBarangay(null)}
+            />
+          ) : (
+            <svg ref={svgRef} className="municipality-svg" aria-hidden="true" />
+          )}
           {!boundary && <div className="boundary-loading error">Municipality polygon was not found.</div>}
         </div>
 
@@ -296,7 +373,7 @@ export function ModernPlacesMap({
             <p>{places.length} mapped destinations</p>
           </header>
           <div className="municipality-tourist-list">
-            {places.length ? places.map((place, index) => (
+            {places.length ? places.map((place) => (
               <button
                 type="button"
                 className={selectedPlace === place.id ? "active" : ""}
@@ -304,7 +381,6 @@ export function ModernPlacesMap({
                 onClick={() => focusPlace(place)}
                 key={place.id}
               >
-                <b>{String(index + 1).padStart(2, "0")}</b>
                 <span><strong>{place.name}</strong><small>{place.address}</small></span>
                 <HugeiconsIcon icon={Location01Icon} />
               </button>
@@ -313,6 +389,234 @@ export function ModernPlacesMap({
         </aside>
       </div>
     </div>
+  );
+}
+
+const STATIC_W = 920;
+const STATIC_H = 600;
+const STATIC_FULL_VIEW = { x: 0, y: 0, w: STATIC_W, h: STATIC_H };
+
+// WebGL-free fallback: draws the same COD-AB barangay boundaries, names and
+// destination dots as plain SVG for browsers without WebGL2.
+function StaticBarangayMap({
+  boundary,
+  data,
+  selectedName,
+  onSelectBarangay,
+  onDeselect,
+}: {
+  boundary: BoundaryFeature | null;
+  data: BarangayCollection | null;
+  selectedName: string | null;
+  onSelectBarangay: (name: string) => void;
+  onDeselect: () => void;
+}) {
+  const projection = useMemo(() => {
+    if (!boundary) return null;
+    const coords: number[][] = [];
+    collectCoordinates(boundary.geometry.coordinates, coords);
+    data?.features.forEach((feature) => {
+      if (feature.properties.kind === "barangay" && isPolygon(feature)) {
+        collectCoordinates(feature.geometry.coordinates, coords);
+      }
+    });
+    if (!coords.length) return null;
+    let minLng = Infinity, maxLng = -Infinity, minLat = Infinity, maxLat = -Infinity;
+    coords.forEach(([lng, lat]) => {
+      if (lng < minLng) minLng = lng;
+      if (lng > maxLng) maxLng = lng;
+      if (lat < minLat) minLat = lat;
+      if (lat > maxLat) maxLat = lat;
+    });
+    const pad = 48;
+    const spanLng = Math.max(maxLng - minLng, 1e-6);
+    const spanLat = Math.max(maxLat - minLat, 1e-6);
+    const scale = Math.min((STATIC_W - pad * 2) / spanLng, (STATIC_H - pad * 2) / spanLat);
+    const offX = (STATIC_W - spanLng * scale) / 2;
+    const offY = (STATIC_H - spanLat * scale) / 2;
+    const project = (coord: number[]): [number, number] => [
+      offX + (coord[0] - minLng) * scale,
+      STATIC_H - offY - (coord[1] - minLat) * scale,
+    ];
+    return { project };
+  }, [boundary, data]);
+
+  // Animated viewBox: zooms into the selected barangay, eases back to the full
+  // municipality when the selection clears.
+  const [view, setView] = useState(STATIC_FULL_VIEW);
+  const viewRef = useRef(STATIC_FULL_VIEW);
+  const viewAnim = useRef(0);
+
+  useEffect(() => {
+    window.cancelAnimationFrame(viewAnim.current);
+    let target = STATIC_FULL_VIEW;
+    if (projection && selectedName && data) {
+      const feature = data.features.find(
+        (item) =>
+          item.properties.kind === "barangay" &&
+          isPolygon(item) &&
+          normalizeBarangay(item.properties.name) === normalizeBarangay(selectedName)
+      );
+      if (feature) {
+        const coords: number[][] = [];
+        collectCoordinates(feature.geometry.coordinates, coords);
+        if (coords.length) {
+          const pts = coords.map((coord) => projection.project(coord as number[]));
+          const xs = pts.map((p) => p[0]);
+          const ys = pts.map((p) => p[1]);
+          const pad = 36;
+          const aspect = STATIC_W / STATIC_H;
+          let w = Math.max(...xs) - Math.min(...xs) + pad * 2;
+          let h = Math.max(...ys) - Math.min(...ys) + pad * 2;
+          if (w / h > aspect) h = w / aspect;
+          else w = h * aspect;
+          const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+          const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+          let x = cx - w / 2;
+          let y = cy - h / 2;
+          if (x < 0) x = 0;
+          if (y < 0) y = 0;
+          if (x + w > STATIC_W) x = STATIC_W - w;
+          if (y + h > STATIC_H) y = STATIC_H - h;
+          if (w > STATIC_W) { w = STATIC_W; x = 0; }
+          if (h > STATIC_H) { h = STATIC_H; y = 0; }
+          target = { x, y, w, h };
+        }
+      }
+    }
+    const start = { ...viewRef.current };
+    const t0 = performance.now();
+    const dur = 420;
+    const step = (t: number) => {
+      const k = Math.min(1, (t - t0) / dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      const next = {
+        x: start.x + (target.x - start.x) * e,
+        y: start.y + (target.y - start.y) * e,
+        w: start.w + (target.w - start.w) * e,
+        h: start.h + (target.h - start.h) * e,
+      };
+      viewRef.current = next;
+      setView(next);
+      if (k < 1) viewAnim.current = requestAnimationFrame(step);
+    };
+    viewAnim.current = requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(viewAnim.current);
+  }, [selectedName, data, projection]);
+
+  if (!boundary || !projection) {
+    return <div className="boundary-loading">Municipality polygon was not found.</div>;
+  }
+  const { project } = projection;
+
+  const toPath = (geometry: { coordinates: unknown }) =>
+    extractRings(geometry.coordinates)
+      .map(
+        (ring) =>
+          ring
+            .map((coord, index) => {
+              const [x, y] = project(coord as number[]);
+              return `${index ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`;
+            })
+            .join(" ") + " Z"
+      )
+      .join(" ");
+
+  const barangayFeatures = (data?.features || []).filter(
+    (feature) => feature.properties.kind === "barangay" && isPolygon(feature)
+  );
+  const isSelected = (name: string) =>
+    !!selectedName && normalizeBarangay(name) === normalizeBarangay(selectedName);
+  // Paint the selected polygon last so its highlight is never covered.
+  const ordered = [...barangayFeatures].sort(
+    (a, b) => Number(isSelected(a.properties.name)) - Number(isSelected(b.properties.name))
+  );
+
+  // Keep labels the same on-screen size at any zoom level.
+  const labelSize = 9 * (view.w / STATIC_W);
+
+  const zoomView = (factor: number) => {
+    const v = viewRef.current;
+    const cx = v.x + v.w / 2;
+    const cy = v.y + v.h / 2;
+    let w = v.w * factor;
+    let h = v.h * factor;
+    const minW = 60;
+    if (w < minW) {
+      const s = minW / w;
+      w = minW;
+      h *= s;
+    }
+    if (w > STATIC_W || h > STATIC_H) {
+      const s = Math.min(STATIC_W / w, STATIC_H / h, 1);
+      w *= s;
+      h *= s;
+    }
+    const x = Math.min(Math.max(cx - w / 2, 0), STATIC_W - w);
+    const y = Math.min(Math.max(cy - h / 2, 0), STATIC_H - h);
+    const next = { x, y, w, h };
+    viewRef.current = next;
+    setView(next);
+  };
+
+  return (
+    <>
+    <svg
+      className="static-barangay-map"
+      viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
+      role="img"
+      aria-label="Municipality barangay map"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onDeselect();
+      }}
+    >
+      {ordered.map((feature, index) => {
+        const selected = isSelected(feature.properties.name);
+        const ring = extractRings(feature.geometry.coordinates)[0] || [];
+        const [lx, ly] = ring.length
+          ? project([
+              ring.reduce((sum, coord) => sum + (coord as number[])[0], 0) / ring.length,
+              ring.reduce((sum, coord) => sum + (coord as number[])[1], 0) / ring.length,
+            ])
+          : [0, 0];
+        return (
+          <g
+            key={`${feature.properties.name}-${index}`}
+            className="static-brgy"
+            onClick={() => (selected ? onDeselect() : onSelectBarangay(feature.properties.name))}
+          >
+            <path
+              d={toPath(feature.geometry)}
+              className={`static-brgy-fill${selected ? " is-selected" : ""}`}
+              vectorEffect="non-scaling-stroke"
+            />
+            <text
+              x={lx}
+              y={ly}
+              className="static-brgy-label"
+              textAnchor="middle"
+              fontSize={labelSize}
+              vectorEffect="non-scaling-stroke"
+            >
+              {feature.properties.name}
+            </text>
+          </g>
+        );
+      })}
+      <path
+        d={toPath(boundary.geometry)}
+        fill="none"
+        stroke="#111"
+        strokeWidth="3"
+        strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+    <div className="static-map-controls">
+      <button type="button" onClick={() => zoomView(0.5)} aria-label="Zoom in">+</button>
+      <button type="button" onClick={() => zoomView(2)} aria-label="Zoom out">−</button>
+    </div>
+    </>
   );
 }
 
@@ -374,9 +678,29 @@ function installBarangayLayers(map: MapLibreMap, data: BarangayCollection, darkM
     filter: ["==", ["get", "kind"], "barangay"],
     paint: {
       "line-color": lineColor,
-      "line-width": darkMode ? 1.8 : 1.5,
-      "line-opacity": darkMode ? 0.9 : 0.6,
+      "line-width": darkMode ? 1.8 : 1.6,
+      "line-opacity": darkMode ? 0.9 : 0.75,
       "line-dasharray": [2, 2],
+    },
+  });
+
+  map.addLayer({
+    id: "barangay-labels",
+    type: "symbol",
+    source: "barangays",
+    filter: ["==", ["get", "kind"], "barangay"],
+    minzoom: 10.8,
+    layout: {
+      "text-field": ["get", "name"],
+      "text-font": ["Noto Sans Regular"],
+      "text-size": 10.5,
+      "text-allow-overlap": false,
+      "text-optional": true,
+    },
+    paint: {
+      "text-color": darkMode ? "#d4d4d4" : "#3f3f46",
+      "text-halo-color": labelHalo,
+      "text-halo-width": 1.6,
     },
   });
 
@@ -460,33 +784,6 @@ function focusBarangay(
   });
 }
 
-function renderMarkers(
-  map: MapLibreMap,
-  places: MapPlace[],
-  category: string,
-  ref: React.MutableRefObject<Marker[]>
-) {
-  ref.current.forEach((m) => m.remove());
-  ref.current = places
-    .filter((p) => typeof p.lat === "number" && typeof p.lng === "number")
-    .map((place, index) => {
-      const el = document.createElement("button");
-      el.className = "elyu-map-marker";
-      el.dataset.placeId = place.id;
-      el.setAttribute("aria-label", `Show ${place.name}`);
-      el.innerHTML = `<span>${index + 1}</span><b>${escapeHtml(place.name)}</b>`;
-      const popup = new maplibregl.Popup({ offset: 18, closeButton: false, maxWidth: "260px" }).setHTML(
-        `<div class="elyu-map-popup"><small>${escapeHtml(category)}</small><strong>${escapeHtml(
-          place.name
-        )}</strong><p>${escapeHtml(place.address)}</p><a href="${place.mapsUrl}" target="_blank" rel="noreferrer">View location →</a></div>`
-      );
-      return new maplibregl.Marker({ element: el, anchor: "bottom" })
-        .setLngLat([place.lng!, place.lat!])
-        .setPopup(popup)
-        .addTo(map);
-    });
-}
-
 function collectCoordinates(value: unknown, result: number[][]) {
   if (!Array.isArray(value)) return;
   if (value.length >= 2 && typeof value[0] === "number" && typeof value[1] === "number") {
@@ -508,31 +805,10 @@ function normalizeBarangay(name: string) {
     .replace(/[^a-z0-9]/g, "");
 }
 
-function createStreetMapStyle(): maplibregl.StyleSpecification {
-  return {
-    version: 8,
-    sources: {
-      openstreetmap: {
-        type: "raster",
-        tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-        tileSize: 256,
-        attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>',
-        maxzoom: 19,
-      },
-    },
-    layers: [
-      { id: "map-background", type: "background", paint: { "background-color": "#ffffff" } },
-      {
-        id: "openstreetmap",
-        type: "raster",
-        source: "openstreetmap",
-        minzoom: 0,
-        maxzoom: 20,
-        paint: { "raster-opacity": 0.95, "raster-fade-duration": 0 },
-      },
-    ],
-  };
-}
+// OpenFreeMap "Positron" — a free vector basemap served as a MapLibre style.
+// Light, minimal and effectively monochrome, so it sits cleanly under the
+// blueprint grid overlay and the barangay linework.
+const MAP_STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
 
 function createDarkMapStyle(): maplibregl.StyleSpecification {
   return {
@@ -622,6 +898,45 @@ function drawMunicipalityMask(
 
 function isPolygon(feature: BarangayFeature) {
   return feature.geometry.type === "Polygon" || feature.geometry.type === "MultiPolygon";
+}
+
+function ringContainsPoint(ring: number[][], lng: number, lat: number) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+function polygonContainsPoint(rings: number[][][], lng: number, lat: number) {
+  if (!rings.length || !ringContainsPoint(rings[0], lng, lat)) return false;
+  return !rings.slice(1).some((hole) => ringContainsPoint(hole, lng, lat));
+}
+
+function geometryContainsPoint(geometry: { coordinates: unknown }, lng: number, lat: number) {
+  const coords = geometry.coordinates;
+  if (!Array.isArray(coords) || !coords.length) return false;
+  const first = coords[0] as unknown[];
+  const isPolygonCoords =
+    Array.isArray(first) && Array.isArray(first[0]) && typeof (first[0] as unknown[])[0] === "number";
+  if (isPolygonCoords) {
+    // Polygon: [exterior ring, ...holes]
+    return polygonContainsPoint(coords as number[][][], lng, lat);
+  }
+  // MultiPolygon: [ [ [ring...], [hole...] ], ... ]
+  return (coords as unknown[][]).some(
+    (poly) => Array.isArray(poly) && polygonContainsPoint(poly as number[][][], lng, lat)
+  );
+}
+
+function findContainingBarangay(data: BarangayCollection | null, lng: number, lat: number) {
+  for (const feature of data?.features || []) {
+    if (feature.properties.kind !== "barangay" || !isPolygon(feature)) continue;
+    if (geometryContainsPoint(feature.geometry, lng, lat)) return feature.properties.name;
+  }
+  return null;
 }
 
 function extractRings(value: unknown): number[][][] {

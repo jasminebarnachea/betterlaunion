@@ -1,25 +1,38 @@
+import {readFileSync} from "node:fs";
+import path from "node:path";
 import {NextResponse} from "next/server";
 
-type GeoRiskFeature={type:"Feature";properties:{brgy_name?:string;city_name?:string;prov_name?:string;psgc_10d?:string};geometry:{type:"Polygon"|"MultiPolygon";coordinates:unknown}};
-const SERVICE="https://ulap-nga.georisk.gov.ph/arcgis/rest/services/PSA/BarangayPopMF/MapServer/0/query";
+type GeoRiskFeature={type:"Feature";properties:{name:string;kind:"barangay";municipality:string;psgc?:string};geometry:{type:"Polygon"|"MultiPolygon";coordinates:unknown}};
+type Collection={type:"FeatureCollection";features:GeoRiskFeature[]};
+
+// COD-AB (OCHA HDX / NAMRIA-PSA) barangay boundaries for La Union, extracted once
+// into data/la-union-barangays.geojson. The previous GeoRisk upstream now requires
+// an access token, so boundaries are served from this bundled snapshot instead.
+let cache:Collection|null=null;
+function loadCollection():Collection{
+ if(cache)return cache;
+ const file=path.join(process.cwd(),"data","la-union-barangays.geojson");
+ const raw=JSON.parse(readFileSync(file,"utf8")) as {features:{properties:{name:string;municipality:string;psgc?:string};geometry:GeoRiskFeature["geometry"]}[]};
+ cache={type:"FeatureCollection",features:raw.features.map(feature=>({
+  type:"Feature" as const,
+  properties:{name:feature.properties.name,kind:"barangay" as const,municipality:feature.properties.municipality,psgc:feature.properties.psgc},
+  geometry:feature.geometry,
+ }))};
+ return cache;
+}
+
+const normalize=(value:string)=>value
+ .toLowerCase()
+ .replace(/\(capital\)/g,"")
+ .replace(/^city of /,"")
+ .replace(/ city$/,"")
+ .replace(/[^a-z0-9]+/g," ")
+ .trim();
 
 export async function GET(request:Request){
  const municipality=new URL(request.url).searchParams.get("municipality")?.trim();
  if(!municipality)return NextResponse.json({error:"Municipality is required"},{status:400});
- const serviceMunicipality=/san fernando/i.test(municipality)?"City of San Fernando":municipality;
- const url=new URL(SERVICE);
- url.searchParams.set("where",`prov_name='La Union' AND city_name='${serviceMunicipality.replaceAll("'","''")}'`);
- url.searchParams.set("outFields","brgy_name,city_name,prov_name,psgc_10d");
- url.searchParams.set("returnGeometry","true");
- url.searchParams.set("outSR","4326");
- url.searchParams.set("f","geojson");
- try{
-  const response=await fetch(url,{headers:{Accept:"application/geo+json, application/json"},next:{revalidate:604800},signal:AbortSignal.timeout(4500)});
-  if(!response.ok)throw new Error(`GeoRisk request failed: ${response.status}`);
-  const collection=await response.json() as {features?:GeoRiskFeature[]};
-  const features=(collection.features||[]).filter(feature=>feature.properties.brgy_name&&(feature.geometry.type==="Polygon"||feature.geometry.type==="MultiPolygon")).map(feature=>({type:"Feature" as const,properties:{name:feature.properties.brgy_name!,kind:"barangay" as const,psgc:feature.properties.psgc_10d,source:"GeoRisk Philippines / PSA"},geometry:feature.geometry}));
-  return NextResponse.json({type:"FeatureCollection",features},{headers:{"Cache-Control":"public, max-age=86400, stale-while-revalidate=604800"}});
- }catch(error){
-  return NextResponse.json({type:"FeatureCollection",features:[],error:error instanceof Error?error.message:"Barangay boundaries unavailable"},{headers:{"Cache-Control":"public, s-maxage=300, stale-while-revalidate=3600"}});
- }
+ const target=normalize(municipality);
+ const features=loadCollection().features.filter(feature=>normalize(feature.properties.municipality)===target);
+ return NextResponse.json({type:"FeatureCollection",features},{headers:{"Cache-Control":"public, max-age=86400, stale-while-revalidate=604800"}});
 }

@@ -329,7 +329,7 @@ a {
 .municipality-profile-app .barangay-directory-card-clean .barangay-clean-item.active .barangay-button-icon{color:#111}
 .municipality-profile-app .municipality-tourist-directory{display:flex;flex-direction:column}
 .municipality-profile-app .municipality-tourist-list{display:flex;min-height:0;padding:10px;flex:1;flex-direction:column;gap:3px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#bbb transparent}
-.municipality-profile-app .municipality-tourist-list>button{display:grid;width:100%;grid-template-columns:25px minmax(0,1fr) 15px;gap:8px;align-items:start;padding:12px 9px;border:0;border-radius:9px;background:transparent;color:#666;text-align:left;cursor:pointer}
+.municipality-profile-app .municipality-tourist-list>button{display:grid;width:100%;grid-template-columns:minmax(0,1fr) 15px;gap:8px;align-items:start;padding:12px 9px;border:0;border-radius:9px;background:transparent;color:#666;text-align:left;cursor:pointer}
 .municipality-profile-app .municipality-tourist-list>button:hover{background:#e7e7e3;color:#111}
 .municipality-profile-app .municipality-tourist-list>button>b{color:#999;font:700 8px var(--font-mono)}
 .municipality-profile-app .municipality-tourist-list>button>span{display:grid;min-width:0;gap:4px}
@@ -1356,7 +1356,7 @@ a {
   .municipality-profile-app .municipality-tourist-directory{width:240px}
 }
 @media(max-width:600px){
-  .municipality-profile-app .municipality-map-directory-layout{display:grid;height:auto;grid-template-areas:"map" "barangays" "tourism";grid-template-rows:420px 300px 300px;overflow:visible}
+  .municipality-profile-app .municipality-map-directory-layout{display:grid;height:auto;grid-template-columns:1fr;grid-template-areas:"map" "barangays" "tourism";grid-template-rows:420px 300px 300px;overflow:visible}
   .municipality-profile-app .municipality-map-directory-layout>.modern-map-shell,
   .municipality-profile-app .municipality-map-directory-layout>.light-municipal-map{position:relative;grid-area:map}
   .municipality-profile-app .barangay-directory-card-clean,
@@ -2138,6 +2138,17 @@ a {
   .municipality-profile-app .profile-emergency-strip{margin-bottom:18px}
 }
 
+/* Section nav: sticky within the content column, so it floats above the
+   scrollport while scrolling and comes to rest flush on the footer. */
+.municipality-profile-app .municipality-glass-dock{
+  position:sticky;
+  z-index:140;
+  bottom:max(10px,env(safe-area-inset-bottom));
+  width:min(720px,100%);
+  max-width:100%;
+  margin:0 auto 12px;
+}
+
 /* Corbel app-shell treatment for the municipality profile. */
 @media(min-width:1024px){
   .municipality-profile-app.municipality-bottom-nav-page{padding-bottom:0}
@@ -2166,3 +2177,113 @@ a {
   font-size:13.5px;
 }
 .cb .corbel-town-switcher .muni-dialog-trigger:hover{background:var(--cb-glass-3)}
+
+/* Citizen's Charter surfaces — monochrome restyle matching the Programs section.
+   Replaces the civic-red accent (#b5122b / rgba(181,18,43,*)) with neutral ink. */
+.citizen-charter-section .how-step-icon{color:#171717}
+.citizen-charter-section .how-step-benefits li>div{background:#e4e4e0}
+.citizen-charter-section .how-step-benefits li>div>div{background:#171717}
+.how-it-works-heading>span,
+.official-charter-document>header>span,
+.official-lgu-document>article>header span,
+.official-lgu-table>header span,
+.frontline-charter-box>summary span,
+.frontline-charter-content ol li>b,
+.frontline-charter-note,
+.frontline-charter-content>a,
+.official-charter-requirements b,
+.charter-step-card>small,
+.charter-step-icon,
+.services-feature-grid .service-card-icon-slot,
+.office-charter-record[open]>summary,
+.office-charter-body h5,
+.charter-note,
+.department-charter-intro small{color:#171717}
+.how-it-works-charter .official-charter-html table:hover{border-color:#bbb;box-shadow:0 14px 30px rgba(17,17,17,.07)}
+.how-it-works-charter .official-charter-html table:has(th) tbody tr:not(:first-child)>td:first-child::before{background:#171717;box-shadow:0 0 0 4px rgba(0,0,0,.08)}
+.charter-step-card:hover,
+.services-feature-grid .service-feature-card:hover{border-color:#999}
+.municipal-charter-partial{background:#f5f5f2;color:#555}
+
+/* Blueprint grid overlay above the basemap canvas (Uiverse pattern). */
+.municipality-profile-app .light-municipal-map .map-grid-backdrop{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.municipality-profile-app .light-municipal-map .municipality-svg{z-index:3}
+.municipality-profile-app .light-municipal-map .elyu-map-marker{z-index:5}
+.municipality-profile-app .light-municipal-map .maplibregl-popup{z-index:6}
+.municipality-profile-app .light-municipal-map .maplibregl-ctrl-container{z-index:4}
+/* Destination markers render as plain dots; the popup carries the details. */
+.municipality-profile-app .light-municipal-map .elyu-map-marker{
+  display:block;
+  width:16px;
+  height:16px;
+  padding:0;
+  border:2px solid #fff;
+  border-radius:50%;
+  background:#111;
+  box-shadow:0 4px 12px rgba(0,0,0,.35);
+  cursor:pointer;
+}
+.municipality-profile-app .light-municipal-map .elyu-map-marker:hover{transform:scale(1.12)}
+.municipality-profile-app .light-municipal-map .elyu-map-marker.active{
+  border-color:#111;
+  background:#fff;
+  color:#111;
+  transform:scale(1.15);
+}
+
+/* Official municipality seal in the Corbel top bar (sourced from launion.gov.ph). */
+.cb .cb-brand-mark.cb-brand-mark-seal{padding:0;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px #e4e4e0}
+.cb .cb-brand-mark.cb-brand-mark-seal img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* Professional civic footer for the municipality profile. */
+.municipality-profile-app .profile-footer-bar{background:#101010;border-top:1px solid #2b2b2b;padding:26px 28px 16px}
+.municipality-profile-app .profile-footer-inner.cbf{max-width:1180px;margin:0 auto;padding:0;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.cbf-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.cbf-mark{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:#f5f5f2;color:#111}
+.cbf-id{display:grid;line-height:1.25;min-width:0}
+.cbf-id b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:700;letter-spacing:-.01em;color:#fff}
+.cbf-id small{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8f8f8f}
+.cbf-links{display:flex;align-items:center;gap:4px 20px;flex-wrap:wrap;margin-left:auto}
+.cbf-links a{color:#a8a8a8;font-size:12px;font-weight:600;text-decoration:none;transition:color .15s ease}
+.cbf-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.cbf-back{
+  display:inline-flex;align-items:center;
+  padding:8px 15px;border:1px solid #3d3d3d;border-radius:999px;
+  color:#fff!important;font-size:12px;font-weight:700;text-decoration:none!important;
+  transition:border-color .15s ease,background .15s ease;
+}
+.cbf-back:hover{border-color:#fff;background:rgba(255,255,255,.06);text-decoration:none!important}
+.cbf-copy{max-width:1180px;margin:18px auto 0;padding-top:14px;border-top:1px solid #232323;font-size:10px;letter-spacing:.05em;color:#6e6e6e}
+@media(max-width:700px){
+  .municipality-profile-app .profile-footer-bar{padding:22px 18px 14px}
+  .cbf-links{margin-left:0;width:100%}
+  .cbf-back{margin-left:auto}
+}
+
+/* SVG fallback map for browsers without WebGL2 (same data, no canvas). */
+.static-barangay-map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.static-brgy{cursor:pointer}
+.static-brgy-fill{fill:#111;fill-opacity:.045;stroke:#777;stroke-width:1.4;stroke-dasharray:5 4;transition:fill-opacity .15s ease,stroke .15s ease}
+.static-brgy:hover .static-brgy-fill{stroke:#111;fill-opacity:.1}
+.static-brgy-fill.is-selected{fill:#111;fill-opacity:.16;stroke:#111;stroke-width:2.6;stroke-dasharray:none}
+.static-brgy-label{font-family:var(--font-mono,monospace);font-weight:600;fill:#555;paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none;user-select:none}
+.static-place{cursor:pointer}
+.static-place circle{fill:#111;stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
+.static-place:hover circle{fill:#333}
+
+/* Trim the empty band below the footer on the municipality profile. */
+.municipality-profile-app .cb-pane-scroll{padding-bottom:32px}
+
+/* +/- zoom controls for the SVG fallback map. Centered bottom: the floating
+   barangay (left) and tourist (right) panels overlap the map's edges. */
+.static-map-controls{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:6;display:flex;gap:6px}
+.static-map-controls button{display:grid;place-items:center;width:34px;height:34px;border:1px solid #d4d4d0;border-radius:9px;background:rgba(255,255,255,.94);color:#111;font:700 16px/1 var(--font-mono,monospace);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:background .15s ease}
+.static-map-controls button:hover{background:#fff}
+.static-map-controls button:active{transform:scale(.94)}
