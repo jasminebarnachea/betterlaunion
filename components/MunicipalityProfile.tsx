@@ -504,7 +504,7 @@ export function MunicipalityProfile({ slug }: { slug: string }) {
         {/* Scrollable content pane (internal scroll on desktop, page scroll on mobile). */}
         <div ref={scrollRef} className="cb-pane-scroll cb-scroll">
           <div className="cb-content">
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence mode="popLayout" initial={false}>
         <motion.div
           key={activeSection}
           initial={{ opacity: 0, y: 12 }}

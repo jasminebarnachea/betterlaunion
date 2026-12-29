@@ -2393,3 +2393,26 @@ a {
 .charter-how-disclosure[open]{padding-bottom:18px}
 .charter-how-disclosure .how-it-works-heading{padding:0 18px}
 @media(max-width:640px){.charter-how-disclosure>summary>small{display:none}}
+
+/* Source citations show just the website domain. */
+.charter-source-link{display:inline-flex;align-items:center;gap:6px;color:var(--cb-muted,#737373);font:600 10px/1.5 var(--font-mono,monospace);letter-spacing:.04em;text-decoration:none;transition:color .15s ease}
+.charter-source-link:hover{color:var(--cb-text,#171717);text-decoration:underline;text-underline-offset:3px}
+.charter-source-link svg{width:12px;height:12px;flex:none}
+.charter-source-link svg:last-child{width:10px;height:10px;opacity:.6}
+
+/* Charter browser: full-height service list — the pane scrolls naturally
+   through all services instead of a cut-off inner scrollbox, with the
+   source footer pinned to the bottom of the column. */
+.official-charter-sidebar{position:static;max-height:none;overflow:visible;display:flex;flex-direction:column;align-self:stretch}
+.official-charter-sidebar nav{flex:none;min-height:0;overflow:auto;padding-right:4px}
+@media(max-width:900px){
+  .official-charter-sidebar{align-self:start}
+  .official-charter-sidebar nav{flex:none;max-height:52vh}
+}
+.official-charter-document{display:flex;flex-direction:column}
+.official-charter-document>footer{margin-top:22px}
+
+/* Show the full client action and agency text on charter step cards —
+   no line clamping. */
+.charter-step-card>p{display:block;min-height:0;overflow:visible;-webkit-line-clamp:unset}
+.charter-step-card>h4{min-height:0}

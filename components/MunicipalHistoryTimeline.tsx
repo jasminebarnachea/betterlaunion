@@ -217,10 +217,6 @@ export function MunicipalHistoryTimeline({
   today: string;
 }) {
   const milestones = useMemo(() => buildMilestones(name, history, today), [name, history, today]);
-  // Long profiles can't fit inside one card without dwarfing the stage, so
-  // the card carries a sentence-bounded summary and the complete text is
-  // shown in full underneath the timeline.
-  const showFullToday = today.trim().length > 400;
 
   const events = useMemo<TimelineEvent[]>(
     () =>
@@ -262,12 +258,6 @@ export function MunicipalHistoryTimeline({
         aria-label={`${name} heritage timeline`}
         labels={{ label: "Heritage timeline", hint: "Drag or use the arrow keys to move through the years." }}
       />
-      {showFullToday && (
-        <div className="mht-present">
-          <span className="mht-present-label">{name} today</span>
-          <p className="mht-present-text">{today}</p>
-        </div>
-      )}
     </div>
   );
 }

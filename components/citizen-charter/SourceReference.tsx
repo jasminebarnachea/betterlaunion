@@ -1,5 +1,5 @@
 import React from "react";
-import { ShieldCheck, AlertCircle, FileText, Calendar } from "lucide-react";
+import { ShieldCheck, AlertCircle, ArrowUpRight } from "lucide-react";
 
 export interface SourceReferenceProps {
   source: string;
@@ -14,7 +14,7 @@ export interface SourceReferenceProps {
 
 export function SourceReference({
   source,
-  sourceUrl: _sourceUrl,
+  sourceUrl,
   documentTitle,
   dateRetrieved,
   isUnavailable = false,
@@ -62,38 +62,27 @@ export function SourceReference({
     );
   }
 
+  const domain = (() => {
+    try {
+      return new URL(sourceUrl).hostname.replace(/^www\./, "");
+    } catch {
+      return sourceUrl.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+    }
+  })();
+
   return (
-    <div
-      className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-muted/30 p-3.5 text-xs text-muted-foreground ${className}`}
-    >
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px]">
-        <div className="flex items-center gap-1.5">
-          <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-          <span>
-            <strong>Source:</strong> <span className="text-foreground">{source}</span>
-          </span>
-        </div>
-
-        {documentTitle && (
-          <div className="flex items-center gap-1.5">
-            <FileText className="h-3.5 w-3.5 text-primary shrink-0" />
-            <span>
-              <strong>Original Document:</strong>{" "}
-              <span className="text-foreground font-semibold">{documentTitle}</span>
-            </span>
-          </div>
-        )}
-
-        {dateRetrieved && (
-          <div className="flex items-center gap-1.5">
-            <Calendar className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-            <span>
-              <strong>Date Retrieved:</strong> <span className="text-foreground">{dateRetrieved}</span>
-            </span>
-          </div>
-        )}
-      </div>
-
+    <div className={className}>
+      <a
+        href={sourceUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="charter-source-link"
+        title={documentTitle || source}
+      >
+        <ShieldCheck aria-hidden="true" />
+        {domain}
+        <ArrowUpRight aria-hidden="true" />
+      </a>
     </div>
   );
 }

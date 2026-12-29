@@ -47,7 +47,32 @@ function officeFrom(content: string) {
   return clean(value || "Not stated");
 }
 
-function serviceHeading(text: string, metadataIndex: number) {
+// Document titles that name an office, bureau, or the handbook itself rather
+// than a single service — never usable as a service name.
+const genericDocTitle = /citizen|charter|handbook|collection|volume|service[\s-]?pages?|\bpages?\b|office|department|bureau|division|council|facility|secretariat/i;
+
+function serviceHeading(
+  text: string,
+  metadataIndex: number,
+  prevMarkerIndex: number,
+  docMarkers: { index: number; title: string }[]
+) {
+  // Some LGUs publish one document per service (Burgos). The official document
+  // title between the previous service marker and this one is the authoritative
+  // service name — prefer it over guessing from surrounding text.
+  const doc = [...docMarkers]
+    .reverse()
+    .find(
+      (marker) =>
+        marker.index < metadataIndex &&
+        marker.index > prevMarkerIndex &&
+        marker.title &&
+        !genericDocTitle.test(marker.title)
+    );
+  if (doc) {
+    return { start: doc.index, name: doc.title };
+  }
+
   // Some handbooks place several paragraphs of explanatory text between the
   // service heading and its metadata table (Bacnotan is a notable example).
   const windowStart = Math.max(0, metadataIndex - 12000);
@@ -61,17 +86,77 @@ function serviceHeading(text: string, metadataIndex: number) {
   // checklist item for the next service title. A real service heading occurs
   // before its Office/Division metadata and normally uses a numbered or office
   // service code. Reject the vocabulary used by client steps and requirements.
-  const headingPattern = /^(?:(?:\d+(?:\.\d+)*|[A-Za-z][A-Za-z-]*\d+)[.:]|[a-z][.)])\s+\S/i;
+  const headingPattern = /^(?:(?:(?:\d+(?:\.\d+)*|[A-Za-z][A-Za-z-]*\d+)[.:]|[a-z][.)])\s+\S)/;
+  // ALL-CAPS titles must be genuinely uppercase — testing this alternative
+  // case-insensitively made every prose line a "heading" and produced
+  // mid-sentence service names (Bacnotan).
+  const capsHeadingPattern = /^[A-Z0-9][A-Z0-9 ,/&'’()\-–—]{8,}$/;
+  // All-caps office/group headers ("OFFICE OF THE MUNICIPAL MAYOR",
+  // "TOURISM, CULTURE AND ARTS OFFICE") look like titles to the caps pattern
+  // but name a department, not a service. Reject them unless the line also
+  // carries service vocabulary (ISSUANCE, REQUEST, ...).
+  const officeHeadingLine = (value: string) => {
+    if (!capsHeadingPattern.test(value)) return false;
+    const hasOrgWord = /\b(?:OFFICE|DEPARTMENT|BUREAU|COUNCIL|DIVISION|SECRETARIAT|COMMITTEE|COMMISSION|BOARD|TASK\s+FORCE|PESO|HRMO|BPLO|MSWDO|MDRRMO|MENRO|RHU|MAO|MHO|MBO|BLGO|LGU)\b/.test(value);
+    const hasServiceWord = /\b(?:ISSUANCE|APPLICATION|REQUEST|PROVISION|REGISTRATION|CERTIFICATION|PERMIT|CLEARANCE|ASSISTANCE|RENTAL|ACCREDITATION|REVIEW|COLLECTION|PAYMENT|PROCESSING|PREPARATION|TECHNICAL|GARBAGE|INTERVENTION|TRAINING|PURCHASE|ACCOMMODATION|GRANTING|FILING|RETIRING|CONDUCT|INSPECTION|CONSULTATION|IMPLEMENTATION|COORDINATION|MAINTENANCE|EVALUATION|MONITORING|SUPPORT|ENDORSEMENT|IDENTIFICATION|DISTRIBUTION|CERTIFICATE|ATTESTATION|TRANSLATION|LEGALIZATION|APPRAISAL|VERIFICATION|VALIDATION|RENEWAL|SEPARATION|EMERGENCY|RELIEF|SCHOLARSHIP|LOAN|INSURANCE|RECEIPT|VOUCHER|INVOICE|REPORT|STATEMENT|AFFIDAVIT|PETITION|MOTION|RESOLUTION|ORDINANCE)\b/.test(value);
+    return hasOrgWord && !hasServiceWord;
+  };
+  // Table-header lines ("CLIENT STEPS", "CHECKLIST OF REQUIREMENTS WHERE TO
+  // SECURE", ...) consist only of these words — never service titles.
+  const headerLine = /^(?:(?:CLIENTS?|AGENC(?:Y|IES)|FEES?|PROCESSING|TIME|PERSON|RESPONSIBLE|CHECKLIST|REQUIREMENTS?|WHERE|TO|SECURE|OFFICE|OR|DIVISION|CLASSIFICATION|TYPE|TRANSACTION|WHO|MAY|AVAIL|NOT|STATED|TOTAL|STEPS?|ACTIONS?|BE|PAID|OF|THE|AND|FOR|IN|ON|AT|BY|IS|ARE|WITH|FROM|AS|AN?|ABOUT|SERVICE|SERVICES|CITIZENS?|CHARTERS?|HANDBOOK|LOCAL|GOVERNMENT|UNIT|MUNICIPAL|BARANGAY|PROVINCE|NATIONAL|G2C|G2G|C2C|C2G)[\s.,:&'’()\/\-–—]*)+$/i;
   // Lettered headings (a., b., c.) are genuine sub-services in several LGU
   // handbooks, so action-word rejection applies only to numbered table rows.
-  const nonTitlePattern = /^(?:\d+(?:\.\d+)*|[A-Za-z][A-Za-z-]*\d+)[.:]\s*(?:submit|pay|present|proceed|receive|receives|secure|claim|accomplish|provide|attach|schedule|enter|get|go\s+to|goes?|choose|chooses|listen|listens|participate|assist|fill\s+out|sign|report|instruct|inform|informs|conduct|release|administer|prepare|verify|check|record|issue|forward|warehouse|death certificate|birth certificate|marriage certificate|original copy|photocopy|xerox copy|copy of|filled[- ]?up|clearance form|official receipt)\b/i;
-  const nonTitleAnyPrefix = /^(?:(?:\d+(?:\.\d+)*|[A-Za-z][A-Za-z-]*\d+)[.:]|[a-z][.)])\s*(?:submit|register|pay|present|receive|receives|enter|get|go\s+to|listen|listens|choose|chooses|assist|fill\s+out|sign|warehouse)\b/i;
-  const titleLine = [...lines]
-    .reverse()
-    .find(({ value }) => headingPattern.test(value) && !nonTitlePattern.test(value) && !nonTitleAnyPrefix.test(value));
+  const nonTitlePattern = /^(?:\d+(?:\.\d+)*|[A-Za-z][A-Za-z-]*\d+)[.:]\s*(?:\d+(?:\.\d+)*[.:]\s*)*(?:submit|pay|present|proceed|receive|receives|received|secure|claim|accomplish|provide|attach|schedule|enter|get|go\s+to|goes?|choose|chooses|listen|listens|participate|assist|fill\s+out|sign|report|instruct|inform|informs|conduct|release|administer|prepare|verify|check|record|issue|forward|warehouse|advise[sd]?|give[sn]?|gave|wait(?:s|ing)?|approach(?:es|ed)?|evaluat(?:e|es|ed|ing)|accept(?:s|ed|ing)?|endors(?:e|es|ed|ing)|refer(?:s|red|ring)?|recommend(?:s|ed|ing)?|attend(?:s|ed|ing)?|bring(?:s|ing)?|brought|undergo(?:es|ing)?|interpret(?:s|ed|ing)?|explain(?:s|ed|ing)?|discuss(?:es|ed|ing)?|notif(?:y|ies|ied|ying)|deliver(?:s|ed|ing)?|transact(?:s|ed|ing)?|encode[sd]?|ask(?:s|ed|ing)?|assign(?:s|ed|ing)?|return(?:s|ed|ing)?|affix(?:es|ed|ing)?|file[sd]?|check(?:s|ed|ing)?|prepar(?:e|es|ed|ing)|accomplish(?:es|ed|ing)?|furnish(?:es|ed|ing)?|death certificate|birth certificate|marriage certificate|original copy|photocopy|xerox copy|copy of|filled[- ]?up|clearance form|official receipt)\b/i;
+  const nonTitleAnyPrefix = /^(?:(?:\d+(?:\.\d+)*|[A-Za-z][A-Za-z-]*\d+)[.:]|[a-z][.)])\s*(?:\d+(?:\.\d+)*[.:]\s*)*(?:submit|register|pay|present|receive|receives|received|enter|get|go\s+to|listen|listens|choose|chooses|assist|fill\s+out|sign|warehouse|advise[sd]?|give[sn]?|wait(?:s|ing)?|approach(?:es|ed)?|evaluat(?:e|es|ed|ing)|accept(?:s|ed|ing)?|bring(?:s|ing)?|undergo(?:es|ing)?|interpret(?:s|ed|ing)?|explain(?:s|ed|ing)?|attend(?:s|ed|ing)?|deliver(?:s|ed|ing)?|return(?:s|ed|ing)?)\b/i;
+  // Prefer numbered/office-coded or ALL-CAPS titles. Single-letter prefixes
+  // (a., b), c)) also match clause letters inside prose ("b) embarrass the
+  // government...") — Bacnotan's descriptions are full of them — so they are
+  // only used when nothing stronger is found.
+  const strongHeading = (value: string) =>
+    /^(?:\d+(?:\.\d+)*|[A-Za-z][A-Za-z-]*\d+)[.:]\s+\S/.test(value) || capsHeadingPattern.test(value);
+  const weakHeading = (value: string) => /^[a-z][.)]\s+\S/.test(value);
+  const passesTitleFilters = ({ value }: { value: string }) =>
+    !officeHeadingLine(value) &&
+    !nonTitlePattern.test(value) &&
+    !nonTitleAnyPrefix.test(value) &&
+    !headerLine.test(value) &&
+    !/^(?:None|N\/A)\b/i.test(value) &&
+    !/^Client\s+(?:will|proceeds?|goes?|submit|pay|present|return|wait|proceed|report|secure|claim|accomplish|provide|attach|schedule|enter|get|go\s+to|choose|listen|participate|assist|fill|sign|instruct|inform|conduct|release|administer|prepare|verify|check|record|issue|forward|warehouse|advise|give|approach|evaluate|accept|endorse|refer|recommend|attend|bring|undergo|interpret|explain|discuss|notify|deliver|transact|encode|ask|assign)\b/i.test(value) &&
+    !/^(?:Municipality|City|Province|Municipal|Barangay)\s+of\s+[A-Z]/i.test(value) &&
+    !/ABOUT\s+THE\s+SERVICE/i.test(value);
+
+  // Some handbooks (Naguilian) put the bare service title on the line right
+  // before the Office/Division metadata — no number, no caps. Recognize a
+  // plain title only in the last couple of lines so distant prose can't win.
+  const descriptionLead = /^(?:The|A|An|This|These|Those|It|Its|They|We|You|He|She|In|On|At|For|With|Without|Under|Over|After|Before|During|Between|Among|Within|Upon|Per|Via|Each|Every|Any|All|Some|No|Not|But|Or|And|Nor|So|As|Because|Since|Although|Though|While|Whether|Unless|Until|Once|However|Therefore|Thus|Hence|When|Where|Which|Who|What|How|Why|If)\b/i;
+  const proseVerbLead = /^(?:Fills?|Submits?|Comes?|Goes?|Pays?|Presents?|Returns?|Waits?|Proceeds?|Receives?|Secures?|Claims?|Accomplishes?|Provides?|Attaches?|Schedules?|Enters?|Gets?|Chooses?|Listens?|Participates?|Assists?|Signs?|Reports?|Instructs?|Informs?|Conducts?|Releases?|Administers?|Prepares?|Verifies?|Checks?|Records?|Issues?|Forwards?|Warehouses?|Advises?|Gives?|Approaches?|Evaluates?|Accepts?|Endorses?|Refers?|Recommends?|Attends?|Brings?|Undergoes?|Interprets?|Explains?|Discusses?|Notifies?|Delivers?|Transacts?|Encodes?|Asks?|Assigns?|Downloads?|Uploads?|Scans?|Photocopies?|Certifies?|Approves?|Disapproves?|Acknowledges?|Initials?|Thumbmarks?)\b/i;
+  const plainTitle = (value: string) =>
+    /^[A-Z0-9"“'(]/.test(value) &&
+    value.length >= 8 &&
+    value.length <= 120 &&
+    !/[.!?,;:]$/.test(value) &&
+    !/\b(?:and|or|of|the|a|an|to|for|with|in|on|by|as|at|from|vs\.?|its|his|her|their|our|your|my|such|when|that|which|who|whom|whose|than|then|so|if|because|since|although|though|while|whether|unless|until|once|however|therefore|thus|hence|also|too|very|just|only|even|still|yet|already|always|never|often|sometimes|usually|really|quite|rather|enough|indeed|perhaps|maybe|probably|possibly|certainly|surely|clearly|obviously|apparently|seemingly|presumably)$/i.test(value) &&
+    !descriptionLead.test(value) &&
+    !proseVerbLead.test(value) &&
+    passesTitleFilters({ value });
+  const nearTitle = [...lines].slice(-2).reverse().find(({ value }) => plainTitle(value));
+  const titleLine =
+    nearTitle ||
+    [...lines].reverse().find(({ value }) => strongHeading(value) && passesTitleFilters({ value })) ||
+    [...lines].reverse().find(({ value }) => (strongHeading(value) || weakHeading(value)) && passesTitleFilters({ value }));
 
   if (!titleLine) {
-    const fallback = lines.at(-1);
+    // No heading-shaped line in the window — prefer the last line that at
+    // least starts like a title (capital/digit, not dangling on a connector)
+    // over blindly taking the final prose fragment.
+    const fallback =
+      [...lines].reverse().find(({ value }) =>
+        passesTitleFilters({ value }) &&
+        !headerLine.test(value) &&
+        /^[A-Z0-9"“'(]/.test(value) &&
+        value.length <= 140 &&
+        !/[,;:]$|\b(?:and|or|of|the|a|an|to|for|with|in|on|by|as|at|from|vs\.?)$/i.test(value)
+      ) || lines.at(-1);
     return {
       start: fallback ? windowStart + fallback.index : metadataIndex,
       name: fallback?.value || "Published Citizen’s Charter service",
@@ -85,7 +170,7 @@ function serviceHeading(text: string, metadataIndex: number) {
   const descriptionStart = /^(?:A |An |The |This |These |Issued|Permit|Provides?|Requests?|Processing|Compliance|Qualified|Any |Every |Individuals?|Clients?|Residents?|Applicants?|Barangays?|Local Government Unit|Chronic|Vaccination|Diarrhea|Sexually|Acute|Maternal)\b/i;
   if (
     nextLine &&
-    !headingPattern.test(nextLine) &&
+    !(headingPattern.test(nextLine) || capsHeadingPattern.test(nextLine)) &&
     !descriptionStart.test(nextLine) &&
     // Join only an unmistakably wrapped heading. Without this guard, the first
     // sentence of the service description becomes part of the sidebar label.
@@ -232,9 +317,17 @@ function stepsFrom(content: string): Step[] {
 
 function servicesFrom(text: string): Service[] {
   const pageMarkerIndexes = [...text.matchAll(pageMarkerPattern)].map((match) => match.index || 0);
-  const metadata = [...text.matchAll(metadataPattern)].map((match) => {
+  const markerMatches = [...text.matchAll(metadataPattern)];
+  const docMarkers = [...text.matchAll(/OFFICIAL DOCUMENT:[ \t]*([^\n]+)/g)].map((match) => ({
+    index: match.index || 0,
+    title: clean(match[1] || ""),
+  }));
+  const metadata = markerMatches.map((match, markerIndex) => {
     const index = match.index || 0;
-    return { index, ...serviceHeading(text, index) };
+    return {
+      index,
+      ...serviceHeading(text, index, markerMatches[markerIndex - 1]?.index ?? -1, docMarkers),
+    };
   });
   let pageMarkerCursor = 0;
 
@@ -317,6 +410,36 @@ export function OfficialLguDocument({ slug }: { slug: string }) {
   }, [filtered]);
   const selected = services.find((service) => service.key === selectedKey) || filtered[0] || services[0];
 
+  const browserRef = React.useRef<HTMLDivElement>(null);
+  const navRef = React.useRef<HTMLElement>(null);
+  const footerRef = React.useRef<HTMLElement>(null);
+
+  // Box the services list between the search field and the Source footer:
+  // its bottom edge lands at the end of the step cards and never extends
+  // below the source line, no matter how tall the requirements table is.
+  React.useLayoutEffect(() => {
+    const nav = navRef.current;
+    const footer = footerRef.current;
+    if (!nav || !footer) return;
+    const update = () => {
+      const navTop = nav.getBoundingClientRect().top;
+      const footerBottom = footer.getBoundingClientRect().bottom;
+      // On mobile the list sits above the document, so align-to-source is
+      // impossible — keep a viewport-relative cap there only.
+      const cap = window.innerWidth <= 900 ? window.innerHeight * 0.52 : Number.POSITIVE_INFINITY;
+      const avail = footerBottom - navTop - 2;
+      nav.style.maxHeight = `${Math.max(140, Math.min(avail, cap))}px`;
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    if (browserRef.current) observer.observe(browserRef.current);
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [selected, query, services.length]);
+
   if (error) {
     return (
       <div className="official-lgu-document-state">
@@ -345,14 +468,14 @@ export function OfficialLguDocument({ slug }: { slug: string }) {
   }
 
   return (
-    <div className="official-charter-browser municipal-official-charter">
+    <div className="official-charter-browser municipal-official-charter" ref={browserRef}>
       <aside className="official-charter-sidebar">
         <div className="official-department-search">
           <Search />
           <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a service or office" />
         </div>
         <p className="official-department-sidebar-label">{services.length} extracted services</p>
-        <nav>
+        <nav ref={navRef}>
           {officeGroups.map(([office, officeServices]) => (
             <section className="official-charter-office-group" key={office}>
               <h3><span>{office}</span><small>{officeServices.length}</small></h3>
@@ -443,7 +566,7 @@ export function OfficialLguDocument({ slug }: { slug: string }) {
               <p className="municipal-charter-no-steps">This official entry contains service information but no extractable client-step table.</p>
             )}
           </div>
-          <footer>Source: {document.website}</footer>
+          <footer ref={footerRef}>Source: {document.website}</footer>
         </article>
       )}
     </div>

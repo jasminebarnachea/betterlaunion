@@ -89,7 +89,6 @@ const card: CSSProperties = { borderRadius: 16, border: "1px solid var(--cb-line
 const chip: CSSProperties = { borderRadius: 8, border: "1px solid var(--cb-line-2)", padding: "2px 6px" };
 
 function OfficialBadge({ official }: { official: ElectionOfficial }) {
-  const bloc = official.blocs?.[0];
   return (
     <div style={card}>
       <p style={{ margin: 0, fontSize: 14, fontWeight: 600, lineHeight: 1.35, color: "var(--cb-text)" }}>
@@ -98,11 +97,6 @@ function OfficialBadge({ official }: { official: ElectionOfficial }) {
       <div style={{ marginTop: 8, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, ...mono, fontSize: 10, color: "var(--cb-muted)" }}>
         <span style={chip}>{official.party}</span>
         <span>{official.votes.toLocaleString()} votes</span>
-        {bloc && (
-          <span style={chip} title={`${bloc.surname} bloc · ${bloc.members} elected members province-wide`}>
-            {bloc.surname} bloc
-          </span>
-        )}
       </div>
     </div>
   );
@@ -120,10 +114,8 @@ export function MunicipalProgramsSection({ slug }: { slug: string }) {
         <span className="badge-tag">06 — Programs &amp; Assistance</span>
         <h2>Assistance, Budgets &amp; Congressional Records</h2>
         <p>
-          Verified 2025 election officials, Citizen&apos;s Charter assistance programs,
-          provincial aid, congressional bills, and national budget projects for{" "}
-          {m.name} — sourced from BetterGov Dynasties, the BetterGov Budget API, and
-          Open Congress records.
+          Verified 2025 election officials, assistance programs, and national budget
+          projects for {m.name}.
         </p>
       </div>
 
@@ -165,7 +157,7 @@ export function MunicipalProgramsSection({ slug }: { slug: string }) {
               rel="noreferrer"
               style={{ display: "inline-flex", alignItems: "center", gap: 4, ...mono, fontSize: 11, fontWeight: 600, color: "var(--cb-text)", textDecoration: "underline", textUnderlineOffset: 4 }}
             >
-              BetterGov district budget <ArrowUpRight size={12} aria-hidden="true" />
+              District budget <ArrowUpRight size={12} aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -176,7 +168,7 @@ export function MunicipalProgramsSection({ slug }: { slug: string }) {
         <div style={{ marginBottom: 24 }}>
           <div style={labelRow}>
             <Vote size={14} aria-hidden="true" />
-            2025 Election Winners — BetterGov Dynasties / Open Halalan
+            2025 Election Winners
           </div>
           <div style={gridCards}>
             {election.mayor && <OfficialBadge official={election.mayor} />}
@@ -282,9 +274,8 @@ export function MunicipalProgramsSection({ slug }: { slug: string }) {
               </tbody>
             </table>
           </div>
-          <p style={{ margin: "8px 0 0", ...mono, fontSize: 10, color: "var(--cb-muted)", textTransform: "none", letterSpacing: 0 }}>
-            Source: BetterGov Budget API (budget.bettergov.ph) GAA program records naming{" "}
-            {m.name}, La Union. Amounts are enacted national appropriations, not LGU budgets.{" "}
+          <p style={{ margin: "8px 0 0", ...mono, fontSize: 10, color: "var(--cb-muted)" }}>
+            Source:{" "}
             <Link href="https://budget.bettergov.ph/" style={{ textDecoration: "underline" }} target="_blank" rel="noreferrer">
               budget.bettergov.ph
             </Link>
