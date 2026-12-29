@@ -2006,7 +2006,7 @@ a {
 /* Municipality profile: Corbel-style bottom dock navigation. */
 .municipality-profile-app.municipality-bottom-nav-page{
   padding-left:0!important;
-  padding-bottom:calc(124px + env(safe-area-inset-bottom));
+  padding-bottom:0!important;
 }
 .municipality-profile-app.municipality-bottom-nav-page [id]{
   scroll-margin-top:28px;
@@ -2069,7 +2069,7 @@ a {
   outline-offset:2px;
 }
 @media(max-width:760px){
-  .municipality-profile-app.municipality-bottom-nav-page{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+  .municipality-profile-app.municipality-bottom-nav-page{padding-bottom:0!important}
   .municipality-profile-app.municipality-bottom-nav-page .municipality-bottom-nav{
     bottom:max(10px,env(safe-area-inset-bottom));
     max-width:calc(100vw - 18px);
@@ -2278,8 +2278,9 @@ a {
 .static-place circle{fill:#111;stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
 .static-place:hover circle{fill:#333}
 
-/* Trim the empty band below the footer on the municipality profile. */
-.municipality-profile-app .cb-pane-scroll{padding-bottom:32px}
+/* Footer sits flush at the bottom of the pane — no empty band below it. */
+.municipality-profile-app .cb-pane-scroll{padding-bottom:0}
+.municipality-profile-app .profile-footer-bar{border-radius:0 0 22px 22px}
 
 /* +/- zoom controls for the SVG fallback map. Centered bottom: the floating
    barangay (left) and tourist (right) panels overlap the map's edges. */
@@ -2287,3 +2288,108 @@ a {
 .static-map-controls button{display:grid;place-items:center;width:34px;height:34px;border:1px solid #d4d4d0;border-radius:9px;background:rgba(255,255,255,.94);color:#111;font:700 16px/1 var(--font-mono,monospace);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:background .15s ease}
 .static-map-controls button:hover{background:#fff}
 .static-map-controls button:active{transform:scale(.94)}
+
+/* Charter requirements rendered as program-style cards instead of a table. */
+.municipal-requirements-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:10px}
+.municipal-requirement-card{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--cb-line,#e5e5e0);border-radius:16px;background:var(--cb-glass-2,rgba(255,255,255,.65));padding:14px 16px}
+.municipal-requirement-num{flex:none;align-self:flex-start;border-radius:8px;background:#171717;color:#fff;font:700 10px/1.7 var(--font-mono,monospace);letter-spacing:.06em;padding:1px 7px}
+.municipal-requirement-card strong{display:block;font-size:13px;font-weight:600;line-height:1.45;color:var(--cb-text,#171717)}
+.municipal-requirement-card small{display:block;margin-top:6px;font:600 9px/1.5 var(--font-mono,monospace);letter-spacing:.07em;text-transform:uppercase;color:var(--cb-muted,#737373)}
+
+/* ------------------------------------------------------------------
+   Citizen's Charter — flattened to match the Programs & Assistance
+   design language (section-title-line header, mono labels, soft
+   bordered cards, no enclosing boxes).
+------------------------------------------------------------------- */
+.citizen-charter-section,
+.municipality-profile-app .citizen-charter-section{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--cb-text,#171717)}
+
+.charter-header-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:-8px 0 22px}
+.charter-source-ref{flex:1 1 280px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--cb-muted,#737373)!important;font:600 10px/1.6 var(--font-mono,monospace)!important;letter-spacing:.02em}
+.charter-source-ref strong{color:var(--cb-text,#171717);font-weight:600}
+.charter-source-ref svg{width:12px;height:12px;flex:none}
+.charter-lgu-picker{display:inline-flex;align-items:center;gap:8px}
+.charter-lgu-picker>span{font:700 9px/1 var(--font-mono,monospace);letter-spacing:.09em;text-transform:uppercase;color:var(--cb-muted,#737373)}
+.charter-lgu-picker select{height:32px;padding:0 10px;border:1px solid var(--cb-line-2,#d4d4d4);border-radius:999px;background:var(--cb-glass-2,rgba(255,255,255,.78));color:var(--cb-text,#171717);font:600 11px var(--font-mono,monospace);cursor:pointer}
+.charter-lgu-picker select:focus{outline:2px solid var(--cb-text,#171717);outline-offset:1px}
+
+/* How-it-works intro inside the charter — left aligned like program label rows */
+.citizen-charter-section .how-it-works-heading{max-width:none;margin:0 0 18px;text-align:left}
+.citizen-charter-section .how-it-works-heading>span{color:var(--cb-muted,#737373)}
+.citizen-charter-section .how-it-works-heading h3{font-size:clamp(20px,2.6vw,28px)}
+.citizen-charter-section .how-it-works-heading p{font-size:12px}
+
+/* Official charter browser — remove the enclosing document/sidebar boxes */
+.official-charter-browser{gap:28px}
+.official-charter-sidebar{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 116px);overflow:auto;padding:0;border:0;border-radius:0;background:transparent}
+.official-charter-sidebar .official-charter-office-group{padding:0 0 14px;border-bottom:1px solid var(--cb-line,#e5e5e0)}
+.official-charter-sidebar .official-charter-office-group:last-child{padding-bottom:0;border-bottom:0}
+.official-charter-sidebar .official-charter-office-group h3{padding:8px 4px}
+.official-charter-sidebar .official-charter-office-group h3 span{color:var(--cb-text,#333)}
+.official-charter-sidebar .official-charter-office-group h3 small{background:var(--cb-well,rgba(17,17,17,.06));color:var(--cb-muted,#666)}
+.official-charter-sidebar nav button{border-radius:10px}
+.official-charter-sidebar nav button:hover,.official-charter-sidebar nav button.active{background:var(--cb-well,rgba(17,17,17,.06));color:var(--cb-text,#111)}
+.official-department-search{border:1px solid var(--cb-line,#deded9);border-radius:12px;background:var(--cb-glass-2,rgba(255,255,255,.78))}
+.official-department-search input{color:var(--cb-text,#111);font-size:12px}
+.official-department-search input::placeholder{color:var(--cb-faint,#999)}
+.official-department-sidebar-label{color:var(--cb-muted,#888)}
+
+.official-charter-document{overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
+.official-charter-document>header{padding:0 0 20px;border-bottom:1px solid var(--cb-line,#deded9)}
+.official-charter-document>header>span{color:var(--cb-muted,#777)}
+.official-charter-document>header h2{margin:12px 0 8px;font-size:clamp(22px,3vw,32px);letter-spacing:-.035em;color:var(--cb-text,#111)}
+.official-charter-document>header p{font-size:12px;color:var(--cb-muted,#69696e)}
+.official-charter-document>footer{padding:14px 0 0;border-top:1px solid var(--cb-line,#deded9);color:var(--cb-faint,#888);font:600 9px var(--font-mono,monospace);letter-spacing:.05em;text-transform:uppercase}
+
+.how-it-works-charter{padding:0;background:transparent}
+.charter-supporting-disclosure{margin:0 0 22px;border:1px solid var(--cb-line,#deded9);border-radius:14px;background:var(--cb-glass-2,rgba(255,255,255,.65))}
+.charter-supporting-disclosure>summary{color:var(--cb-muted,#666)}
+.charter-supporting-disclosure>summary span{background:var(--cb-text,#111);color:#fff}
+.charter-supporting-disclosure .charter-supporting-details{border-top:1px solid var(--cb-line,#deded9)}
+.municipal-charter-support{padding:18px;border-top:0}
+.municipal-charter-support dl{border:1px solid var(--cb-line,#deded9);border-radius:12px;background:var(--cb-glass-2,rgba(255,255,255,.5))}
+.municipal-charter-support dl>div{border-color:var(--cb-line,#deded9)}
+.municipal-charter-support dt{color:var(--cb-muted,#888)}
+.municipal-charter-support dd{color:var(--cb-text,#333)}
+.municipal-charter-support h4{color:var(--cb-text,#111)}
+
+/* Step cards → same soft card treatment as the Programs grid */
+.charter-step-card{border:1px solid var(--cb-line,#deded9);border-radius:16px;background:var(--cb-glass-2,rgba(255,255,255,.72));box-shadow:none;transition:border-color .2s ease,background .2s ease}
+.charter-step-card:hover{transform:none;border-color:var(--cb-line-2,#bdbdb8);background:var(--cb-glass-3,rgba(255,255,255,.9));box-shadow:none}
+.charter-step-icon{background:var(--cb-well,rgba(17,17,17,.06));color:var(--cb-text,#171717);border-radius:12px}
+.charter-step-card>small{color:var(--cb-muted,#777)}
+.charter-step-card>h4{color:var(--cb-text,#111);background:transparent;padding:0}
+.charter-step-card>p{color:var(--cb-muted,#777)}
+.charter-step-card>ul{border-top:1px solid var(--cb-line,#e5e5e1)}
+.charter-step-meta{border-top:1px solid var(--cb-line,#e5e5e1)}
+.charter-step-meta dt{color:var(--cb-muted,#888)}
+.charter-step-meta dd{color:var(--cb-text,#333)}
+.charter-scroll-hint{color:var(--cb-faint,#999)}
+
+.official-lgu-document-state{display:grid;place-items:center;gap:8px;min-height:220px;padding:40px;border:1px dashed var(--cb-line-2,#cfcfca);border-radius:16px;color:var(--cb-muted,#777);font-size:12px;text-align:center}
+.official-lgu-document-state svg{width:22px;height:22px;color:var(--cb-faint,#999)}
+.official-lgu-document-state strong{color:var(--cb-text,#111);font-size:13px}
+.official-lgu-document-state p{margin:0;max-width:460px;font-size:11px;line-height:1.6}
+
+/* Non-official charter path — service cards & toolbar in the same flat style */
+.citizen-service-toolbar input,.citizen-service-toolbar select{border:1px solid var(--cb-line-2,#d4d4d4);border-radius:12px;background:var(--cb-glass-2,rgba(255,255,255,.78));color:var(--cb-text,#171717);font-size:12px}
+.citizen-service-toolbar input:focus,.citizen-service-toolbar select:focus{border-color:var(--cb-text,#171717);outline:none;box-shadow:0 0 0 2px var(--cb-well,rgba(17,17,17,.08))}
+.citizen-service-list{display:grid;gap:12px}
+.citizen-service-list>div{overflow:hidden;border:1px solid var(--cb-line,#deded8);border-radius:16px;background:var(--cb-glass-2,rgba(255,255,255,.72));box-shadow:none;transition:border-color .2s ease}
+.citizen-service-list>div:hover{border-color:var(--cb-line-2,#bdbdb8)}
+.citizen-service-list h3{color:var(--cb-text,#111)}
+.citizen-service-list p{color:var(--cb-muted,#6f6f6a)}
+@media(max-width:800px){.citizen-charter-section{padding:0}}
+
+/* Minimized "How to avail services" disclosure in the Citizen's Charter. */
+.charter-how-disclosure{margin:0 0 26px;border:1px solid var(--cb-line,#deded9);border-radius:14px;background:var(--cb-glass-2,rgba(255,255,255,.65))}
+.charter-how-disclosure>summary{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;list-style:none}
+.charter-how-disclosure>summary::-webkit-details-marker{display:none}
+.charter-how-disclosure>summary>span{flex:1;min-width:0;font:700 11px/1.4 var(--font-mono,monospace);letter-spacing:.05em;text-transform:uppercase;color:var(--cb-text,#171717)}
+.charter-how-disclosure>summary>small{flex:none;font:600 9px/1 var(--font-mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--cb-muted,#888)}
+.charter-how-disclosure>summary>i{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--cb-text,#111);color:#fff;font-style:normal;font:700 14px/1 var(--font-mono,monospace);transition:transform .2s ease}
+.charter-how-disclosure[open]>summary>i{transform:rotate(45deg)}
+.charter-how-disclosure>summary:hover>span{text-decoration:underline;text-underline-offset:3px}
+.charter-how-disclosure[open]{padding-bottom:18px}
+.charter-how-disclosure .how-it-works-heading{padding:0 18px}
+@media(max-width:640px){.charter-how-disclosure>summary>small{display:none}}

@@ -169,7 +169,7 @@ const styles = `
   display: flex;
   inline-size: max-content;
   block-size: 100%;
-  padding-inline: 22px;
+  padding-inline: 16px;
 }
 .lgc-line { position: absolute; inset: 0 auto auto 0; overflow: visible; pointer-events: none; }
 .lgc-line path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -208,14 +208,14 @@ const styles = `
 }
 .lgc-body { display: grid; justify-items: center; }
 .lgc-icon { display: none; }
-.lgc-bar[data-icons] .lgc-link { min-inline-size: 74px; padding-inline: 12px; font-size: .75rem; font-weight: 600; }
-.lgc-bar[data-icons] .lgc-body { gap: 6px; padding-block-end: 4px; }
+.lgc-bar[data-icons] .lgc-link { min-inline-size: 66px; padding-inline: 10px; font-size: .72rem; font-weight: 600; }
+.lgc-bar[data-icons] .lgc-body { gap: 5px; padding-block-end: 3px; }
 .lgc-bar[data-icons] .lgc-label { padding-block-end: 0; }
 .lgc-bar[data-icons] .lgc-icon {
   display: grid;
   place-items: center;
-  inline-size: 22px;
-  block-size: 22px;
+  inline-size: 20px;
+  block-size: 20px;
   filter: drop-shadow(0 0 4px var(--lgc-halo)) drop-shadow(0 0 1px var(--lgc-halo));
 }
 .lgc-icon > svg { inline-size: 100%; block-size: 100%; stroke-width: 1.75; }
@@ -487,7 +487,7 @@ function LiquidGlassContourNavigation({
   const reduced = useReducedMotion(motion);
   const index = items.findIndex(item => item.id === activeId);
   const icons = items.some(item => item.icon);
-  const HEIGHT = icons ? 64 : 48;
+  const HEIGHT = icons ? 56 : 44;
   const FLOOR = HEIGHT - 6.5;
   const crest = FLOOR - (HEIGHT - 13) * clamp(contourHeight ?? effectIntensity, 1, 0, 1);
   const speed = clamp(effects?.speed, 1, .5, 2);

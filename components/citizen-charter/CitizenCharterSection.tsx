@@ -4,9 +4,7 @@ import React, { useState, useMemo } from "react";
 import {
   Search,
   Filter,
-  FileText,
   RotateCcw,
-  Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CitizenServiceCard, CitizenService } from "./CitizenServiceCard";
@@ -129,82 +127,62 @@ export function CitizenCharterSection({
   return (
     <section
       id="citizens-charter"
-      className={cn(
-        "rounded-3xl border bg-card/60 p-5 sm:p-10 text-card-foreground shadow-xs backdrop-blur-xs",
-        "citizen-charter-section rounded-3xl border bg-card/60 p-5 sm:p-10 text-card-foreground shadow-xs backdrop-blur-xs",
-        className
-      )}
+      className={cn("citizen-charter-section", className)}
       aria-label="Citizen's Charter Directory"
     >
-      {/* Section Header */}
-      <div className="citizen-charter-header mb-8 flex flex-col gap-3 border-b pb-7">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border bg-muted/60 px-3 py-1 font-mono text-xs font-semibold text-primary">
-              <FileText className="h-3.5 w-3.5" />
-              05 — Citizen&apos;s Charter
-            </span>
-            <span className="font-mono text-xs text-muted-foreground">
-              ARTA RA 11032 Verified
-            </span>
-          </div>
-
-          {/* Quick LGU Switcher dropdown */}
-          {showMunicipalitySelector && (
-            <div className="flex items-center gap-2">
-              <label
-                htmlFor="charter-lgu-select"
-                className="font-mono text-xs font-semibold text-muted-foreground"
-              >
-                Select LGU:
-              </label>
-              <select
-                id="charter-lgu-select"
-                value={selectedSlug}
-                onChange={(e) => {
-                  setSelectedSlug(e.target.value);
-                  setSelectedOffice("all");
-                }}
-                className="rounded-xl border bg-background px-3 py-1.5 font-mono text-xs font-medium text-foreground shadow-xs focus:border-primary focus:outline-none"
-              >
-                {lguList.map((item) => (
-                  <option key={item.slug} value={item.slug}>
-                    {item.name} {item.count > 0 ? `(${item.count})` : "• Pending"}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-        </div>
-
-        <div className="mt-2">
-          <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-            {currentLgu.name} Citizen&apos;s Charter
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Official frontline government service standards, documentary requirements,
-            step-by-step procedures, statutory fees, and turnaround times extracted
-            from official government websites.
-          </p>
-        </div>
-
-        {/* Official Source Reference Bar */}
-        <div className="mt-3">
-          <SourceReference
-            source={currentLgu.source}
-            sourceUrl={currentLgu.sourceUrl}
-          />
-        </div>
+      {/* Section Header — same title treatment as the other municipality panes */}
+      <div className="section-title-line">
+        <span className="badge-tag">05 — Citizen&apos;s Charter</span>
+        <h2>{currentLgu.name} Citizen&apos;s Charter</h2>
+        <p>
+          Official frontline government service standards, documentary requirements,
+          step-by-step procedures, statutory fees, and turnaround times extracted
+          from official government websites.
+        </p>
       </div>
 
-      {/* How It Works 3-Step Guide (Requested Component Design) */}
-      <div className="mb-10 rounded-2xl border bg-muted/20 p-4 sm:p-8">
+      {/* Source reference + optional LGU switcher */}
+      <div className="charter-header-meta">
+        <SourceReference
+          source={currentLgu.source}
+          sourceUrl={currentLgu.sourceUrl}
+          className="charter-source-ref"
+        />
+        {showMunicipalitySelector && lguList.length > 1 && (
+          <label className="charter-lgu-picker" htmlFor="charter-lgu-select">
+            <span>LGU</span>
+            <select
+              id="charter-lgu-select"
+              value={selectedSlug}
+              onChange={(e) => {
+                setSelectedSlug(e.target.value);
+                setSelectedOffice("all");
+              }}
+            >
+              {lguList.map((item) => (
+                <option key={item.slug} value={item.slug}>
+                  {item.name} {item.count > 0 ? `(${item.count})` : "• Pending"}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+      </div>
+
+      {/* How It Works 3-Step Guide — collapsed by default to keep the
+          service directory compact; expands on demand. */}
+      <details className="charter-how-disclosure">
+        <summary>
+          <span>How to avail services in {currentLgu.name}</span>
+          <small>3-step citizen process</small>
+          <i aria-hidden="true">+</i>
+        </summary>
         <HowItWorks
           title={`How to avail services in ${currentLgu.name}`}
           subtitle="Follow this standardized 3-step citizen process to prepare documents, complete frontline assessment, and receive official clearances."
           className="py-2 sm:py-4"
         />
-      </div>
+      </details>
 
       {/* Unavailable / Collecting State */}
       {officialLguCharterSlugs.includes(selectedSlug) ? (
@@ -216,6 +194,7 @@ export function CitizenCharterSection({
             sourceUrl={currentLgu.sourceUrl}
             isUnavailable={true}
             statusMessage={currentLgu.statusMessage}
+            className="charter-source-ref"
           />
         </div>
       ) : (

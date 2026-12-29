@@ -396,7 +396,7 @@ export function OfficialLguDocument({ slug }: { slug: string }) {
               <p>The cards preserve the published client and agency wording from the extracted Citizen’s Charter table.</p>
             </div>
 
-            <details className="charter-supporting-disclosure">
+            <details className="charter-supporting-disclosure" open>
               <summary>Requirements and service information <span>+</span></summary>
               <div className="municipal-charter-support">
                 <dl>
@@ -405,18 +405,16 @@ export function OfficialLguDocument({ slug }: { slug: string }) {
                 </dl>
                 <h4>Checklist of requirements</h4>
                 {selected.requirements.length ? (
-                  <div className="municipal-requirements-table-wrap">
-                    <table className="municipal-requirements-table">
-                      <thead><tr><th scope="col">Requirement</th><th scope="col">Where to secure</th></tr></thead>
-                      <tbody>
-                        {selected.requirements.map((item, index) => (
-                          <tr key={`${item.requirement}-${index}`}>
-                            <td><b>{String(index + 1).padStart(2, "0")}</b><span>{item.requirement}</span></td>
-                            <td>{item.whereToSecure}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                  <div className="municipal-requirements-grid">
+                    {selected.requirements.map((item, index) => (
+                      <article className="municipal-requirement-card" key={`${item.requirement}-${index}`}>
+                        <span className="municipal-requirement-num">{String(index + 1).padStart(2, "0")}</span>
+                        <div>
+                          <strong>{item.requirement}</strong>
+                          <small>{item.whereToSecure}</small>
+                        </div>
+                      </article>
+                    ))}
                   </div>
                 ) : <p>No documentary requirement is listed for this service.</p>}
               </div>

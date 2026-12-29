@@ -63,25 +63,32 @@ export function ModernPlacesMap({
   const [selectedPlace, setSelectedPlace] = useState<string | null>(null);
   const [is3DView, setIs3DView] = useState(true);
   const [isExpanded, setIsExpanded] = useState(false);
-  const [webgl2Ok, setWebgl2Ok] = useState<boolean | null>(null);
+  const [webglOk, setWebglOk] = useState<boolean | null>(null);
   const [staticData, setStaticData] = useState<BarangayCollection | null>(null);
 
-  // MapLibre GL v6 requires WebGL2. When it is unavailable (older GPUs,
-  // blocklisted drivers, some remote sessions) we render the same boundaries
-  // as a static SVG map instead of a blank canvas.
+  // MapLibre GL v4 only needs WebGL1, which covers Safari and older GPUs.
+  // When no WebGL context exists at all we render the same boundaries as a
+  // static SVG map instead of a blank canvas.
   useEffect(() => {
     try {
       const probe = document.createElement("canvas");
-      setWebgl2Ok(!!(probe.getContext("webgl2") || probe.getContext("experimental-webgl2")));
+      setWebglOk(
+        !!(
+          probe.getContext("webgl2") ||
+          probe.getContext("experimental-webgl2") ||
+          probe.getContext("webgl") ||
+          probe.getContext("experimental-webgl")
+        )
+      );
     } catch {
-      setWebgl2Ok(false);
+      setWebglOk(false);
     }
   }, []);
 
   // Fallback data path: the WebGL effect below never runs, so fetch the same
   // barangay collection for the SVG map and the directory list.
   useEffect(() => {
-    if (webgl2Ok !== false) return;
+    if (webglOk !== false) return;
     let dead = false;
     setBarangayStatus("loading");
     fetch(`/api/barangay-boundaries?municipality=${encodeURIComponent(municipality)}`, {
@@ -101,7 +108,7 @@ export function ModernPlacesMap({
     return () => {
       dead = true;
     };
-  }, [webgl2Ok, municipality]);
+  }, [webglOk, municipality]);
 
   useEffect(() => {
     if (!isExpanded) return;
@@ -129,7 +136,7 @@ export function ModernPlacesMap({
   }, [municipality]);
 
   useEffect(() => {
-    if (!containerRef.current || !boundary || webgl2Ok !== true) return;
+    if (!containerRef.current || !boundary || webglOk !== true) return;
 
     mapRef.current?.remove();
     setBarangayStatus("loading");
@@ -158,7 +165,6 @@ export function ModernPlacesMap({
       bearing: is3DView ? -12 : 0,
       maxPitch: 60,
       maxBounds: padBounds(bounds, 0.35),
-      canvasContextAttributes: { antialias: true },
     });
     mapRef.current = map;
 
@@ -226,7 +232,7 @@ export function ModernPlacesMap({
       map.remove();
       mapRef.current = null;
     };
-  }, [boundary, lat, lng, municipality, is3DView, webgl2Ok]);
+  }, [boundary, lat, lng, municipality, is3DView, webglOk]);
 
   const toggle3DMode = () => {
     const map = mapRef.current;
@@ -243,7 +249,7 @@ export function ModernPlacesMap({
   const selectBarangay = (name: string) => {
     setSelectedBarangay(name);
     // SVG fallback highlights by name; there is no camera to move.
-    if (webgl2Ok === false) return;
+    if (webglOk === false) return;
     const map = mapRef.current;
     const data = barangayDataRef.current;
     if (!map || !boundary) {
@@ -352,7 +358,7 @@ export function ModernPlacesMap({
             </defs>
             <rect width="100%" height="100%" fill="url(#map-grid-lines)" mask="url(#map-grid-mask)" />
           </svg>
-          {webgl2Ok === false ? (
+          {webglOk === false ? (
             <StaticBarangayMap
               boundary={boundary}
               data={staticData}
@@ -397,7 +403,7 @@ const STATIC_H = 600;
 const STATIC_FULL_VIEW = { x: 0, y: 0, w: STATIC_W, h: STATIC_H };
 
 // WebGL-free fallback: draws the same COD-AB barangay boundaries, names and
-// destination dots as plain SVG for browsers without WebGL2.
+// destination dots as plain SVG for browsers without any WebGL context.
 function StaticBarangayMap({
   boundary,
   data,
@@ -640,11 +646,11 @@ async function loadBarangays(
 }
 
 function installBarangayLayers(map: MapLibreMap, data: BarangayCollection, darkMode = false) {
-  const roadColor = darkMode ? "#d4d4d4" : "#666666";
-  const lineColor = darkMode ? "#a3a3a3" : "#777777";
-  const fillColor = darkMode ? "#d4d4d4" : "#111111";
+  const roadColor = darkMode ? "#d4d4d4" : "#64748b";
+  const lineColor = darkMode ? "#a3a3a3" : "#1d4ed8";
+  const fillColor = darkMode ? "#d4d4d4" : "#2563eb";
   const selectedOutline = darkMode ? "#f5f5f5" : "#111111";
-  const labelColor = darkMode ? "#f5f5f5" : "#111111";
+  const labelColor = darkMode ? "#f5f5f5" : "#1e293b";
   const labelHalo = darkMode ? "#0f172a" : "#ffffff";
 
   map.addSource("barangays", { type: "geojson", data: data as any });
@@ -805,10 +811,10 @@ function normalizeBarangay(name: string) {
     .replace(/[^a-z0-9]/g, "");
 }
 
-// OpenFreeMap "Positron" — a free vector basemap served as a MapLibre style.
-// Light, minimal and effectively monochrome, so it sits cleanly under the
-// blueprint grid overlay and the barangay linework.
-const MAP_STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
+// OpenFreeMap "Liberty" — a free vector basemap served as a MapLibre style.
+// Full-color streets, water, parks and place labels; the barangay linework
+// and blueprint grid overlay sit on top of it.
+const MAP_STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 
 function createDarkMapStyle(): maplibregl.StyleSpecification {
   return {
@@ -889,7 +895,7 @@ function drawMunicipalityMask(
   collectCoordinates(selected.geometry.coordinates, coordinates);
   const north = coordinates.reduce((highest, coordinate) => (coordinate[1] > highest[1] ? coordinate : highest), coordinates[0]);
   const label = map.project(north as [number, number]);
-  svg.innerHTML = `<defs><pattern id="barangay-dot-pattern" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.8" fill="#111" fill-opacity=".48"/></pattern></defs><path d="${selection}" fill="url(#barangay-dot-pattern)" stroke="${selectionStroke}" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><text x="${label.x.toFixed(
+  svg.innerHTML = `<defs><pattern id="barangay-dot-pattern" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.8" fill="#1d4ed8" fill-opacity=".5"/></pattern></defs><path d="${selection}" fill="url(#barangay-dot-pattern)" stroke="${selectionStroke}" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><text x="${label.x.toFixed(
     1
   )}" y="${Math.max(22, label.y - 12).toFixed(1)}" text-anchor="middle" fill="${labelFill}" stroke="${labelStroke}" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">${escapeHtml(
     selected.properties.name
